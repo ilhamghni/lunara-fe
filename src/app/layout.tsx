@@ -29,7 +29,7 @@ const SidebarContext = createContext({
 export const useSidebar = () => {
   const context = useContext(SidebarContext);
   if (!context) {
-    throw new Error('useSidebar must be used within SidebarProvider');
+    throw new Error("useSidebar must be used within SidebarProvider");
   }
   return context;
 };
@@ -39,11 +39,15 @@ const SidebarProvider = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <SidebarContext.Provider value={{ isExpanded, setIsExpanded }}>
-      <div className="flex min-h-screen bg-slate-200">
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-tr from-blue-800/10 via-transparent to-indigo-800/10"></div>
+        <div className="absolute top-40 left-40 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-20 w-80 h-80 bg-indigo-500/5 rounded-full blur-3xl"></div>
+
         <AppSidebar />
-        <main 
+        <main
           className={`flex-1 transition-all duration-300 ease-in-out ${
-            isExpanded ? 'ml-64' : 'ml-16'
+            isExpanded ? "ml-64" : "ml-16"
           }`}
         >
           {children}
@@ -63,9 +67,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <SidebarProvider>
-          {children}
-        </SidebarProvider>
+        <SidebarProvider>{children}</SidebarProvider>
       </body>
     </html>
   );

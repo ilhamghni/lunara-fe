@@ -1,10 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Sparkles, Inbox, TrendingUp } from "lucide-react";
+import { Sparkles, Inbox} from "lucide-react";
 
 const Home = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden">
+    <div className="pl-10">
       <div className="p-4 flex flex-col space-y-4 w-full">
         <div className="flex flex-row items-center justify-between ">
           <div className="flex flex-row items-center space-x-4">

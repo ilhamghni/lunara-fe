@@ -7,12 +7,12 @@ import { useSidebar } from "../../../app/layout"; // Adjust path sesuai struktur
 const items = [
   {
     title: "Sales Analytics",
-    url: "#",
+    url: "/sales-analytics",
     icon: BarChart3,
   },
   {
-    title: "Business Forecast",
-    url: "#",
+    title: "Strategic Finance",
+    url: "/strategic-finance",
     icon: TrendingUp,
   },
   {
