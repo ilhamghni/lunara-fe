@@ -1,5 +1,5 @@
 "use client";
-import React from 'react';
+import React from "react";
 import { Bot, TrendingUp, Wallet, BarChart3 } from "lucide-react";
 import Link from "next/link";
 import { useSidebar } from "../../../app/layout"; // Adjust path sesuai struktur
@@ -21,6 +21,11 @@ const items = [
     icon: Wallet,
   },
   {
+    title: "Transactions Input",
+    url: "/transactions-input",
+    icon: Bot,
+  },
+  {
     title: "Financial Chatbot",
     url: "/ask-atos",
     icon: Bot,
@@ -33,7 +38,7 @@ const AppSidebar = () => {
   return (
     <div
       className={`fixed left-0 top-0 h-full bg-gradient-to-b from-slate-900 to-slate-800 border-r border-slate-700/50 backdrop-blur-xl shadow-2xl transition-all duration-300 ease-in-out z-50 ${
-        isExpanded ? 'w-64' : 'w-16'
+        isExpanded ? "w-64" : "w-16"
       }`}
       onMouseEnter={() => setIsExpanded(true)}
       onMouseLeave={() => setIsExpanded(false)}
@@ -47,9 +52,11 @@ const AppSidebar = () => {
               <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
                 <span className="text-white font-bold text-sm">C</span>
               </div>
-              <span 
+              <span
                 className={`text-white font-bold text-xl transition-all duration-300 ${
-                  isExpanded ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
+                  isExpanded
+                    ? "opacity-100 translate-x-0"
+                    : "opacity-0 -translate-x-4"
                 }`}
               >
                 Chrematos
@@ -68,9 +75,11 @@ const AppSidebar = () => {
                     <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
                       <item.icon className="w-5 h-5" />
                     </div>
-                    <span 
+                    <span
                       className={`font-medium transition-all duration-300 whitespace-nowrap ${
-                        isExpanded ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
+                        isExpanded
+                          ? "opacity-100 translate-x-0"
+                          : "opacity-0 -translate-x-4"
                       }`}
                     >
                       {item.title}
@@ -87,9 +96,11 @@ const AppSidebar = () => {
         <div className="p-4 border-t border-slate-700/30">
           <div className="flex items-center space-x-3 text-white/50 text-sm">
             <div className="w-6 h-6 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex-shrink-0"></div>
-            <span 
+            <span
               className={`transition-all duration-300 ${
-                isExpanded ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
+                isExpanded
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 -translate-x-4"
               }`}
             >
               Online
