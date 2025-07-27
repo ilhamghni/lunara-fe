@@ -1,27 +1,19 @@
-import { Bot, ChartLine, Wallet, FileChartColumn } from "lucide-react";
+"use client";
+import React from 'react';
+import { Bot, TrendingUp, Wallet, BarChart3 } from "lucide-react";
+import Link from "next/link";
+import { useSidebar } from "../../../app/layout"; // Adjust path sesuai struktur
 
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from "@/components/ui/sidebar";
-
-// Menu items.
 const items = [
   {
     title: "Sales Analytics",
     url: "#",
-    icon: FileChartColumn,
+    icon: BarChart3,
   },
   {
     title: "Business Forecast",
     url: "#",
-    icon: ChartLine,
+    icon: TrendingUp,
   },
   {
     title: "Income and Expenses",
@@ -29,37 +21,83 @@ const items = [
     icon: Wallet,
   },
   {
-    title: "Financial Chatbot and Tools",
-    url: "#",
+    title: "Financial Chatbot",
+    url: "/ask-atos",
     icon: Bot,
   },
 ];
 
 const AppSidebar = () => {
+  const { isExpanded, setIsExpanded } = useSidebar();
+
   return (
-    <Sidebar>
-      <SidebarContent className="bg-[#0A192C] text-white">
-        <SidebarGroup>
-          <SidebarGroupLabel className="text-white text-xl">
-            Chrematos
-          </SidebarGroupLabel>
-          <SidebarGroupContent className="pt-4">
-            <SidebarMenu>
-              {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
-                    <a href={item.url}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </a>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
-    </Sidebar>
+    <div
+      className={`fixed left-0 top-0 h-full bg-gradient-to-b from-slate-900 to-slate-800 border-r border-slate-700/50 backdrop-blur-xl shadow-2xl transition-all duration-300 ease-in-out z-50 ${
+        isExpanded ? 'w-64' : 'w-16'
+      }`}
+      onMouseEnter={() => setIsExpanded(true)}
+      onMouseLeave={() => setIsExpanded(false)}
+    >
+      {/* Rest of sidebar code sama seperti di artifact */}
+      <div className="flex flex-col h-full">
+        {/* Logo/Brand Section */}
+        <div className="p-4 border-b border-slate-700/30">
+          <Link href="/" className="block">
+            <div className="flex items-center space-x-3">
+              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                <span className="text-white font-bold text-sm">C</span>
+              </div>
+              <span 
+                className={`text-white font-bold text-xl transition-all duration-300 ${
+                  isExpanded ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
+                }`}
+              >
+                Chrematos
+              </span>
+            </div>
+          </Link>
+        </div>
+
+        {/* Navigation Menu */}
+        <nav className="flex-1 p-4">
+          <ul className="space-y-2">
+            {items.map((item) => (
+              <li key={item.title}>
+                <Link href={item.url}>
+                  <div className="group flex items-center space-x-3 p-3 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 cursor-pointer relative overflow-hidden">
+                    <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
+                      <item.icon className="w-5 h-5" />
+                    </div>
+                    <span 
+                      className={`font-medium transition-all duration-300 whitespace-nowrap ${
+                        isExpanded ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
+                      }`}
+                    >
+                      {item.title}
+                    </span>
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 -z-10"></div>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Footer */}
+        <div className="p-4 border-t border-slate-700/30">
+          <div className="flex items-center space-x-3 text-white/50 text-sm">
+            <div className="w-6 h-6 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex-shrink-0"></div>
+            <span 
+              className={`transition-all duration-300 ${
+                isExpanded ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
+              }`}
+            >
+              Online
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 
