@@ -93,7 +93,7 @@ const AppSidebar = () => {
         </nav>
 
         {/* Footer */}
-        <div className="p-4 border-t border-slate-700/30">
+        {/* <div className="p-4 border-t border-slate-700/30">
           <div className="flex items-center space-x-3 text-white/50 text-sm">
             <div className="w-6 h-6 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex-shrink-0"></div>
             <span
@@ -106,7 +106,7 @@ const AppSidebar = () => {
               Online
             </span>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );
