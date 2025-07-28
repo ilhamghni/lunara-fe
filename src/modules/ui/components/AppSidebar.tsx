@@ -17,7 +17,7 @@ const items = [
   },
   {
     title: "Income and Expenses",
-    url: "#",
+    url: "/money-management",
     icon: Wallet,
   },
   {
