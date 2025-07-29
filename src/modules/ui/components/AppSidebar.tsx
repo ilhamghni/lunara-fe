@@ -47,7 +47,7 @@ const AppSidebar = () => {
       <div className="flex flex-col h-full">
         {/* Logo/Brand Section */}
         <div className="p-4 border-b border-slate-700/30">
-          <Link href="/" className="block">
+          <Link href="/dashboard" className="block">
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
                 <span className="text-white font-bold text-sm">C</span>
