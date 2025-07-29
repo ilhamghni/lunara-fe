@@ -72,37 +72,6 @@ const AskAtos = () => {
                 </div>
               </div>
             </div>
-
-            {/* FinChoice Card 2 */}
-            <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 w-64">
-              <div className="flex items-center space-x-3 mb-3">
-                <div className="w-10 h-10 bg-yellow-500/20 rounded-xl flex items-center justify-center">
-                  <PieChart className="w-5 h-5 text-yellow-400" />
-                </div>
-                <div>
-                  <h3 className="text-white font-semibold">FinChoice</h3>
-                  <p className="text-white/60 text-sm">
-                    Smart guide for financial decisions
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Recent Chats Section */}
-          <div className="mb-8">
-            <h3 className="text-white/80 text-lg font-medium mb-4">
-              Recent Chats
-            </h3>
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-xl p-6 hover:bg-white/10 transition-all duration-300">
-              <div className="text-white/40 text-center py-8">
-                <MessageSquare className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                <p>No recent conversations yet</p>
-                <p className="text-sm mt-1">
-                  Start a new chat to see your history here
-                </p>
-              </div>
-            </div>
           </div>
 
           {/* Chat Input */}
@@ -157,6 +126,22 @@ const AskAtos = () => {
                 >
                   Risk Assessment
                 </Button>
+              </div>
+            </div>
+          </div>
+
+          {/* Recent Chats Section */}
+          <div className="mb-8">
+            <h3 className="text-white/80 text-lg font-medium mb-4">
+              Recent Chats
+            </h3>
+            <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-xl p-6 hover:bg-white/10 transition-all duration-300">
+              <div className="text-white/40 text-center py-8">
+                <MessageSquare className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                <p>No recent conversations yet</p>
+                <p className="text-sm mt-1">
+                  Start a new chat to see your history here
+                </p>
               </div>
             </div>
           </div>

@@ -1,8 +1,16 @@
 "use client";
 import React from "react";
-import { Bot, TrendingUp, Wallet, BarChart3, BanknoteArrowUp } from "lucide-react";
+import {
+  Bot,
+  TrendingUp,
+  Wallet,
+  BarChart3,
+  BanknoteArrowUp,
+} from "lucide-react";
 import Link from "next/link";
 import { useSidebar } from "../../../app/layout"; // Adjust path sesuai struktur
+import Image from "next/image";
+import logo from "@/modules/ui/assets/chrematos_logo.png";
 
 const items = [
   {
@@ -59,7 +67,7 @@ const AppSidebar = () => {
                     : "opacity-0 -translate-x-4"
                 }`}
               >
-                Chrematos
+                <Image src={logo} alt="Logo" width={150} height={150} />
               </span>
             </div>
           </Link>

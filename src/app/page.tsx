@@ -15,11 +15,23 @@ import {
   X,
   Target,
 } from "lucide-react";
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  ResponsiveContainer,
+  Tooltip,
+} from "recharts";
+import Image from "next/image";
+import logo from "@/modules/ui/assets/chrematos_logo.png";
 
 // Types
 interface ChartDataItem {
   day: string;
-  value: number;
+  revenue: number;
+  growth: number;
+  isGrowing: boolean;
 }
 
 interface FeatureCardProps {
@@ -30,22 +42,84 @@ interface FeatureCardProps {
 }
 
 // Components
-const CSSMiniChart: React.FC<{ data: ChartDataItem[] }> = ({ data }) => {
-  const maxValue = Math.max(...data.map((d) => d.value));
+const SalesChart: React.FC<{ data: ChartDataItem[] }> = ({ data }) => {
+  // Determine overall trend for the area color
+  const totalGrowth = data[data.length - 1]?.revenue - data[0]?.revenue;
+  const isOverallGrowing = totalGrowth >= 0;
+
+  const formatCurrency = (value: number) => {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(value);
+  };
 
   return (
-    <div className="flex items-end space-x-2 h-24">
-      {data.map((item, index) => (
-        <div
-          key={index}
-          className="bg-gradient-to-t from-blue-500 to-blue-400 rounded-t-sm flex-1 animate-pulse"
-          style={{
-            height: `${(item.value / maxValue) * 100}%`,
-            minHeight: "8px",
-            animationDelay: `${index * 0.1}s`,
-          }}
-        />
-      ))}
+    <div className="w-full h-32">
+      <ResponsiveContainer width="100%" height="100%">
+        <AreaChart
+          data={data}
+          margin={{ top: 10, right: 10, left: 10, bottom: 0 }}
+        >
+          <defs>
+            <linearGradient id="growthGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.8} />
+              <stop offset="95%" stopColor="#3B82F6" stopOpacity={0.1} />
+            </linearGradient>
+            <linearGradient id="declineGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="#EF4444" stopOpacity={0.8} />
+              <stop offset="95%" stopColor="#EF4444" stopOpacity={0.1} />
+            </linearGradient>
+          </defs>
+          <XAxis
+            dataKey="day"
+            tick={{ fontSize: 10, fill: "#9CA3AF" }}
+            axisLine={{ stroke: "#374151" }}
+            tickLine={{ stroke: "#374151" }}
+            interval="preserveStartEnd"
+          />
+          <YAxis
+            tick={{ fontSize: 10, fill: "#9CA3AF" }}
+            axisLine={{ stroke: "#374151" }}
+            tickLine={{ stroke: "#374151" }}
+            tickFormatter={(value) => `$${Math.round(value / 1000)}K`}
+            width={40}
+          />
+          <Tooltip
+            content={({ active, payload, label }) => {
+              if (active && payload && payload.length) {
+                const data = payload[0].payload;
+                return (
+                  <div className="bg-black/80 backdrop-blur-sm border border-white/20 rounded-lg p-3 text-white">
+                    <p className="text-sm font-medium">{label}</p>
+                    <p className="text-lg font-bold">
+                      {formatCurrency(data.revenue)}
+                    </p>
+                    <p
+                      className={`text-sm ${
+                        data.growth >= 0 ? "text-green-400" : "text-red-400"
+                      }`}
+                    >
+                      {data.growth >= 0 ? "+" : ""}
+                      {formatCurrency(data.growth)} vs yesterday
+                    </p>
+                  </div>
+                );
+              }
+              return null;
+            }}
+          />
+          <Area
+            type="monotone"
+            dataKey="revenue"
+            stroke={isOverallGrowing ? "#3B82F6" : "#EF4444"}
+            strokeWidth={2}
+            fill={`url(#${isOverallGrowing ? "growth" : "decline"}Gradient)`}
+          />
+        </AreaChart>
+      </ResponsiveContainer>
     </div>
   );
 };
@@ -94,7 +168,7 @@ const Navigation: React.FC = () => {
             <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-sm">C</span>
             </div>
-            <span className="text-white font-bold text-xl">Chrematos</span>
+            <Image src={logo} alt="Logo" width={150} height={150} />
           </Link>
 
           {/* Desktop Menu */}
@@ -166,13 +240,13 @@ const Navigation: React.FC = () => {
 
 const HeroSection: React.FC = () => {
   const chartData: ChartDataItem[] = [
-    { day: "Mon", value: 120 },
-    { day: "Tue", value: 180 },
-    { day: "Wed", value: 95 },
-    { day: "Thu", value: 220 },
-    { day: "Fri", value: 160 },
-    { day: "Sat", value: 290 },
-    { day: "Sun", value: 240 },
+    { day: "Mon", revenue: 12000, growth: 0, isGrowing: true },
+    { day: "Tue", revenue: 18000, growth: 6000, isGrowing: true },
+    { day: "Wed", revenue: 9500, growth: -8500, isGrowing: false },
+    { day: "Thu", revenue: 22000, growth: 12500, isGrowing: true },
+    { day: "Fri", revenue: 16000, growth: -6000, isGrowing: false },
+    { day: "Sat", revenue: 29000, growth: 13000, isGrowing: true },
+    { day: "Sun", revenue: 24000, growth: -5000, isGrowing: false },
   ];
 
   return (
@@ -232,7 +306,7 @@ const HeroSection: React.FC = () => {
                   <div className="text-green-400 text-sm">+23.5%</div>
                 </div>
 
-                <CSSMiniChart data={chartData} />
+                <SalesChart data={chartData} />
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-xl p-4">
