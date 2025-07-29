@@ -1,19 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { 
-  Sparkles, 
-  TrendingUp, 
-  Brain, 
-  MessageCircle, 
-  Shield, 
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import {
+  Sparkles,
+  TrendingUp,
+  Brain,
+  MessageCircle,
+  Shield,
   Eye,
   CheckCircle,
   BarChart3,
   Menu,
-  X
-} from 'lucide-react';
+  X,
+  Target,
+} from "lucide-react";
 
 // Types
 interface ChartDataItem {
@@ -41,7 +42,7 @@ const CSSMiniChart: React.FC<{ data: ChartDataItem[] }> = ({ data }) => {
           style={{
             height: `${(item.value / maxValue) * 100}%`,
             minHeight: "8px",
-            animationDelay: `${index * 0.1}s`
+            animationDelay: `${index * 0.1}s`,
           }}
         />
       ))}
@@ -49,10 +50,17 @@ const CSSMiniChart: React.FC<{ data: ChartDataItem[] }> = ({ data }) => {
   );
 };
 
-const FeatureCard: React.FC<FeatureCardProps> = ({ icon, title, description, gradient }) => {
+const FeatureCard: React.FC<FeatureCardProps> = ({
+  icon,
+  title,
+  description,
+  gradient,
+}) => {
   return (
     <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl p-8 hover:bg-black/30 transition-all duration-300 transform hover:-translate-y-2">
-      <div className={`w-12 h-12 bg-gradient-to-r ${gradient} rounded-xl flex items-center justify-center mb-6`}>
+      <div
+        className={`w-12 h-12 bg-gradient-to-r ${gradient} rounded-xl flex items-center justify-center mb-6`}
+      >
         {icon}
       </div>
       <h3 className="text-xl font-semibold text-white mb-3">{title}</h3>
@@ -70,14 +78,16 @@ const Navigation: React.FC = () => {
       setIsScrolled(window.scrollY > 50);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-black/30' : 'bg-black/20'
-    } backdrop-blur-2xl border-b border-white/10`}>
+    <nav
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        isScrolled ? "bg-black/30" : "bg-black/20"
+      } backdrop-blur-2xl border-b border-white/10`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center space-x-2">
@@ -86,19 +96,34 @@ const Navigation: React.FC = () => {
             </div>
             <span className="text-white font-bold text-xl">Chrematos</span>
           </Link>
-          
+
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-8">
-            <a href="#features" className="text-white/80 hover:text-white transition-colors">Features</a>
-            <a href="#analytics" className="text-white/80 hover:text-white transition-colors">Analytics</a>
-            <a href="#ai" className="text-white/80 hover:text-white transition-colors">AI Assistant</a>
+            <a
+              href="#features"
+              className="text-white/80 hover:text-white transition-colors"
+            >
+              Features
+            </a>
+            <a
+              href="#analytics"
+              className="text-white/80 hover:text-white transition-colors"
+            >
+              Analytics
+            </a>
+            <a
+              href="#ai"
+              className="text-white/80 hover:text-white transition-colors"
+            >
+              AI Assistant
+            </a>
             <button className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-2 rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all">
               Get Started
             </button>
           </div>
 
           {/* Mobile Menu Button */}
-          <button 
+          <button
             className="md:hidden text-white"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
@@ -110,9 +135,24 @@ const Navigation: React.FC = () => {
         {isMobileMenuOpen && (
           <div className="md:hidden bg-black/40 backdrop-blur-2xl border-t border-white/10 py-4">
             <div className="flex flex-col space-y-4 px-4">
-              <a href="#features" className="text-white/80 hover:text-white transition-colors">Features</a>
-              <a href="#analytics" className="text-white/80 hover:text-white transition-colors">Analytics</a>
-              <a href="#ai" className="text-white/80 hover:text-white transition-colors">AI Assistant</a>
+              <a
+                href="#features"
+                className="text-white/80 hover:text-white transition-colors"
+              >
+                Features
+              </a>
+              <a
+                href="#analytics"
+                className="text-white/80 hover:text-white transition-colors"
+              >
+                Analytics
+              </a>
+              <a
+                href="#ai"
+                className="text-white/80 hover:text-white transition-colors"
+              >
+                AI Assistant
+              </a>
               <button className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-2 rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all mt-2">
                 Get Started
               </button>
@@ -142,27 +182,34 @@ const HeroSection: React.FC = () => {
           <div className="space-y-8">
             <div className="space-y-4">
               <h1 className="text-5xl lg:text-6xl font-bold text-white leading-tight">
-                Automate Your{' '}
+                Automate Your{" "}
                 <span className="bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">
                   Business Finance
-                </span>{' '}
+                </span>{" "}
                 with AI
               </h1>
               <p className="text-xl text-white/70">
-                Chrematos revolutionizes business finance management with automated recording, 
-                intelligent analytics, and AI-powered insights to drive your business forward.
+                Chrematos revolutionizes business finance management with
+                automated recording, intelligent analytics, and AI-powered
+                insights to drive your business forward.
               </p>
             </div>
-            
+
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/" className="bg-gradient-to-r from-blue-500 to-blue-600 backdrop-blur-2xl text-white px-8 py-4 rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all text-lg font-semibold">
+              <Link
+                href="/"
+                className="bg-gradient-to-r from-blue-500 to-blue-600 backdrop-blur-2xl text-white px-8 py-4 rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all text-lg font-semibold"
+              >
                 Start Free Trial
               </Link>
-              <Link href="/" className="bg-black/20 backdrop-blur-2xl border border-white/10 text-white px-8 py-4 rounded-xl hover:bg-black/30 transition-all text-lg font-semibold">
+              <Link
+                href="/"
+                className="bg-black/20 backdrop-blur-2xl border border-white/10 text-white px-8 py-4 rounded-xl hover:bg-black/30 transition-all text-lg font-semibold"
+              >
                 Watch Demo
               </Link>
             </div>
-            
+
             <div className="flex items-center space-x-6 text-white/60">
               <div className="flex items-center space-x-2">
                 <div className="w-4 h-4 bg-green-500 rounded-full"></div>
@@ -174,17 +221,19 @@ const HeroSection: React.FC = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="relative">
             <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 transform hover:scale-105 transition-transform duration-300">
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-white font-semibold text-lg">Revenue Analytics</h3>
+                  <h3 className="text-white font-semibold text-lg">
+                    Revenue Analytics
+                  </h3>
                   <div className="text-green-400 text-sm">+23.5%</div>
                 </div>
-                
+
                 <CSSMiniChart data={chartData} />
-                
+
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-xl p-4">
                     <div className="text-white/60 text-sm">Total Revenue</div>
@@ -192,12 +241,14 @@ const HeroSection: React.FC = () => {
                   </div>
                   <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-xl p-4">
                     <div className="text-white/60 text-sm">Growth Rate</div>
-                    <div className="text-green-400 text-xl font-bold">+23.5%</div>
+                    <div className="text-green-400 text-xl font-bold">
+                      +23.5%
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-            
+
             {/* Floating AI Badge */}
             <div className="absolute -top-4 -right-4 bg-black/20 backdrop-blur-2xl border border-white/10 rounded-full p-3">
               <div className="relative">
@@ -219,38 +270,50 @@ const FeaturesSection: React.FC = () => {
     {
       icon: <CheckCircle className="w-6 h-6 text-white" />,
       title: "Automated Recording",
-      description: "Automatically capture and categorize all your business transactions in real-time without manual input.",
-      gradient: "from-green-500 to-green-600"
+      description:
+        "Automatically capture and categorize all your business transactions in real-time without manual input.",
+      gradient: "from-green-500 to-green-600",
     },
     {
       icon: <BarChart3 className="w-6 h-6 text-white" />,
       title: "Smart Analytics",
-      description: "Interactive charts and reports that transform your financial data into actionable business insights.",
-      gradient: "from-blue-500 to-blue-600"
+      description:
+        "Interactive charts and reports that transform your financial data into actionable business insights.",
+      gradient: "from-blue-500 to-blue-600",
     },
     {
       icon: <Brain className="w-6 h-6 text-white" />,
       title: "AI Business Advisor",
-      description: "Get intelligent recommendations and financial advice tailored to your business performance and goals.",
-      gradient: "from-purple-500 to-purple-600"
+      description:
+        "Get intelligent recommendations and financial advice tailored to your business performance and goals.",
+      gradient: "from-purple-500 to-purple-600",
     },
     {
       icon: <MessageCircle className="w-6 h-6 text-white" />,
       title: "Smart Chatbot",
-      description: "24/7 AI-powered business assistant to answer questions and provide instant financial insights.",
-      gradient: "from-orange-500 to-orange-600"
+      description:
+        "24/7 AI-powered business assistant to answer questions and provide instant financial insights.",
+      gradient: "from-orange-500 to-orange-600",
     },
     {
       icon: <Eye className="w-6 h-6 text-white" />,
       title: "Real-time Monitoring",
-      description: "Monitor your business performance in real-time with instant alerts and notifications.",
-      gradient: "from-red-500 to-red-600"
+      description:
+        "Monitor your business performance in real-time with instant alerts and notifications.",
+      gradient: "from-red-500 to-red-600",
     },
+    // {
+    //   icon: <Shield className="w-6 h-6 text-white" />,
+    //   title: "Secure & Compliant",
+    //   description: "Bank-level security with full compliance to financial regulations and data protection standards.",
+    //   gradient: "from-teal-500 to-teal-600"
+    // }
     {
-      icon: <Shield className="w-6 h-6 text-white" />,
-      title: "Secure & Compliant",
-      description: "Bank-level security with full compliance to financial regulations and data protection standards.",
-      gradient: "from-teal-500 to-teal-600"
+      icon: <Target className="w-6 h-6 text-white" />,
+      title: "AI Strategy Planner",
+      description:
+        "Receive strategic business action plans powered by AI based on your financial performance and goals.",
+      gradient: "from-pink-500 to-pink-600",
     }
   ];
 
@@ -259,9 +322,11 @@ const FeaturesSection: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <div className="text-center space-y-4 mb-16">
           <h2 className="text-4xl font-bold text-white">Powerful Features</h2>
-          <p className="text-xl text-white/70">Everything you need to manage your business finances efficiently</p>
+          <p className="text-xl text-white/70">
+            Everything you need to manage your business finances efficiently
+          </p>
         </div>
-        
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {features.map((feature, index) => (
             <FeatureCard
@@ -283,16 +348,25 @@ const CTASection: React.FC = () => {
     <section className="py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto text-center">
         <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-3xl p-12 space-y-8">
-          <h2 className="text-4xl font-bold text-white">Ready to Transform Your Business Finance?</h2>
+          <h2 className="text-4xl font-bold text-white">
+            Ready to Transform Your Business Finance?
+          </h2>
           <p className="text-xl text-white/70">
-            Join thousands of businesses already using Chrematos to automate their financial management 
-            and make smarter decisions with AI-powered insights.
+            Join thousands of businesses already using Chrematos to automate
+            their financial management and make smarter decisions with
+            AI-powered insights.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/" className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-8 py-4 rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all text-lg font-semibold">
+            <Link
+              href="/"
+              className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-8 py-4 rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all text-lg font-semibold"
+            >
               Start Your Free Trial
             </Link>
-            <Link  href="/" className="bg-black/20 backdrop-blur-2xl border border-white/10 text-white px-8 py-4 rounded-xl hover:bg-black/30 transition-all text-lg font-semibold">
+            <Link
+              href="/"
+              className="bg-black/20 backdrop-blur-2xl border border-white/10 text-white px-8 py-4 rounded-xl hover:bg-black/30 transition-all text-lg font-semibold"
+            >
               Schedule Demo
             </Link>
           </div>
@@ -314,10 +388,30 @@ const Footer: React.FC = () => {
             <span className="text-white font-bold text-xl">Chrematos</span>
           </Link>
           <div className="flex items-center space-x-8">
-            <Link href="#" className="text-white/60 hover:text-white transition-colors">Privacy</Link>
-            <Link href="#" className="text-white/60 hover:text-white transition-colors">Terms</Link>
-            <Link href="#" className="text-white/60 hover:text-white transition-colors">Support</Link>
-            <Link href="#" className="text-white/60 hover:text-white transition-colors">Contact</Link>
+            <Link
+              href="#"
+              className="text-white/60 hover:text-white transition-colors"
+            >
+              Privacy
+            </Link>
+            <Link
+              href="#"
+              className="text-white/60 hover:text-white transition-colors"
+            >
+              Terms
+            </Link>
+            <Link
+              href="#"
+              className="text-white/60 hover:text-white transition-colors"
+            >
+              Support
+            </Link>
+            <Link
+              href="#"
+              className="text-white/60 hover:text-white transition-colors"
+            >
+              Contact
+            </Link>
           </div>
           <div className="text-white/60 text-sm">
             © 2024 Chrematos. All rights reserved.

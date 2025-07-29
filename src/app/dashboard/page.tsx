@@ -75,7 +75,7 @@ const Dashboard = () => {
             <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 h-full">
               <div className="flex items-center space-x-3 mb-3">
                 <div className="w-full flex flex-col space-y-20">
-                  <h3 className="text-white font-semibold">Sales Analytics</h3>
+                  <h3 className="text-white font-semibold text-xl pb-4">Sales Analytics</h3>
                   <CSSMiniChart data={miniChartData} />
                 </div>
               </div>
@@ -86,7 +86,7 @@ const Dashboard = () => {
             <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 h-full">
               <div className="flex items-center space-x-3 mb-3">
                 <div>
-                  <h3 className="text-white font-semibold">
+                  <h3 className="text-white font-semibold text-xl pb-4">
                     Strategic Finance
                   </h3>
                   <p className="text-white/60 text-sm">
@@ -100,14 +100,14 @@ const Dashboard = () => {
           <Link href="/money-management">
             <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 h-full">
               <div className="flex items-center space-x-3 mb-3">
-                <div>
-                  <h3 className="text-white font-semibold">
+                <div className="flex flex-col space-y-4">
+                  <h3 className="text-white font-semibold text-xl pb-4">
                     Income and Expenses
                   </h3>
-                  <div className="flex flex-col space-y-2">
+                  <div className="flex flex-col space-y-4">
                     <div className="flex flex-col space-y-1">
                       <p className="text-white/60 text-sm">Nett</p>
-                      <div className="flex flex-row justify-center items-center">
+                      <div className="flex flex-row items-center">
                         <MoveUp className="text-green-500"/>
                         <p className="text-green-500 text-3xl"> Rp400.000,00</p>
                       </div>
@@ -116,11 +116,11 @@ const Dashboard = () => {
                     <div className="flex flex-row space-x-4">
                       <div className="flex flex-col space-y-1">
                         <p className="text-white/60 text-sm">Income</p>
-                        <p> Rp400.000,00</p>
+                        <p className="text-2xl"> Rp400.000,00</p>
                       </div>
                       <div className="flex flex-col space-y-1">
                         <p className="text-white/60 text-sm">Expense</p>
-                        <p> Rp400.000,00</p>
+                        <p className="text-2xl"> Rp400.000,00</p>
                       </div>
                     </div>
                   </div>
@@ -133,13 +133,13 @@ const Dashboard = () => {
             <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 h-full">
               <div className="flex items-center space-x-3 mb-3">
                 <div className="flex flex-col space-y-4">
-                  <h3 className="text-white font-semibold">
+                  <h3 className="text-white font-semibold text-xl pb-4">
                     FinSense Chat and tools
                   </h3>
                   <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300">
                     <p>
-                      Hi, its Atos. Im your go-to for easy financial insights
-                      and stress-free decisions.
+                      {`Hi, it's Atos. Im your go-to for easy financial insights
+                      and stress-free decisions.`}
                     </p>
                   </div>
                   <div className="flex flex-row space-x-4">

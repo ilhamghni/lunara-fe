@@ -48,10 +48,10 @@ const AskAtos = () => {
           {/* Welcome Section */}
           <div className="text-center mb-12">
             <h2 className="text-5xl font-bold text-white mb-4">
-              Hi, its Atos <span className="text-4xl">👋</span>
+              {`Hi, it's Atos`} <span className="text-4xl">👋</span>
             </h2>
             <p className="text-xl text-white/70 max-w-2xl mx-auto">
-              Im your go-to for easy financial insights and stress-free
+              {`I'm`} your go-to for easy financial insights and stress-free
               decisions.
             </p>
           </div>

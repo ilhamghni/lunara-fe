@@ -20,18 +20,18 @@ import {
 // Types
 interface Transaction {
   id: number;
-  tanggal: string;
-  kategori: string;
-  deskripsi: string;
-  jumlah: number;
+  date: string;
+  category: string;
+  description: string;
+  amount: number;
 }
 
 interface Expense extends Transaction {
-  metodePembayaran: string;
+  paymentMethod: string;
 }
 
 interface Income extends Transaction {
-  pelanggan: string;
+  customer: string;
 }
 
 interface ExpenseData {
@@ -43,116 +43,116 @@ interface IncomeData {
 }
 
 interface FormData {
-  tanggal: string;
-  kategori: string;
-  deskripsi: string;
-  jumlah: string;
-  metodePembayaran: string;
-  pelanggan: string;
+  date: string;
+  category: string;
+  description: string;
+  amount: string;
+  paymentMethod: string;
+  customer: string;
 }
 
-type TabType = "pengeluaran" | "pemasukan";
+type TabType = "expenses" | "income";
 
 type ExpenseCategory =
-  | "Operasional"
-  | "Utilitas"
-  | "Produksi"
+  | "Operational"
+  | "Utilities"
+  | "Production"
   | "Marketing"
-  | "Administrasi";
-type IncomeCategory = "Penjualan Produk" | "Jasa" | "Investasi" | "Lainnya";
-type PaymentMethod = "Cash" | "Transfer Bank" | "Kartu Kredit" | "E-Wallet";
+  | "Administration";
+type IncomeCategory = "Product Sales" | "Service" | "Investment" | "Others";
+type PaymentMethod = "Cash" | "Bank Transfer" | "Credit Card" | "E-Wallet";
 
 const ExpenseIncomeTracker: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<TabType>("pengeluaran");
+  const [activeTab, setActiveTab] = useState<TabType>("expenses");
   const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
 
   // Sample data for expenses grouped by time period
   const [expenses] = useState<ExpenseData>({
-    "Januari 2025": [
+    "July 2025": [
       {
         id: 1,
-        tanggal: "2025-01-15",
-        kategori: "Operasional",
-        deskripsi: "Pembelian alat tulis kantor",
-        jumlah: 350000,
-        metodePembayaran: "Transfer Bank",
+        date: "2025-07-28",
+        category: "Operational",
+        description: "Office supplies purchase",
+        amount: 350000,
+        paymentMethod: "Bank Transfer",
       },
       {
         id: 2,
-        tanggal: "2025-01-20",
-        kategori: "Utilitas",
-        deskripsi: "Biaya listrik bulan Januari",
-        jumlah: 1200000,
-        metodePembayaran: "Cash",
+        date: "2025-07-26",
+        category: "Utilities",
+        description: "Electricity bill for January",
+        amount: 1200000,
+        paymentMethod: "Cash",
       },
     ],
-    "Februari 2025": [
+    "June 2025": [
       {
         id: 3,
-        tanggal: "2025-02-05",
-        kategori: "Produksi",
-        deskripsi: "Pembelian bahan baku",
-        jumlah: 2500000,
-        metodePembayaran: "Transfer Bank",
+        date: "2025-06-29",
+        category: "Production",
+        description: "Raw materials purchase",
+        amount: 2500000,
+        paymentMethod: "Bank Transfer",
       },
       {
         id: 4,
-        tanggal: "2025-02-12",
-        kategori: "Marketing",
-        deskripsi: "Iklan Facebook Ads",
-        jumlah: 800000,
-        metodePembayaran: "Kartu Kredit",
+        date: "2025-06-28",
+        category: "Marketing",
+        description: "Facebook Ads campaign",
+        amount: 800000,
+        paymentMethod: "Credit Card",
       },
     ],
   });
 
   // Sample data for income grouped by time period
   const [income] = useState<IncomeData>({
-    "Januari 2025": [
+    "July 2025": [
       {
         id: 1,
-        tanggal: "2025-01-16",
-        kategori: "Penjualan Produk",
-        deskripsi: "Penjualan produk A",
-        jumlah: 5000000,
-        pelanggan: "PT. ABC",
+        date: "2025-07-25",
+        category: "Product Sales",
+        description: "Product Sales A",
+        amount: 5000000,
+        customer: "PT. ABC",
       },
       {
         id: 2,
-        tanggal: "2025-01-25",
-        kategori: "Jasa",
-        deskripsi: "Konsultasi bisnis",
-        jumlah: 3000000,
-        pelanggan: "CV. XYZ",
+        date: "2025-07-24",
+        category: "Service",
+        description: "Business consultation",
+        amount: 3000000,
+        customer: "CV. XYZ",
       },
     ],
-    "Februari 2025": [
+    "June 2025": [
       {
         id: 3,
-        tanggal: "2025-02-08",
-        kategori: "Penjualan Produk",
-        deskripsi: "Penjualan produk B",
-        jumlah: 7500000,
-        pelanggan: "PT. DEF",
+        date: "2025-06-29",
+        category: "Product Sales",
+        description: "Product Sales B",
+        amount: 7500000,
+        customer: "PT. DEF",
       },
       {
         id: 4,
-        tanggal: "2025-02-18",
-        kategori: "Investasi",
-        deskripsi: "Return investasi saham",
-        jumlah: 2000000,
-        pelanggan: "Bank Mandiri",
+        date: "2025-06-28",
+        category: "Investment",
+        description: "Stock investment return",
+        amount: 2000000,
+        customer: "Bank Mandiri",
       },
     ],
   });
 
   const [formData, setFormData] = useState<FormData>({
-    tanggal: "",
-    kategori: "",
-    deskripsi: "",
-    jumlah: "",
-    metodePembayaran: "",
-    pelanggan: "",
+    date: "",
+    category: "",
+    description: "",
+    amount: "",
+    paymentMethod: "",
+    customer: "",
   });
 
   const formatCurrency = (amount: number): string => {
@@ -166,11 +166,11 @@ const ExpenseIncomeTracker: React.FC = () => {
   const calculateTotalByPeriod = (data: ExpenseData | IncomeData): number => {
     return Object.values(data)
       .flat()
-      .reduce((total, item) => total + item.jumlah, 0);
+      .reduce((total, item) => total + item.amount, 0);
   };
 
   const calculatePeriodTotal = (periodData: Expense[] | Income[]): number => {
-    return periodData.reduce((total, item) => total + item.jumlah, 0);
+    return periodData.reduce((total, item) => total + item.amount, 0);
   };
 
   const handleSubmit = (
@@ -179,18 +179,18 @@ const ExpenseIncomeTracker: React.FC = () => {
     e.preventDefault();
     // Logic to add new entry would go here
     setFormData({
-      tanggal: "",
-      kategori: "",
-      deskripsi: "",
-      jumlah: "",
-      metodePembayaran: "",
-      pelanggan: "",
+      date: "",
+      category: "",
+      description: "",
+      amount: "",
+      paymentMethod: "",
+      customer: "",
     });
     setIsDialogOpen(false);
   };
 
   const currentData: ExpenseData | IncomeData =
-    activeTab === "pengeluaran" ? expenses : income;
+    activeTab === "expenses" ? expenses : income;
   const totalAmount: number = calculateTotalByPeriod(currentData);
 
   return (
@@ -198,16 +198,15 @@ const ExpenseIncomeTracker: React.FC = () => {
       <div className="flex flex-row justify-between items-center mb-8 space-x-4 border-b border-white/10 pb-4">
         <div>
           <h1 className="text-4xl font-bold text-white">
-            {activeTab === "pengeluaran" ? "Pengeluaran" : "Pemasukan"} &
-            Laporan Keuangan
+            {activeTab === "expenses" ? "Expenses" : "Income"} &
+            Financial Report
           </h1>
           <p className="text-white/60 text-sm mt-2">
-            Kelola dan pantau {activeTab} bisnis Anda dengan kategorisasi
-            berdasarkan periode waktu.
+            Manage and monitor your business {activeTab} with categorization
+            based on time periods.
           </p>
           <p className="text-white mt-3">
-            Data terorganisir berdasarkan bulan untuk analisis yang lebih mudah
-            dan akurat.
+            Data organized by month for easier and more accurate analysis.
           </p>
         </div>
       </div>
@@ -217,7 +216,7 @@ const ExpenseIncomeTracker: React.FC = () => {
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-lg p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-white/60 text-sm">Total Pemasukan</p>
+              <p className="text-white/60 text-sm">Total Income</p>
               <p className="text-2xl font-bold text-green-400">
                 {formatCurrency(calculateTotalByPeriod(income))}
               </p>
@@ -229,7 +228,7 @@ const ExpenseIncomeTracker: React.FC = () => {
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-lg p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-white/60 text-sm">Total Pengeluaran</p>
+              <p className="text-white/60 text-sm">Total Expenses</p>
               <p className="text-2xl font-bold text-red-400">
                 {formatCurrency(calculateTotalByPeriod(expenses))}
               </p>
@@ -241,7 +240,7 @@ const ExpenseIncomeTracker: React.FC = () => {
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-lg p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-white/60 text-sm">Laba Bersih</p>
+              <p className="text-white/60 text-sm">Net Profit</p>
               <p
                 className={`text-2xl font-bold ${
                   calculateTotalByPeriod(income) -
@@ -265,24 +264,24 @@ const ExpenseIncomeTracker: React.FC = () => {
       {/* Tab Navigation */}
       <div className="flex space-x-1 bg-white/10 backdrop-blur-xl border border-white/20 rounded-lg p-1 mb-6 w-fit">
         <button
-          onClick={() => setActiveTab("pengeluaran")}
+          onClick={() => setActiveTab("expenses")}
           className={`px-6 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
-            activeTab === "pengeluaran"
+            activeTab === "expenses"
               ? "bg-white text-gray-900"
               : "text-white hover:bg-white/10"
           }`}
         >
-          Pengeluaran
+          Expenses
         </button>
         <button
-          onClick={() => setActiveTab("pemasukan")}
+          onClick={() => setActiveTab("income")}
           className={`px-6 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
-            activeTab === "pemasukan"
+            activeTab === "income"
               ? "bg-white text-gray-900"
               : "text-white hover:bg-white/10"
           }`}
         >
-          Pemasukan
+          Income
         </button>
       </div>
 
@@ -292,11 +291,11 @@ const ExpenseIncomeTracker: React.FC = () => {
           <div className="bg-gray-900 border border-white/20 rounded-lg p-6 w-full max-w-md mx-4 text-white">
             <div className="mb-4">
               <h3 className="text-lg font-semibold">
-                Tambah{" "}
-                {activeTab === "pengeluaran" ? "Pengeluaran" : "Pemasukan"} Baru
+                Add New{" "}
+                {activeTab === "expenses" ? "Expense" : "Income"}
               </h3>
               <p className="text-white/60 text-sm mt-1">
-                Isi form di bawah untuk menambah {activeTab} baru.
+                Fill out the form below to add a new {activeTab}.
               </p>
             </div>
 
@@ -304,13 +303,13 @@ const ExpenseIncomeTracker: React.FC = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium mb-1">
-                    Tanggal
+                    Date
                   </label>
                   <input
                     type="date"
-                    value={formData.tanggal}
+                    value={formData.date}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                      setFormData({ ...formData, tanggal: e.target.value })
+                      setFormData({ ...formData, date: e.target.value })
                     }
                     className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-md text-white"
                     required
@@ -318,33 +317,33 @@ const ExpenseIncomeTracker: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-1">
-                    Kategori
+                    Category
                   </label>
                   <select
-                    value={formData.kategori}
+                    value={formData.category}
                     onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
-                      setFormData({ ...formData, kategori: e.target.value })
+                      setFormData({ ...formData, category: e.target.value })
                     }
                     className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-md text-white"
                     required
                   >
-                    <option value="">Pilih kategori</option>
-                    {activeTab === "pengeluaran" ? (
+                    <option value="">Choose Category</option>
+                    {activeTab === "expenses" ? (
                       <>
-                        <option value="Operasional">Operasional</option>
-                        <option value="Utilitas">Utilitas</option>
-                        <option value="Produksi">Produksi</option>
+                        <option value="Operational">Operational</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Production">Production</option>
                         <option value="Marketing">Marketing</option>
-                        <option value="Administrasi">Administrasi</option>
+                        <option value="Administration">Administration</option>
                       </>
                     ) : (
                       <>
-                        <option value="Penjualan Produk">
-                          Penjualan Produk
+                        <option value="Product Sales">
+                          Product Sales
                         </option>
-                        <option value="Jasa">Jasa</option>
-                        <option value="Investasi">Investasi</option>
-                        <option value="Lainnya">Lainnya</option>
+                        <option value="Service">Service</option>
+                        <option value="Investment">Investment</option>
+                        <option value="Others">Others</option>
                       </>
                     )}
                   </select>
@@ -353,13 +352,13 @@ const ExpenseIncomeTracker: React.FC = () => {
 
               <div>
                 <label className="block text-sm font-medium mb-1">
-                  Deskripsi
+                  Description
                 </label>
                 <textarea
-                  placeholder="Masukkan deskripsi detail..."
-                  value={formData.deskripsi}
+                  placeholder="Enter description"
+                  value={formData.description}
                   onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-                    setFormData({ ...formData, deskripsi: e.target.value })
+                    setFormData({ ...formData, description: e.target.value })
                   }
                   className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-md text-white h-20 resize-none"
                   required
@@ -369,14 +368,14 @@ const ExpenseIncomeTracker: React.FC = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium mb-1">
-                    Jumlah (IDR)
+                    Amount (IDR)
                   </label>
                   <input
                     type="number"
                     placeholder="0"
-                    value={formData.jumlah}
+                    value={formData.amount}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                      setFormData({ ...formData, jumlah: e.target.value })
+                      setFormData({ ...formData, amount: e.target.value })
                     }
                     className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-md text-white"
                     required
@@ -384,34 +383,34 @@ const ExpenseIncomeTracker: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-1">
-                    {activeTab === "pengeluaran"
-                      ? "Metode Pembayaran"
-                      : "Pelanggan"}
+                    {activeTab === "expenses"
+                      ? "Payment Method"
+                      : "Customer"}
                   </label>
-                  {activeTab === "pengeluaran" ? (
+                  {activeTab === "expenses" ? (
                     <select
-                      value={formData.metodePembayaran}
+                      value={formData.paymentMethod}
                       onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
                         setFormData({
                           ...formData,
-                          metodePembayaran: e.target.value,
+                          paymentMethod: e.target.value,
                         })
                       }
                       className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-md text-white"
                       required
                     >
-                      <option value="">Pilih metode</option>
+                      <option value="">Select Method</option>
                       <option value="Cash">Cash</option>
-                      <option value="Transfer Bank">Transfer Bank</option>
-                      <option value="Kartu Kredit">Kartu Kredit</option>
+                      <option value="Bank Transfer">Bank Transfer</option>
+                      <option value="Credit Card">Credit Card</option>
                       <option value="E-Wallet">E-Wallet</option>
                     </select>
                   ) : (
                     <input
-                      placeholder="Nama pelanggan/klien"
-                      value={formData.pelanggan}
+                      placeholder="Customer/client name"
+                      value={formData.customer}
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        setFormData({ ...formData, pelanggan: e.target.value })
+                        setFormData({ ...formData, customer: e.target.value })
                       }
                       className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-md text-white"
                       required
@@ -426,13 +425,13 @@ const ExpenseIncomeTracker: React.FC = () => {
                   onClick={() => setIsDialogOpen(false)}
                   className="flex-1 px-4 py-2 border border-white/20 text-white rounded-md hover:bg-white/10 transition-all duration-200"
                 >
-                  Batal
+                  Cancel
                 </button>
                 <button
                   onClick={handleSubmit}
                   className="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-all duration-200"
                 >
-                  Simpan
+                  Save
                 </button>
               </div>
             </div>
@@ -452,7 +451,7 @@ const ExpenseIncomeTracker: React.FC = () => {
                     Total:{" "}
                     <span
                       className={`font-semibold ${
-                        activeTab === "pengeluaran"
+                        activeTab === "expenses"
                           ? "text-red-400"
                           : "text-green-400"
                       }`}
@@ -466,8 +465,8 @@ const ExpenseIncomeTracker: React.FC = () => {
                   className="bg-white/10 backdrop-blur-xl border border-white/20 text-white hover:bg-white/20 hover:text-gray-300 transition-all duration-200"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Tambah{" "}
-                  {activeTab === "pengeluaran" ? "Pengeluaran" : "Pemasukan"}
+                  Add{" "}
+                  {activeTab === "expenses" ? "Expense" : "Income"}
                 </Button>
               </div>
 
@@ -477,21 +476,21 @@ const ExpenseIncomeTracker: React.FC = () => {
                     <thead>
                       <tr className="border-b border-white/10">
                         <th className="text-left p-4 text-white font-medium">
-                          Tanggal
+                          Date
                         </th>
                         <th className="text-left p-4 text-white font-medium">
-                          Kategori
+                          Category
                         </th>
                         <th className="text-left p-4 text-white font-medium">
-                          Deskripsi
+                          Description
                         </th>
                         <th className="text-left p-4 text-white font-medium">
-                          Jumlah
+                          Amount
                         </th>
                         <th className="text-left p-4 text-white font-medium">
-                          {activeTab === "pengeluaran"
-                            ? "Metode Pembayaran"
-                            : "Pelanggan"}
+                          {activeTab === "expenses"
+                            ? "Payment Method"
+                            : "Customer"}
                         </th>
                         <th className="text-left p-4 text-white font-medium"></th>
                       </tr>
@@ -502,26 +501,26 @@ const ExpenseIncomeTracker: React.FC = () => {
                           key={item.id}
                           className="border-b border-white/5 hover:bg-white/5"
                         >
-                          <td className="p-4 text-white">{item.tanggal}</td>
+                          <td className="p-4 text-white">{item.date}</td>
                           <td className="p-4 text-white">
                             <span className="px-2 py-1 rounded-full text-xs bg-blue-500/20 text-blue-300">
-                              {item.kategori}
+                              {item.category}
                             </span>
                           </td>
-                          <td className="p-4 text-white">{item.deskripsi}</td>
+                          <td className="p-4 text-white">{item.description}</td>
                           <td
                             className={`p-4 font-semibold ${
-                              activeTab === "pengeluaran"
+                              activeTab === "expenses"
                                 ? "text-red-400"
                                 : "text-green-400"
                             }`}
                           >
-                            {formatCurrency(item.jumlah)}
+                            {formatCurrency(item.amount)}
                           </td>
                           <td className="p-4 text-white">
-                            {activeTab === "pengeluaran"
-                              ? (item as Expense).metodePembayaran
-                              : (item as Income).pelanggan}
+                            {activeTab === "expenses"
+                              ? (item as Expense).paymentMethod
+                              : (item as Income).customer}
                           </td>
                           <td className="p-4">
                             <DropdownMenu>
