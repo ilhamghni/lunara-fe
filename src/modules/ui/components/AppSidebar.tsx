@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Bot, TrendingUp, Wallet, BarChart3 } from "lucide-react";
+import { Bot, TrendingUp, Wallet, BarChart3, BanknoteArrowUp } from "lucide-react";
 import Link from "next/link";
 import { useSidebar } from "../../../app/layout"; // Adjust path sesuai struktur
 
@@ -23,7 +23,7 @@ const items = [
   {
     title: "Transactions Input",
     url: "/transactions-input",
-    icon: Bot,
+    icon: BanknoteArrowUp,
   },
   {
     title: "Financial Chatbot",
