@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Sparkles, Inbox} from "lucide-react";
+import { Sparkles, Inbox } from "lucide-react";
+import Link from "next/link";
 
 const Home = () => {
   return (
@@ -29,48 +30,77 @@ const Home = () => {
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 w-64">
-            <div className="flex items-center space-x-3 mb-3">
-              <div>
-                <h3 className="text-white font-semibold">FinChoice</h3>
-                <p className="text-white/60 text-sm">
-                  Smart guide for financial decisions
-                </p>
+          <Link href="/sales-analytics">
+            <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 w-64">
+              <div className="flex items-center space-x-3 mb-3">
+                <div>
+                  <h3 className="text-white font-semibold">Sales Analytics</h3>
+                  <p className="text-white/60 text-sm">
+                    Smart guide for financial decisions
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
+          </Link>
 
-          <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 w-64">
-            <div className="flex items-center space-x-3 mb-3">
-              <div>
-                <h3 className="text-white font-semibold">FinChoice</h3>
-                <p className="text-white/60 text-sm">
-                  Smart guide for financial decisions
-                </p>
+          <Link href="/strategic-finance">
+            <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 w-64">
+              <div className="flex items-center space-x-3 mb-3">
+                <div>
+                  <h3 className="text-white font-semibold">
+                    Strategic Finance
+                  </h3>
+                  <p className="text-white/60 text-sm">
+                    Smart guide for financial decisions
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
+          </Link>
 
-           <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 w-64">
-            <div className="flex items-center space-x-3 mb-3">
-              <div>
-                <h3 className="text-white font-semibold">FinChoice</h3>
-                <p className="text-white/60 text-sm">
-                  Smart guide for financial decisions
-                </p>
+          <Link href="/money-management">
+            <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 w-64">
+              <div className="flex items-center space-x-3 mb-3">
+                <div>
+                  <h3 className="text-white font-semibold">
+                    Income and Expenses
+                  </h3>
+                  <div className="flex flex-col space-y-2">
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-white/60 text-sm">Nett</p>
+                      <p> Rp400.000,00</p>
+                    </div>
+
+                    <div className="flex flex-row space-x-4">
+                      <div className="flex flex-col space-y-1">
+                        <p className="text-white/60 text-sm">Income</p>
+                        <p> Rp400.000,00</p>
+                      </div>
+                      <div className="flex flex-col space-y-1">
+                        <p className="text-white/60 text-sm">Expense</p>
+                        <p> Rp400.000,00</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
- <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 w-64">
-            <div className="flex items-center space-x-3 mb-3">
-              <div>
-                <h3 className="text-white font-semibold">FinChoice</h3>
-                <p className="text-white/60 text-sm">
-                  Smart guide for financial decisions
-                </p>
+          </Link>
+
+          <Link href="/ask-atos">
+            <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 w-64">
+              <div className="flex items-center space-x-3 mb-3">
+                <div>
+                  <h3 className="text-white font-semibold">
+                    FinSense Chat and tools
+                  </h3>
+                  <p className="text-white/60 text-sm">
+                    Smart guide for financial decisions
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
+          </Link>
         </div>
       </div>
     </div>
