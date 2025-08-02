@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AppSidebar from "@/modules/ui/components/AppSidebar";
+import { AuthProvider } from "@/modules/auth/context/AuthContext";
 import { createContext, useContext, useState } from "react";
 import { usePathname } from "next/navigation";
 
@@ -38,10 +39,15 @@ export const useSidebar = () => {
 const SidebarProvider = ({ children }: { children: React.ReactNode }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const pathname = usePathname();
-  
-  // Pages yang tidak memerlukan sidebar
-  const noSidebarPages = ['/', '/landing-page', '/auth/login', '/auth/register'];
-  const shouldShowSidebar = !noSidebarPages.includes(pathname);
+
+  const noSidebarPages = [
+    "/",
+    "/auth/login",
+    "/auth/register",
+  ];
+
+  const isProtectedRoute =
+    !noSidebarPages.includes(pathname) && !pathname.startsWith("/auth");
 
   return (
     <SidebarContext.Provider value={{ isExpanded, setIsExpanded }}>
@@ -50,10 +56,10 @@ const SidebarProvider = ({ children }: { children: React.ReactNode }) => {
         <div className="absolute top-40 left-40 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 right-20 w-80 h-80 bg-indigo-500/5 rounded-full blur-3xl"></div>
 
-        {shouldShowSidebar && <AppSidebar />}
+        {isProtectedRoute && <AppSidebar />}
         <main
           className={`flex-1 transition-all duration-300 ease-in-out ${
-            shouldShowSidebar ? (isExpanded ? "ml-64" : "ml-16") : "ml-0"
+            isProtectedRoute ? (isExpanded ? "ml-64" : "ml-16") : "ml-0"
           }`}
         >
           {children}
@@ -73,7 +79,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased text-white`}
       >
-        <SidebarProvider>{children}</SidebarProvider>
+        <AuthProvider>
+          <SidebarProvider>{children}</SidebarProvider>
+        </AuthProvider>
       </body>
     </html>
   );

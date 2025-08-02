@@ -363,7 +363,7 @@ const Dashboard = () => {
                   </p>
                   <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl shadow-2xl p-6 hover:from-blue-400 hover:to-blue-500 transition-all duration-300">
                     <p className="text-white">
-                      Hi, it's Atos 👋 I'm your go-to for easy financial
+                      Hi, it&apos;s Atos 👋 I&apos;m your go-to for easy financial
                       insights and stress-free decisions.
                     </p>
                   </div>

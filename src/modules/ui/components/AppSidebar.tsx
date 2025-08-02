@@ -12,6 +12,9 @@ import { useSidebar } from "../../../app/layout"; // Adjust path sesuai struktur
 import Image from "next/image";
 import logo from "@/modules/ui/assets/chrematos_logo.png";
 
+import { useAuth } from "@/modules/auth/context/AuthContext";
+import { LogOut, User } from "lucide-react";
+
 const items = [
   {
     title: "Sales Analytics",
@@ -43,6 +46,8 @@ const items = [
 const AppSidebar = () => {
   const { isExpanded, setIsExpanded } = useSidebar();
 
+  const { user, logout } = useAuth();
+
   return (
     <div
       className={`fixed left-0 top-0 h-full bg-gradient-to-b from-slate-900 to-slate-800 border-r border-slate-700/50 backdrop-blur-xl shadow-2xl transition-all duration-300 ease-in-out z-50 ${
@@ -51,7 +56,6 @@ const AppSidebar = () => {
       onMouseEnter={() => setIsExpanded(true)}
       onMouseLeave={() => setIsExpanded(false)}
     >
-      {/* Rest of sidebar code sama seperti di artifact */}
       <div className="flex flex-col h-full">
         {/* Logo/Brand Section */}
         <div className="p-4 border-b border-slate-700/30">
@@ -100,21 +104,32 @@ const AppSidebar = () => {
           </ul>
         </nav>
 
-        {/* Footer */}
-        {/* <div className="p-4 border-t border-slate-700/30">
-          <div className="flex items-center space-x-3 text-white/50 text-sm">
-            <div className="w-6 h-6 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex-shrink-0"></div>
+        {/* User Profile Section */}
+        <div className="p-4 border-t border-slate-700/30 mt-auto">
+          <div className="flex items-center space-x-3">
+            <div className="w-9 h-9 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
+              <User className="text-white w-5 h-5" />
+            </div>
             <span
-              className={`transition-all duration-300 ${
+              className={`text-white font-medium transition-all duration-300 ${
                 isExpanded
                   ? "opacity-100 translate-x-0"
                   : "opacity-0 -translate-x-4"
               }`}
             >
-              Online
+              {user?.email ?? "Guest"}
             </span>
+            <button
+              onClick={logout}
+              title="Logout"
+              className={`ml-auto p-1 rounded hover:bg-red-500/20 transition ${
+                isExpanded ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+            >
+              <LogOut className="w-5 h-5 text-red-400" />
+            </button>
           </div>
-        </div> */}
+        </div>
       </div>
     </div>
   );
