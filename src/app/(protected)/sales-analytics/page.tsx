@@ -33,8 +33,6 @@ import {
 } from "@/components/ui/chart";
 import React, { useState, useEffect } from "react";
 
-export const description = "An interactive bar chart";
-
 const chartData = [
   { date: "2024-04-01", food: 222, drink: 150 },
   { date: "2024-04-02", food: 97,  drink: 180 },
@@ -291,7 +289,7 @@ const SalesAnalytics = () => {
           <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/60 text-sm">Today's Sales</p>
+                <p className="text-white/60 text-sm">Today&apos;s Sales</p>
                 <p className="text-white text-2xl font-bold">Rp 1,850,000</p>
                 <div className="flex items-center mt-1">
                   <TrendingUp className="w-4 h-4 text-green-400 mr-1" />

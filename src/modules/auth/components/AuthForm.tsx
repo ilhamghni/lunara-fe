@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { AuthFormData } from "../types";
 import { Input } from "@/components/ui/input";
@@ -22,13 +22,15 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [redirect, setRedirect] = useState(""); // State untuk redirect
+  const [mounted, setMounted] = useState(false); // State untuk cek apakah component sudah mounted
 
-  // Ambil redirect dari query jika ada
-  const searchParams =
-    typeof window !== "undefined"
-      ? new URLSearchParams(window.location.search)
-      : null;
-  const redirect = searchParams?.get("redirect") || "";
+  // Ambil redirect dari query hanya setelah component mounted (client-side only)
+  useEffect(() => {
+    setMounted(true);
+    const searchParams = new URLSearchParams(window.location.search);
+    setRedirect(searchParams.get("redirect") || "");
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,6 +59,16 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
   };
 
   const isSubmitLoading = loading || authLoading;
+
+  const getAuthLink = (targetMode: "login" | "register") => {
+    if (!mounted) {
+      return `/auth/${targetMode}`;
+    }
+
+    return redirect
+      ? `/auth/${targetMode}?redirect=${encodeURIComponent(redirect)}`
+      : `/auth/${targetMode}`;
+  };
 
   return (
     <div className="relative">
@@ -216,13 +228,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
               {mode === "login" ? (
                 <>
                   <Link
-                    href={
-                      redirect
-                        ? `/auth/register?redirect=${encodeURIComponent(
-                            redirect
-                          )}`
-                        : "/auth/register"
-                    }
+                    href={getAuthLink("register")}
                     className="text-blue-400 hover:text-blue-300 font-medium underline"
                   >
                     Sign up here
@@ -231,11 +237,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
               ) : (
                 <>
                   <Link
-                    href={
-                      redirect
-                        ? `/auth/login?redirect=${encodeURIComponent(redirect)}`
-                        : "/auth/login"
-                    }
+                    href={getAuthLink("login")}
                     className="text-blue-400 hover:text-blue-300 font-medium underline"
                   >
                     Sign in here
