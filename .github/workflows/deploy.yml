@@ -63,3 +63,5 @@ jobs:
             --role="roles/run.invoker"
       - name: Show Output
         run: echo ${{ steps.deploy.outputs.url }}
+      - name: Show ENV
+        run: echo ${{ secrets.NEXT_PUBLIC_API_URL }}
