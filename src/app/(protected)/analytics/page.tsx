@@ -33,8 +33,6 @@ import { ChatDynamicChart } from "@/modules/analytics/components/ChatDynamicChar
 import { ChatAnalyticsAnswer } from "@/modules/analytics/components/ChatAnalyticsAnswer";
 import { ChatKeyInsights } from "@/modules/analytics/components/ChatKeyInsights";
 
-export const description = "An interactive bar chart";
-
 // Small store sales data
 const dailySalesData = [
   { day: "Mon", sales: 850000, customers: 45 },
