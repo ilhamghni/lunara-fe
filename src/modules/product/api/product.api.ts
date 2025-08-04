@@ -52,7 +52,7 @@ export async function updateProduct(
   return res.json();
 }
 
-// Activate Product
+// Activate Product (restore dari deleted)
 export async function activateProduct(id: number) {
   const res = await fetch(`${apiUrl}/api/product/activate/${id}`, {
     method: "PATCH",
@@ -72,7 +72,19 @@ export async function deleteProduct(id: number) {
   return res.json();
 }
 
-// Get All Products (include deleted)
+// Toggle Product Status
+export async function toggleProductStatus(
+  id: number,
+  isCurrentlyActive: boolean
+) {
+  if (isCurrentlyActive) {
+    return await deleteProduct(id);
+  } else {
+    return await activateProduct(id);
+  }
+}
+
+// Get All Products)
 export async function getAllProducts() {
   const res = await fetch(`${apiUrl}/api/products`, {
     method: "GET",

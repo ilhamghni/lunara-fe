@@ -6,6 +6,7 @@ import {
   updateProduct,
   deleteProduct,
   activateProduct,
+  toggleProductStatus,
 } from "./api/product.api";
 import {
   getAllTypes,
@@ -13,6 +14,7 @@ import {
   updateType,
   deleteType,
   activateType,
+  toggleTypeStatus,
 } from "./api/type.api";
 import {
   getAllSubTypes,
@@ -20,17 +22,10 @@ import {
   updateSubType,
   deleteSubType,
   activateSubType,
+  toggleSubTypeStatus,
 } from "./api/sub-type.api";
 import { Product, ProductCreateInput, Type, SubType } from "./types";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import {
   Table,
   TableBody,
@@ -39,15 +34,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import {
   Plus,
   Edit,
@@ -56,7 +44,14 @@ import {
   Package,
   Tag,
   Hash,
+  Eye,
+  EyeOff,
 } from "lucide-react";
+
+// Import komponen form
+import ProductFormCard from "./components/ProductFormCard";
+import TypeFormCard from "./components/TypeFormCard";
+import SubTypeFormCard from "./components/SubTypeFormCard";
 
 export default function ProductManager() {
   // State
@@ -66,7 +61,12 @@ export default function ProductManager() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Modal state - menggunakan Dialog untuk menghindari double modal
+  // Show deleted items toggle
+  const [showDeletedProducts, setShowDeletedProducts] = useState(false);
+  const [showDeletedTypes, setShowDeletedTypes] = useState(false);
+  const [showDeletedSubTypes, setShowDeletedSubTypes] = useState(false);
+
+  // Modal state
   const [showProductModal, setShowProductModal] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
 
@@ -110,9 +110,9 @@ export default function ProductManager() {
         getAllTypes(),
         getAllSubTypes(),
       ]);
-      setProducts(prod.products);
-      setTypes(typ.types);
-      setSubTypes(sub.sub_types);
+      setProducts(prod.products || prod);
+      setTypes(typ.types || typ);
+      setSubTypes(sub.sub_types || sub);
     } catch (err: unknown) {
       setError(handleError(err) || "Failed to fetch data");
     } finally {
@@ -123,6 +123,16 @@ export default function ProductManager() {
   useEffect(() => {
     fetchAll();
   }, [fetchAll]);
+
+  // Filter data berdasarkan deleted_at
+  const activeProducts = products.filter((p) => !p.deleted_at);
+  const deletedProducts = products.filter((p) => p.deleted_at);
+
+  const activeTypes = types.filter((t) => !t.deleted_at);
+  const deletedTypes = types.filter((t) => t.deleted_at);
+
+  const activeSubTypes = subTypes.filter((s) => !s.deleted_at);
+  const deletedSubTypes = subTypes.filter((s) => s.deleted_at);
 
   // Product CRUD
   const handleProductSubmit = async (e: React.FormEvent) => {
@@ -192,6 +202,19 @@ export default function ProductManager() {
     }
   };
 
+  // Toggle Product Status
+  const handleToggleProductStatus = async (
+    id: number,
+    isCurrentlyActive: boolean
+  ) => {
+    try {
+      await toggleProductStatus(id, isCurrentlyActive);
+      fetchAll();
+    } catch (err: unknown) {
+      setError(handleError(err) || "Failed to toggle product status");
+    }
+  };
+
   // Type CRUD
   const handleTypeSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -241,6 +264,19 @@ export default function ProductManager() {
       setError(handleError(err) || "Failed to activate type");
     } finally {
       setLoading(false);
+    }
+  };
+
+  // Toggle Type Status
+  const handleToggleTypeStatus = async (
+    id: number,
+    isCurrentlyActive: boolean
+  ) => {
+    try {
+      await toggleTypeStatus(id, isCurrentlyActive);
+      fetchAll();
+    } catch (err: unknown) {
+      setError(handleError(err) || "Failed to toggle type status");
     }
   };
 
@@ -301,8 +337,21 @@ export default function ProductManager() {
     }
   };
 
-  // Filter subtypes sesuai type yang dipilih
-  const filteredSubTypes = subTypes.filter(
+  // Toggle SubType Status
+  const handleToggleSubTypeStatus = async (
+    id: number,
+    isCurrentlyActive: boolean
+  ) => {
+    try {
+      await toggleSubTypeStatus(id, isCurrentlyActive);
+      fetchAll();
+    } catch (err: unknown) {
+      setError(handleError(err) || "Failed to toggle sub type status");
+    }
+  };
+
+  // Filter subtypes sesuai type yang dipilih (hanya yang aktif)
+  const filteredSubTypes = activeSubTypes.filter(
     (st) => st.type_id === productForm.type_id
   );
 
@@ -314,6 +363,185 @@ export default function ProductManager() {
       minimumFractionDigits: 0,
     }).format(amount);
   };
+
+  // Render product table
+  const renderProductTable = (productList: Product[], isDeleted = false) => (
+    <div className="overflow-x-auto">
+      <Table>
+        <TableHeader>
+          <TableRow className="border-gray-700">
+            <TableHead className="text-gray-300">Name</TableHead>
+            <TableHead className="text-gray-300">Type</TableHead>
+            <TableHead className="text-gray-300">Sub Type</TableHead>
+            <TableHead className="text-gray-300">Price</TableHead>
+            <TableHead className="text-gray-300">Cost</TableHead>
+            <TableHead className="text-gray-300">Margin</TableHead>
+            <TableHead className="text-gray-300">Status</TableHead>
+            <TableHead className="text-gray-300">Actions</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {productList.map((product) => {
+            const margin = product.price - product.cost;
+            const marginPercent =
+              product.price > 0 ? (margin / product.price) * 100 : 0;
+            const isActive = !product.deleted_at;
+
+            return (
+              <TableRow key={product.id} className="border-gray-700">
+                <TableCell className="text-white font-medium">
+                  <div className="flex items-center space-x-2">
+                    <Package className="w-4 h-4 text-gray-400" />
+                    <span
+                      className={isDeleted ? "line-through text-gray-500" : ""}
+                    >
+                      {product.name}
+                    </span>
+                  </div>
+                </TableCell>
+                <TableCell className="text-gray-300">
+                  <Badge
+                    variant="outline"
+                    className={
+                      isDeleted
+                        ? "border-gray-500/20 text-gray-500"
+                        : "border-blue-500/20 text-blue-300"
+                    }
+                  >
+                    {types.find((t) => t.id === product.type_id)?.name || "-"}
+                  </Badge>
+                </TableCell>
+                <TableCell
+                  className={isDeleted ? "text-gray-500" : "text-gray-300"}
+                >
+                  {subTypes.find((s) => s.id === product.sub_type_id)?.name ||
+                    "-"}
+                </TableCell>
+                <TableCell
+                  className={
+                    isDeleted
+                      ? "text-gray-500 font-medium"
+                      : "text-green-400 font-medium"
+                  }
+                >
+                  {formatCurrency(product.price)}
+                </TableCell>
+                <TableCell
+                  className={
+                    isDeleted
+                      ? "text-gray-500 font-medium"
+                      : "text-red-400 font-medium"
+                  }
+                >
+                  {formatCurrency(product.cost)}
+                </TableCell>
+                <TableCell>
+                  <div className="flex flex-col">
+                    <span
+                      className={`font-medium ${
+                        isDeleted
+                          ? "text-gray-500"
+                          : margin >= 0
+                          ? "text-green-400"
+                          : "text-red-400"
+                      }`}
+                    >
+                      {formatCurrency(margin)}
+                    </span>
+                    <span
+                      className={`text-xs ${
+                        isDeleted
+                          ? "text-gray-600"
+                          : marginPercent >= 0
+                          ? "text-green-300"
+                          : "text-red-300"
+                      }`}
+                    >
+                      {marginPercent.toFixed(1)}%
+                    </span>
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <div className="flex items-center space-x-3">
+                    <div className="flex flex-col space-y-1">
+                      <Badge
+                        variant={isActive ? "default" : "destructive"}
+                        className={
+                          isActive
+                            ? "bg-green-500/20 text-green-300"
+                            : "bg-red-500/20 text-red-300"
+                        }
+                      >
+                        {isActive ? "Active" : "Inactive"}
+                      </Badge>
+                      <div className="flex space-x-1">
+                        {product.is_service && (
+                          <Badge
+                            variant="secondary"
+                            className={`text-xs ${
+                              isDeleted
+                                ? "bg-gray-500/20 text-gray-400"
+                                : "bg-blue-500/20 text-blue-300"
+                            }`}
+                          >
+                            Service
+                          </Badge>
+                        )}
+                        {product.is_processed && (
+                          <Badge
+                            variant="secondary"
+                            className={`text-xs ${
+                              isDeleted
+                                ? "bg-gray-500/20 text-gray-400"
+                                : "bg-purple-500/20 text-purple-300"
+                            }`}
+                          >
+                            Processed
+                          </Badge>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Switch
+                        checked={isActive}
+                        onCheckedChange={() =>
+                          handleToggleProductStatus(product.id, isActive)
+                        }
+                        className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-red-500"
+                      />
+                    </div>
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <div className="flex space-x-2">
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="text-blue-400 hover:text-blue-300 hover:bg-blue-500/20"
+                      onClick={() => handleEditProduct(product)}
+                    >
+                      <Edit className="w-4 h-4" />
+                    </Button>
+                    {isDeleted && (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="text-green-400 hover:text-green-300 hover:bg-green-500/20"
+                        onClick={() => handleActivateProduct(product.id)}
+                        title="Restore product"
+                      >
+                        <RotateCcw className="w-4 h-4" />
+                      </Button>
+                    )}
+                  </div>
+                </TableCell>
+              </TableRow>
+            );
+          })}
+        </TableBody>
+      </Table>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-gray-900 to-slate-800 p-6">
@@ -337,6 +565,85 @@ export default function ProductManager() {
         {error && (
           <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-4">
             <p className="text-red-400">{error}</p>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="mt-2 text-red-300 hover:text-red-200"
+              onClick={() => setError(null)}
+            >
+              ✕ Dismiss
+            </Button>
+          </div>
+        )}
+
+        {/* Product Form Modal */}
+        {showProductModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+            <ProductFormCard
+              form={productForm}
+              setForm={setProductForm}
+              types={activeTypes}
+              subTypes={activeSubTypes}
+              onSubmit={handleProductSubmit}
+              loading={loading}
+              error={error}
+              onShowTypeModal={() => setShowTypeModal(true)}
+              onShowSubTypeModal={() => setShowSubTypeModal(true)}
+              isEdit={!!editingProduct}
+              onClose={() => {
+                setShowProductModal(false);
+                setEditingProduct(null);
+                setProductForm({
+                  name: "",
+                  price: 0,
+                  cost: 0,
+                  is_service: false,
+                  is_processed: false,
+                  type_id: 0,
+                  sub_type_id: undefined,
+                });
+              }}
+            />
+          </div>
+        )}
+
+        {/* Type Form Modal */}
+        {showTypeModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+            <TypeFormCard
+              name={typeName}
+              setName={setTypeName}
+              onSubmit={handleTypeSubmit}
+              loading={loading}
+              isEdit={!!editingType}
+              onClose={() => {
+                setShowTypeModal(false);
+                setEditingType(null);
+                setTypeName("");
+              }}
+            />
+          </div>
+        )}
+
+        {/* SubType Form Modal */}
+        {showSubTypeModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+            <SubTypeFormCard
+              name={subTypeName}
+              setName={setSubTypeName}
+              typeId={subTypeTypeId}
+              setTypeId={setSubTypeTypeId}
+              types={activeTypes}
+              onSubmit={handleSubTypeSubmit}
+              loading={loading}
+              isEdit={!!editingSubType}
+              onClose={() => {
+                setShowSubTypeModal(false);
+                setEditingSubType(null);
+                setSubTypeName("");
+                setSubTypeTypeId(0);
+              }}
+            />
           </div>
         )}
 
@@ -350,368 +657,78 @@ export default function ProductManager() {
                 variant="secondary"
                 className="bg-blue-500/20 text-blue-300"
               >
-                {products.length} items
+                {activeProducts.length} active
               </Badge>
-            </div>
-            <Dialog open={showProductModal} onOpenChange={setShowProductModal}>
-              <DialogTrigger asChild>
-                <Button
-                  className="bg-blue-600 hover:bg-blue-700 text-white"
-                  onClick={() => {
-                    setEditingProduct(null);
-                    setProductForm({
-                      name: "",
-                      price: 0,
-                      cost: 0,
-                      is_service: false,
-                      is_processed: false,
-                      type_id: 0,
-                      sub_type_id: undefined,
-                    });
-                  }}
+              {deletedProducts.length > 0 && (
+                <Badge
+                  variant="secondary"
+                  className="bg-red-500/20 text-red-300"
                 >
-                  <Plus className="w-4 h-4 mr-2" />
-                  Add Product
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="bg-gray-900 border-gray-700 text-white max-w-lg">
-                <DialogHeader>
-                  <DialogTitle>
-                    {editingProduct ? "Edit Product" : "Add New Product"}
-                  </DialogTitle>
-                  <DialogDescription className="text-gray-400">
-                    {editingProduct
-                      ? "Update product information"
-                      : "Create a new product for your inventory"}
-                  </DialogDescription>
-                </DialogHeader>
-                <form onSubmit={handleProductSubmit} className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-white mb-2">
-                      Product Name
-                    </label>
-                    <Input
-                      className="bg-gray-800 text-white border-gray-700 placeholder:text-gray-400"
-                      placeholder="Enter product name"
-                      value={productForm.name}
-                      onChange={(e) =>
-                        setProductForm({ ...productForm, name: e.target.value })
-                      }
-                      required
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Price
-                      </label>
-                      <Input
-                        className="bg-gray-800 text-white border-gray-700 placeholder:text-gray-400"
-                        type="number"
-                        placeholder="0"
-                        value={productForm.price}
-                        onChange={(e) =>
-                          setProductForm({
-                            ...productForm,
-                            price: Number(e.target.value),
-                          })
-                        }
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Cost
-                      </label>
-                      <Input
-                        className="bg-gray-800 text-white border-gray-700 placeholder:text-gray-400"
-                        type="number"
-                        placeholder="0"
-                        value={productForm.cost}
-                        onChange={(e) =>
-                          setProductForm({
-                            ...productForm,
-                            cost: Number(e.target.value),
-                          })
-                        }
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Type
-                      </label>
-                      <div className="flex space-x-2">
-                        <Select
-                          value={
-                            productForm.type_id
-                              ? String(productForm.type_id)
-                              : undefined
-                          }
-                          onValueChange={(value) => {
-                            setProductForm({
-                              ...productForm,
-                              type_id: value ? Number(value) : 0,
-                              sub_type_id: undefined,
-                            });
-                          }}
-                        >
-                          <SelectTrigger className="bg-gray-800 text-white border-gray-700">
-                            <SelectValue placeholder="Select Type" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {types.map((type) => (
-                              <SelectItem key={type.id} value={String(type.id)}>
-                                {type.name}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setShowTypeModal(true)}
-                        >
-                          <Plus className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Sub Type
-                      </label>
-                      <div className="flex space-x-2">
-                        <Select
-                          value={
-                            productForm.sub_type_id
-                              ? String(productForm.sub_type_id)
-                              : undefined
-                          }
-                          onValueChange={(value) => {
-                            setProductForm({
-                              ...productForm,
-                              sub_type_id: value ? Number(value) : undefined,
-                            });
-                          }}
-                        >
-                          <SelectTrigger className="bg-gray-800 text-white border-gray-700">
-                            <SelectValue placeholder="Select Sub Type" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {filteredSubTypes.map((sub) => (
-                              <SelectItem key={sub.id} value={String(sub.id)}>
-                                {sub.name}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setShowSubTypeModal(true)}
-                        >
-                          <Plus className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex space-x-4">
-                    <label className="flex items-center space-x-2 text-white">
-                      <input
-                        type="checkbox"
-                        checked={productForm.is_service}
-                        onChange={(e) =>
-                          setProductForm({
-                            ...productForm,
-                            is_service: e.target.checked,
-                          })
-                        }
-                        className="rounded"
-                      />
-                      <span>Service</span>
-                    </label>
-                    <label className="flex items-center space-x-2 text-white">
-                      <input
-                        type="checkbox"
-                        checked={productForm.is_processed}
-                        onChange={(e) =>
-                          setProductForm({
-                            ...productForm,
-                            is_processed: e.target.checked,
-                          })
-                        }
-                        className="rounded"
-                      />
-                      <span>Processed</span>
-                    </label>
-                  </div>
-
-                  <Button
-                    type="submit"
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-                    disabled={loading}
-                  >
-                    {loading
-                      ? "Saving..."
-                      : editingProduct
-                      ? "Update Product"
-                      : "Add Product"}
-                  </Button>
-                </form>
-              </DialogContent>
-            </Dialog>
+                  {deletedProducts.length} inactive
+                </Badge>
+              )}
+            </div>
+            <div className="flex items-center space-x-4">
+              {deletedProducts.length > 0 && (
+                <div className="flex items-center space-x-2">
+                  <Switch
+                    checked={showDeletedProducts}
+                    onCheckedChange={setShowDeletedProducts}
+                  />
+                  <span className="text-sm text-gray-400">Show inactive</span>
+                  {showDeletedProducts ? (
+                    <Eye className="w-4 h-4 text-gray-400" />
+                  ) : (
+                    <EyeOff className="w-4 h-4 text-gray-400" />
+                  )}
+                </div>
+              )}
+              <Button
+                className="bg-blue-600 hover:bg-blue-700 text-white"
+                onClick={() => {
+                  setEditingProduct(null);
+                  setProductForm({
+                    name: "",
+                    price: 0,
+                    cost: 0,
+                    is_service: false,
+                    is_processed: false,
+                    type_id: 0,
+                    sub_type_id: undefined,
+                  });
+                  setShowProductModal(true);
+                }}
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                Add Product
+              </Button>
+            </div>
           </div>
 
-          {/* Products Table */}
-          <div className="overflow-x-auto">
-            <Table>
-              <TableHeader>
-                <TableRow className="border-gray-700">
-                  <TableHead className="text-gray-300">Name</TableHead>
-                  <TableHead className="text-gray-300">Type</TableHead>
-                  <TableHead className="text-gray-300">Sub Type</TableHead>
-                  <TableHead className="text-gray-300">Price</TableHead>
-                  <TableHead className="text-gray-300">Cost</TableHead>
-                  <TableHead className="text-gray-300">Margin</TableHead>
-                  <TableHead className="text-gray-300">Status</TableHead>
-                  <TableHead className="text-gray-300">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {products.map((product) => {
-                  const margin = product.price - product.cost;
-                  const marginPercent =
-                    product.price > 0 ? (margin / product.price) * 100 : 0;
+          {/* Active Products Table */}
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-lg font-semibold text-white mb-4 flex items-center space-x-2">
+                <Badge className="bg-green-500/20 text-green-300">
+                  Active Products
+                </Badge>
+              </h3>
+              {renderProductTable(activeProducts, false)}
+            </div>
 
-                  return (
-                    <TableRow
-                      key={product.id}
-                      className={`border-gray-700 ${
-                        product.deleted_at ? "opacity-50" : ""
-                      }`}
-                    >
-                      <TableCell className="text-white font-medium">
-                        <div className="flex items-center space-x-2">
-                          <Package className="w-4 h-4 text-gray-400" />
-                          <span>{product.name}</span>
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-gray-300">
-                        <Badge
-                          variant="outline"
-                          className="border-blue-500/20 text-blue-300"
-                        >
-                          {types.find((t) => t.id === product.type_id)?.name ||
-                            "-"}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-gray-300">
-                        {subTypes.find((s) => s.id === product.sub_type_id)
-                          ?.name || "-"}
-                      </TableCell>
-                      <TableCell className="text-green-400 font-medium">
-                        {formatCurrency(product.price)}
-                      </TableCell>
-                      <TableCell className="text-red-400 font-medium">
-                        {formatCurrency(product.cost)}
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex flex-col">
-                          <span
-                            className={`font-medium ${
-                              margin >= 0 ? "text-green-400" : "text-red-400"
-                            }`}
-                          >
-                            {formatCurrency(margin)}
-                          </span>
-                          <span
-                            className={`text-xs ${
-                              marginPercent >= 0
-                                ? "text-green-300"
-                                : "text-red-300"
-                            }`}
-                          >
-                            {marginPercent.toFixed(1)}%
-                          </span>
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex flex-col space-y-1">
-                          <Badge
-                            variant={
-                              product.deleted_at ? "destructive" : "default"
-                            }
-                            className={
-                              product.deleted_at
-                                ? "bg-red-500/20 text-red-300"
-                                : "bg-green-500/20 text-green-300"
-                            }
-                          >
-                            {product.deleted_at ? "Deleted" : "Active"}
-                          </Badge>
-                          <div className="flex space-x-1">
-                            {product.is_service && (
-                              <Badge
-                                variant="secondary"
-                                className="text-xs bg-blue-500/20 text-blue-300"
-                              >
-                                Service
-                              </Badge>
-                            )}
-                            {product.is_processed && (
-                              <Badge
-                                variant="secondary"
-                                className="text-xs bg-purple-500/20 text-purple-300"
-                              >
-                                Processed
-                              </Badge>
-                            )}
-                          </div>
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex space-x-2">
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            className="text-blue-400 hover:text-blue-300 hover:bg-blue-500/20"
-                            onClick={() => handleEditProduct(product)}
-                          >
-                            <Edit className="w-4 h-4" />
-                          </Button>
-                          {product.deleted_at ? (
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              className="text-green-400 hover:text-green-300 hover:bg-green-500/20"
-                              onClick={() => handleActivateProduct(product.id)}
-                            >
-                              <RotateCcw className="w-4 h-4" />
-                            </Button>
-                          ) : (
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              className="text-red-400 hover:text-red-300 hover:bg-red-500/20"
-                              onClick={() => handleDeleteProduct(product.id)}
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </Button>
-                          )}
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
+            {/* Deleted Products Table */}
+            {showDeletedProducts && deletedProducts.length > 0 && (
+              <div>
+                <h3 className="text-lg font-semibold text-white mb-4 flex items-center space-x-2">
+                  <Badge className="bg-red-500/20 text-red-300">
+                    Inactive Products
+                  </Badge>
+                </h3>
+                <div className="opacity-75">
+                  {renderProductTable(deletedProducts, true)}
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
@@ -727,124 +744,127 @@ export default function ProductManager() {
                   variant="secondary"
                   className="bg-green-500/20 text-green-300"
                 >
-                  {types.length} items
+                  {activeTypes.length} active
                 </Badge>
-              </div>
-              <Dialog open={showTypeModal} onOpenChange={setShowTypeModal}>
-                <DialogTrigger asChild>
-                  <Button
-                    size="sm"
-                    className="bg-green-600 hover:bg-green-700 text-white"
-                    onClick={() => {
-                      setEditingType(null);
-                      setTypeName("");
-                    }}
+                {deletedTypes.length > 0 && (
+                  <Badge
+                    variant="secondary"
+                    className="bg-red-500/20 text-red-300"
                   >
-                    <Plus className="w-4 h-4 mr-2" />
-                    Add Type
-                  </Button>
-                </DialogTrigger>
-                <DialogContent className="bg-gray-900 border-gray-700 text-white">
-                  <DialogHeader>
-                    <DialogTitle>
-                      {editingType ? "Edit Type" : "Add New Type"}
-                    </DialogTitle>
-                    <DialogDescription className="text-gray-400">
-                      {editingType
-                        ? "Update type information"
-                        : "Create a new product type"}
-                    </DialogDescription>
-                  </DialogHeader>
-                  <form onSubmit={handleTypeSubmit} className="space-y-4">
-                    <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Type Name
-                      </label>
-                      <Input
-                        className="bg-gray-800 text-white border-gray-700 placeholder:text-gray-400"
-                        placeholder="Enter type name"
-                        value={typeName}
-                        onChange={(e) => setTypeName(e.target.value)}
-                        required
-                      />
-                    </div>
-                    <Button
-                      type="submit"
-                      className="w-full bg-green-600 hover:bg-green-700 text-white"
-                      disabled={loading}
-                    >
-                      {loading
-                        ? "Saving..."
-                        : editingType
-                        ? "Update Type"
-                        : "Add Type"}
-                    </Button>
-                  </form>
-                </DialogContent>
-              </Dialog>
+                    {deletedTypes.length} inactive
+                  </Badge>
+                )}
+              </div>
+              <div className="flex items-center space-x-4">
+                {deletedTypes.length > 0 && (
+                  <div className="flex items-center space-x-2">
+                    <Switch
+                      checked={showDeletedTypes}
+                      onCheckedChange={setShowDeletedTypes}
+                    />
+                    <span className="text-xs text-gray-400">Show inactive</span>
+                  </div>
+                )}
+                <Button
+                  size="sm"
+                  className="bg-green-600 hover:bg-green-700 text-white"
+                  onClick={() => {
+                    setEditingType(null);
+                    setTypeName("");
+                    setShowTypeModal(true);
+                  }}
+                >
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add Type
+                </Button>
+              </div>
             </div>
 
-            <div className="space-y-3 max-h-96 overflow-y-auto">
-              {types.map((type) => (
-                <div
-                  key={type.id}
-                  className={`flex items-center justify-between p-3 rounded-lg border ${
-                    type.deleted_at
-                      ? "border-red-500/20 bg-red-500/5"
-                      : "border-gray-700 bg-gray-800/50"
-                  }`}
-                >
-                  <div className="flex items-center space-x-3">
-                    <Tag className="w-4 h-4 text-green-400" />
-                    <span
-                      className={`font-medium ${
-                        type.deleted_at ? "text-gray-500" : "text-white"
-                      }`}
+            <div className="space-y-4 max-h-96 overflow-y-auto">
+              {/* Active Types */}
+              <div className="space-y-3">
+                {activeTypes.map((type) => {
+                  const isActive = !type.deleted_at;
+                  return (
+                    <div
+                      key={type.id}
+                      className="flex items-center justify-between p-3 rounded-lg border border-gray-700 bg-gray-800/50"
                     >
-                      {type.name}
-                    </span>
-                    <Badge
-                      variant={type.deleted_at ? "destructive" : "default"}
-                      className={
-                        type.deleted_at
-                          ? "bg-red-500/20 text-red-300"
-                          : "bg-green-500/20 text-green-300"
-                      }
-                    >
-                      {type.deleted_at ? "Deleted" : "Active"}
-                    </Badge>
-                  </div>
-                  <div className="flex space-x-2">
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="text-blue-400 hover:text-blue-300 hover:bg-blue-500/20"
-                      onClick={() => handleEditType(type)}
-                    >
-                      <Edit className="w-4 h-4" />
-                    </Button>
-                    {type.deleted_at ? (
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        className="text-green-400 hover:text-green-300 hover:bg-green-500/20"
-                        onClick={() => handleActivateType(type.id)}
+                      <div className="flex items-center space-x-3">
+                        <Tag className="w-4 h-4 text-green-400" />
+                        <span className="font-medium text-white">
+                          {type.name}
+                        </span>
+                        <Badge className="bg-green-500/20 text-green-300">
+                          Active
+                        </Badge>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Switch
+                          checked={isActive}
+                          onCheckedChange={() =>
+                            handleToggleTypeStatus(type.id, isActive)
+                          }
+                          className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-red-500"
+                        />
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="text-blue-400 hover:text-blue-300 hover:bg-blue-500/20"
+                          onClick={() => handleEditType(type)}
+                        >
+                          <Edit className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Deleted Types */}
+              {showDeletedTypes && deletedTypes.length > 0 && (
+                <div className="space-y-3 pt-4 border-t border-gray-700">
+                  <h4 className="text-sm font-medium text-gray-400">
+                    Inactive Types
+                  </h4>
+                  {deletedTypes.map((type) => {
+                    const isActive = !type.deleted_at;
+                    return (
+                      <div
+                        key={type.id}
+                        className="flex items-center justify-between p-3 rounded-lg border border-red-500/20 bg-red-500/5 opacity-75"
                       >
-                        <RotateCcw className="w-4 h-4" />
-                      </Button>
-                    ) : (
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        className="text-red-400 hover:text-red-300 hover:bg-red-500/20"
-                        onClick={() => handleDeleteType(type.id)}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    )}
-                  </div>
+                        <div className="flex items-center space-x-3">
+                          <Tag className="w-4 h-4 text-red-400" />
+                          <span className="font-medium text-gray-400 line-through">
+                            {type.name}
+                          </span>
+                          <Badge className="bg-red-500/20 text-red-300">
+                            Inactive
+                          </Badge>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <Switch
+                            checked={isActive}
+                            onCheckedChange={() =>
+                              handleToggleTypeStatus(type.id, isActive)
+                            }
+                            className="data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-red-500"
+                          />
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="text-blue-400 hover:text-blue-300 hover:bg-blue-500/20"
+                            onClick={() => handleEditType(type)}
+                          >
+                            <Edit className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-              ))}
+              )}
             </div>
           </div>
 
@@ -858,158 +878,140 @@ export default function ProductManager() {
                   variant="secondary"
                   className="bg-purple-500/20 text-purple-300"
                 >
-                  {subTypes.length} items
+                  {activeSubTypes.length} active
                 </Badge>
-              </div>
-              <Dialog
-                open={showSubTypeModal}
-                onOpenChange={setShowSubTypeModal}
-              >
-                <DialogTrigger asChild>
-                  <Button
-                    size="sm"
-                    className="bg-purple-600 hover:bg-purple-700 text-white"
-                    onClick={() => {
-                      setEditingSubType(null);
-                      setSubTypeName("");
-                      setSubTypeTypeId(0);
-                    }}
+                {deletedSubTypes.length > 0 && (
+                  <Badge
+                    variant="secondary"
+                    className="bg-red-500/20 text-red-300"
                   >
-                    <Plus className="w-4 h-4 mr-2" />
-                    Add Sub Type
-                  </Button>
-                </DialogTrigger>
-                <DialogContent className="bg-gray-900 border-gray-700 text-white">
-                  <DialogHeader>
-                    <DialogTitle>
-                      {editingSubType ? "Edit Sub Type" : "Add New Sub Type"}
-                    </DialogTitle>
-                    <DialogDescription className="text-gray-400">
-                      {editingSubType
-                        ? "Update sub type information"
-                        : "Create a new product sub type"}
-                    </DialogDescription>
-                  </DialogHeader>
-                  <form onSubmit={handleSubTypeSubmit} className="space-y-4">
-                    <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Sub Type Name
-                      </label>
-                      <Input
-                        className="bg-gray-800 text-white border-gray-700 placeholder:text-gray-400"
-                        placeholder="Enter sub type name"
-                        value={subTypeName}
-                        onChange={(e) => setSubTypeName(e.target.value)}
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Parent Type
-                      </label>
-                      <Select
-                        value={
-                          subTypeTypeId ? String(subTypeTypeId) : undefined
-                        }
-                        onValueChange={(value) =>
-                          setSubTypeTypeId(Number(value))
-                        }
-                      >
-                        <SelectTrigger className="bg-gray-800 text-white border-gray-700">
-                          <SelectValue placeholder="Select Type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {types.map((type) => (
-                            <SelectItem key={type.id} value={String(type.id)}>
-                              {type.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <Button
-                      type="submit"
-                      className="w-full bg-purple-600 hover:bg-purple-700 text-white"
-                      disabled={loading}
-                    >
-                      {loading
-                        ? "Saving..."
-                        : editingSubType
-                        ? "Update Sub Type"
-                        : "Add Sub Type"}
-                    </Button>
-                  </form>
-                </DialogContent>
-              </Dialog>
+                    {deletedSubTypes.length} inactive
+                  </Badge>
+                )}
+              </div>
+              <div className="flex items-center space-x-4">
+                {deletedSubTypes.length > 0 && (
+                  <div className="flex items-center space-x-2">
+                    <Switch
+                      checked={showDeletedSubTypes}
+                      onCheckedChange={setShowDeletedSubTypes}
+                    />
+                    <span className="text-xs text-gray-400">Show inactive</span>
+                  </div>
+                )}
+                <Button
+                  size="sm"
+                  className="bg-purple-600 hover:bg-purple-700 text-white"
+                  onClick={() => {
+                    setEditingSubType(null);
+                    setSubTypeName("");
+                    setSubTypeTypeId(0);
+                    setShowSubTypeModal(true);
+                  }}
+                >
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add Sub Type
+                </Button>
+              </div>
             </div>
 
-            <div className="space-y-3 max-h-96 overflow-y-auto">
-              {subTypes.map((subType) => (
-                <div
-                  key={subType.id}
-                  className={`flex items-center justify-between p-3 rounded-lg border ${
-                    subType.deleted_at
-                      ? "border-red-500/20 bg-red-500/5"
-                      : "border-gray-700 bg-gray-800/50"
-                  }`}
-                >
-                  <div className="flex items-center space-x-3">
-                    <Hash className="w-4 h-4 text-purple-400" />
-                    <div className="flex flex-col">
-                      <span
-                        className={`font-medium ${
-                          subType.deleted_at ? "text-gray-500" : "text-white"
-                        }`}
-                      >
-                        {subType.name}
-                      </span>
-                      <span className="text-xs text-gray-400">
-                        {types.find((t) => t.id === subType.type_id)?.name ||
-                          "No parent"}
-                      </span>
+            <div className="space-y-4 max-h-96 overflow-y-auto">
+              {/* Active SubTypes */}
+              <div className="space-y-3">
+                {activeSubTypes.map((subType) => {
+                  const isActive = !subType.deleted_at;
+                  return (
+                    <div
+                      key={subType.id}
+                      className="flex items-center justify-between p-3 rounded-lg border border-gray-700 bg-gray-800/50"
+                    >
+                      <div className="flex items-center space-x-3">
+                        <Hash className="w-4 h-4 text-purple-400" />
+                        <div className="flex flex-col">
+                          <span className="font-medium text-white">
+                            {subType.name}
+                          </span>
+                          <span className="text-xs text-gray-400">
+                            {types.find((t) => t.id === subType.type_id)
+                              ?.name || "No parent"}
+                          </span>
+                        </div>
+                        <Badge className="bg-purple-500/20 text-purple-300">
+                          Active
+                        </Badge>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Switch
+                          checked={isActive}
+                          onCheckedChange={() =>
+                            handleToggleSubTypeStatus(subType.id, isActive)
+                          }
+                          className="data-[state=checked]:bg-purple-500 data-[state=unchecked]:bg-red-500"
+                        />
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="text-blue-400 hover:text-blue-300 hover:bg-blue-500/20"
+                          onClick={() => handleEditSubType(subType)}
+                        >
+                          <Edit className="w-4 h-4" />
+                        </Button>
+                      </div>
                     </div>
-                    <Badge
-                      variant={subType.deleted_at ? "destructive" : "default"}
-                      className={
-                        subType.deleted_at
-                          ? "bg-red-500/20 text-red-300"
-                          : "bg-purple-500/20 text-purple-300"
-                      }
-                    >
-                      {subType.deleted_at ? "Deleted" : "Active"}
-                    </Badge>
-                  </div>
-                  <div className="flex space-x-2">
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="text-blue-400 hover:text-blue-300 hover:bg-blue-500/20"
-                      onClick={() => handleEditSubType(subType)}
-                    >
-                      <Edit className="w-4 h-4" />
-                    </Button>
-                    {subType.deleted_at ? (
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        className="text-green-400 hover:text-green-300 hover:bg-green-500/20"
-                        onClick={() => handleActivateSubType(subType.id)}
+                  );
+                })}
+              </div>
+
+              {/* Deleted SubTypes */}
+              {showDeletedSubTypes && deletedSubTypes.length > 0 && (
+                <div className="space-y-3 pt-4 border-t border-gray-700">
+                  <h4 className="text-sm font-medium text-gray-400">
+                    Inactive Sub Types
+                  </h4>
+                  {deletedSubTypes.map((subType) => {
+                    const isActive = !subType.deleted_at;
+                    return (
+                      <div
+                        key={subType.id}
+                        className="flex items-center justify-between p-3 rounded-lg border border-red-500/20 bg-red-500/5 opacity-75"
                       >
-                        <RotateCcw className="w-4 h-4" />
-                      </Button>
-                    ) : (
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        className="text-red-400 hover:text-red-300 hover:bg-red-500/20"
-                        onClick={() => handleDeleteSubType(subType.id)}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    )}
-                  </div>
+                        <div className="flex items-center space-x-3">
+                          <Hash className="w-4 h-4 text-red-400" />
+                          <div className="flex flex-col">
+                            <span className="font-medium text-gray-400 line-through">
+                              {subType.name}
+                            </span>
+                            <span className="text-xs text-gray-500">
+                              {types.find((t) => t.id === subType.type_id)
+                                ?.name || "No parent"}
+                            </span>
+                          </div>
+                          <Badge className="bg-red-500/20 text-red-300">
+                            Inactive
+                          </Badge>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <Switch
+                            checked={isActive}
+                            onCheckedChange={() =>
+                              handleToggleSubTypeStatus(subType.id, isActive)
+                            }
+                            className="data-[state=checked]:bg-purple-500 data-[state=unchecked]:bg-red-500"
+                          />
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="text-blue-400 hover:text-blue-300 hover:bg-blue-500/20"
+                            onClick={() => handleEditSubType(subType)}
+                          >
+                            <Edit className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-              ))}
+              )}
             </div>
           </div>
         </div>

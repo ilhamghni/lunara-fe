@@ -33,7 +33,7 @@ export async function updateType(id: number, data: Partial<{ name: string }>) {
   return res.json() as Promise<TypeResponse>;
 }
 
-// Activate Type
+// Activate Type (restore dari deleted)
 export async function activateType(id: number) {
   const res = await fetch(`${apiUrl}/api/type/activate/${id}`, {
     method: "PATCH",
@@ -51,6 +51,15 @@ export async function deleteType(id: number) {
   });
   if (!res.ok) throw new Error(await res.text());
   return res.json() as Promise<TypeResponse>;
+}
+
+// Toggle Type Status
+export async function toggleTypeStatus(id: number, isCurrentlyActive: boolean) {
+  if (isCurrentlyActive) {
+    return await deleteType(id);
+  } else {
+    return await activateType(id);
+  }
 }
 
 // Get All Types (include deleted)

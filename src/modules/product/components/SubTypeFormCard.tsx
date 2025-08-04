@@ -29,7 +29,9 @@ export default function SubTypeFormCard(props: SubTypeFormCardProps) {
           {props.isEdit ? "Edit Sub Type" : "Add Sub Type"}
         </CardTitle>
         <CardDescription className="text-gray-400">
-          {props.isEdit ? "Update sub type information" : "Create a new sub type"}
+          {props.isEdit
+            ? "Update sub type information"
+            : "Create a new sub type"}
         </CardDescription>
         <Button
           variant="ghost"
@@ -44,6 +46,9 @@ export default function SubTypeFormCard(props: SubTypeFormCardProps) {
         <SubTypeForm
           name={props.name}
           setName={props.setName}
+          typeId={props.typeId}
+          setTypeId={props.setTypeId}
+          types={props.types}
           onSubmit={props.onSubmit}
           loading={props.loading}
           isEdit={props.isEdit}

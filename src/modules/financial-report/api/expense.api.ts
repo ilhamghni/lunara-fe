@@ -50,7 +50,7 @@ export async function deleteExpenses(id: number) {
 
 // Expenses Category
 export async function getAllExpensesCategories(): Promise<ExpensesCategory[]> {
-  const res = await fetch(`${apiUrl}/api/expenses-category`, {
+  const res = await fetch(`${apiUrl}/api/expenses-categories`, {
     headers: getAuthHeaders(),
   });
   if (!res.ok) throw new Error(await res.text());
@@ -59,7 +59,7 @@ export async function getAllExpensesCategories(): Promise<ExpensesCategory[]> {
 
 // Create Expenses Category
 export async function createExpensesCategory(data: { name: string }) {
-  const res = await fetch(`${apiUrl}/api/expenses-categories`, {
+  const res = await fetch(`${apiUrl}/api/expenses-category`, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify(data),
