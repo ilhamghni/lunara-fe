@@ -319,7 +319,7 @@ const Dashboard = () => {
             </div>
           </Link>
 
-          <Link href="/money-management">
+          <Link href="/financial-report">
             <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 h-full">
               <div className="flex items-center space-x-3 mb-3">
                 <div className="flex flex-col space-y-4">

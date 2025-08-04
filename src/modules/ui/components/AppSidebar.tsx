@@ -27,8 +27,8 @@ const items = [
     icon: TrendingUp,
   },
   {
-    title: "Income and Expenses",
-    url: "/money-management",
+    title: "Financial Report",
+    url: "/financial-report",
     icon: Wallet,
   },
   {

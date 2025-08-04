@@ -11,6 +11,8 @@ import {
 } from "@/modules/ui/context/SidebarContext";
 import { usePathname } from "next/navigation";
 
+import { Toaster } from "@/components/ui/sonner";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -46,10 +48,9 @@ export default function RootLayout({
         <AuthProvider>
           <SidebarProvider>
             <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-tr from-blue-800/10 via-transparent to-indigo-800/10"></div>
-              <div className="absolute top-40 left-40 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
-              <div className="absolute bottom-20 right-20 w-80 h-80 bg-indigo-500/5 rounded-full blur-3xl"></div>
-
+              <div className="absolute inset-0 bg-gradient-to-tr from-blue-800/10 via-transparent to-indigo-800/10 pointer-events-none"></div>
+              <div className="absolute top-40 left-40 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
+              <div className="absolute bottom-20 right-20 w-80 h-80 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
               {isProtectedRoute && <AppSidebar />}
               <MainContent isProtectedRoute={isProtectedRoute}>
                 {children}
@@ -57,6 +58,7 @@ export default function RootLayout({
             </div>
           </SidebarProvider>
         </AuthProvider>
+        <Toaster />
       </body>
     </html>
   );

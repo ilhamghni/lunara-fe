@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { ArrowLeft, Send, User, Bot } from "lucide-react";
 import { updateChat, getAllChats } from "@/modules/ask-atos/api/ask-atos.api";
 import { Chat, ChatHistoryItem } from "@/modules/ask-atos/types";
+import ReactMarkdown from "react-markdown";
 
 export default function ChatDetailPage() {
   const params = useParams();
@@ -258,9 +259,9 @@ export default function ChatDetailPage() {
                       : "bg-white/10 text-white border border-white/20"
                   }`}
                 >
-                  <p className="whitespace-pre-wrap break-words">
-                    {message.text}
-                  </p>
+                  <div className="whitespace-pre-wrap break-words">
+                    <ReactMarkdown>{message.text}</ReactMarkdown>
+                  </div>
                   <p className="text-xs opacity-60 mt-2">
                     {new Date(message.timestamp || "").toLocaleTimeString()}
                   </p>
