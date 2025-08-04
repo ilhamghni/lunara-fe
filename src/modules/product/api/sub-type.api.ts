@@ -36,7 +36,7 @@ export async function updateSubType(
   return res.json() as Promise<SubTypeResponse>;
 }
 
-// Activate Sub Type
+// Activate Sub Type (restore dari deleted)
 export async function activateSubType(id: number) {
   const res = await fetch(`${apiUrl}/api/sub-type/activate/${id}`, {
     method: "PATCH",
@@ -56,7 +56,19 @@ export async function deleteSubType(id: number) {
   return res.json() as Promise<SubTypeResponse>;
 }
 
-// Get All Sub Types (include deleted)
+// Toggle SubType Status
+export async function toggleSubTypeStatus(
+  id: number,
+  isCurrentlyActive: boolean
+) {
+  if (isCurrentlyActive) {
+    return await deleteSubType(id);
+  } else {
+    return await activateSubType(id);
+  }
+}
+
+// Get All Sub Types 
 export async function getAllSubTypes() {
   const res = await fetch(`${apiUrl}/api/sub-types`, {
     method: "GET",

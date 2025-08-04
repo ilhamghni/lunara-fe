@@ -29,3 +29,24 @@ export interface ExpensesCategory {
   id: number;
   name: string;
 }
+
+export interface Profit {
+  id: number;
+  amount: number;
+  description: string;
+  type: "manual" | "auto";
+  is_seen: boolean;
+  user_id: string;
+  created_at: string;
+  deleted_at: string | null;
+}
+
+export interface ProfitCreateInput {
+  amount: number;
+  description: string;
+  type: "manual" | "auto";
+}
+
+export interface ProfitUpdateTypeInput {
+  type: "manual" | "auto";
+}

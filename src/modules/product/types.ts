@@ -5,6 +5,7 @@ export interface Product {
   cost: number;
   is_service: boolean;
   is_processed: boolean;
+  is_active: boolean;
   type_id: number;
   sub_type_id?: number;
   created_at: string;
@@ -36,6 +37,7 @@ export interface ProductsResponse {
 export interface Type {
   id: number;
   name: string;
+  is_active: boolean;
   created_at: string;
   updated_at: string;
   deleted_at: string | null;
@@ -54,6 +56,7 @@ export interface SubType {
   id: number;
   name: string;
   type_id: number;
+  is_active: boolean;
   created_at: string;
   updated_at: string;
   deleted_at: string | null;
