@@ -9,7 +9,7 @@ export interface AuthError {
 }
 
 export interface AuthResponse {
-  user?: {
+  data?: {
     email: string;
     access_token: string;
   };

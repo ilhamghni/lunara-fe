@@ -4,14 +4,7 @@ import { TypeResponse, TypesResponse } from "../types";
 const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 
 function getAuthHeaders() {
-  const token =
-    getAccessToken?.() ||
-    (typeof document !== "undefined"
-      ? document.cookie
-          .split("; ")
-          .find((row) => row.startsWith("auth-token="))
-          ?.split("=")[1]
-      : "");
+  const token = getAccessToken?.();
   return {
     "Content-Type": "application/json",
     Authorization: `Bearer ${token}`,

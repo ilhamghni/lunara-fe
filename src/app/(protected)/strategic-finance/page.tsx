@@ -28,6 +28,7 @@ import {
   LineChart,
   Line,
   ComposedChart,
+  Cell,
 } from "recharts";
 
 // Financial data for AI-powered CFO dashboard
@@ -504,16 +505,20 @@ const StrategicFinance = () => {
                       "Amount",
                     ]}
                   />
-                  <Bar
-                    dataKey="amount"
-                    fill={(entry) =>
-                      entry.trend === "up"
-                        ? "#EF4444"
-                        : entry.trend === "down"
-                        ? "#10B981"
-                        : "#6B7280"
-                    }
-                  />
+                  <Bar dataKey="amount">
+                    {expenseData.map((entry, idx) => (
+                      <Cell
+                        key={`cell-${idx}`}
+                        fill={
+                          entry.trend === "up"
+                            ? "#EF4444"
+                            : entry.trend === "down"
+                            ? "#10B981"
+                            : "#6B7280"
+                        }
+                      />
+                    ))}
+                  </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>

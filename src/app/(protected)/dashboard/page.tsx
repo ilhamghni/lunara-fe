@@ -16,30 +16,31 @@ import {
 
 // Generate dummy sales data for the last 30 days
 const generateSalesData = () => {
-  const data = [];
+  const data: ChartDataItem[] = []; // [line 19] Beri tipe array
   const now = new Date();
 
-  for (let i = 29; i >= 0; i--) {
-    const date = new Date(now);
-    date.setDate(date.getDate() - i);
+for (let i = 29; i >= 0; i--) {
+  const date = new Date(now);
+  date.setDate(date.getDate() - i);
 
-    // Generate realistic sales data with some trends
-    const baseValue = 50000;
-    const trend = Math.sin(i * 0.3) * 20000; // Creates ups and downs
-    const randomVariation = (Math.random() - 0.5) * 15000;
-    const value = Math.max(10000, baseValue + trend + randomVariation);
+  // Generate realistic sales data with some trends
+  const baseValue = 50000;
+  const trend = Math.sin(i * 0.3) * 20000; // Creates ups and downs
+  const randomVariation = (Math.random() - 0.5) * 15000;
+  const value = Math.max(10000, baseValue + trend + randomVariation);
 
-    data.push({
-      date: date.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-      }),
-      fullDate: date.toISOString().split("T")[0],
-      revenue: Math.round(value),
-      previousRevenue:
-        i === 29 ? value : data[data.length - 1]?.revenue || value,
-    });
-  }
+  data.push({
+    date: date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+    }),
+    fullDate: date.toISOString().split("T")[0],
+    revenue: Math.round(value),
+    previousRevenue: i === 29 ? value : data[data.length - 1]?.revenue || value,
+    growth: 0, // Tambahkan ini
+    isGrowing: true, // Tambahkan ini
+  });
+}
 
   // Calculate growth for each day
   return data.map((item, index) => ({
@@ -53,9 +54,11 @@ const salesData = generateSalesData();
 
 interface ChartDataItem {
   date: string;
+  fullDate: string;
   revenue: number;
   growth: number;
   isGrowing: boolean;
+  previousRevenue: number;
 }
 
 interface SalesChartProps {
@@ -316,7 +319,7 @@ const Dashboard = () => {
             </div>
           </Link>
 
-          <Link href="/money-management">
+          <Link href="/financial-report">
             <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 h-full">
               <div className="flex items-center space-x-3 mb-3">
                 <div className="flex flex-col space-y-4">

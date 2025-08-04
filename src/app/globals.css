@@ -187,3 +187,231 @@
   }
 }
 
+
+/* LIQUID GLASS TOAST - FINAL FIX */
+[data-sonner-toaster] {
+  --normal-bg: transparent !important;
+  --normal-border: transparent !important;
+  --normal-text: white !important;
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  z-index: 999999 !important;
+  margin: 20px !important;
+  pointer-events: none !important;
+}
+
+/* Base toast styling */
+[data-sonner-toaster] [data-sonner-toast] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 12px !important;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  margin-bottom: 8px !important;
+  pointer-events: auto !important;
+  min-height: 48px !important;
+  padding: 12px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+/* Flowing light effect */
+[data-sonner-toaster] [data-sonner-toast]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.05) 50%, 
+    transparent 100%);
+  animation: liquidFlow 3s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes liquidFlow {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Ensure content is above the flowing effect */
+[data-sonner-toaster] [data-sonner-toast] > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hover effect */
+[data-sonner-toaster] [data-sonner-toast]:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 
+    0 12px 48px rgba(0, 0, 0, 0.5),
+    0 6px 24px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Success variant */
+[data-sonner-toaster] [data-sonner-toast][data-type="success"] {
+  background: rgba(34, 197, 94, 0.08) !important;
+  border-color: rgba(34, 197, 94, 0.3) !important;
+  box-shadow: 
+    0 8px 32px rgba(34, 197, 94, 0.2),
+    0 4px 16px rgba(34, 197, 94, 0.1),
+    inset 0 1px 0 rgba(34, 197, 94, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="success"]::before {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(34, 197, 94, 0.08) 50%, 
+    transparent 100%);
+}
+
+/* Error variant */
+[data-sonner-toaster] [data-sonner-toast][data-type="error"] {
+  background: rgba(239, 68, 68, 0.08) !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+  box-shadow: 
+    0 8px 32px rgba(239, 68, 68, 0.2),
+    0 4px 16px rgba(239, 68, 68, 0.1),
+    inset 0 1px 0 rgba(239, 68, 68, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="error"]::before {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(239, 68, 68, 0.08) 50%, 
+    transparent 100%);
+}
+
+/* Warning variant */
+[data-sonner-toaster] [data-sonner-toast][data-type="warning"] {
+  background: rgba(245, 158, 11, 0.08) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  box-shadow: 
+    0 8px 32px rgba(245, 158, 11, 0.2),
+    0 4px 16px rgba(245, 158, 11, 0.1),
+    inset 0 1px 0 rgba(245, 158, 11, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="warning"]::before {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(245, 158, 11, 0.08) 50%, 
+    transparent 100%);
+}
+
+/* Info variant */
+[data-sonner-toaster] [data-sonner-toast][data-type="info"] {
+  background: rgba(59, 130, 246, 0.08) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  box-shadow: 
+    0 8px 32px rgba(59, 130, 246, 0.2),
+    0 4px 16px rgba(59, 130, 246, 0.1),
+    inset 0 1px 0 rgba(59, 130, 246, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="info"]::before {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(59, 130, 246, 0.08) 50%, 
+    transparent 100%);
+}
+
+/* Toast content styling */
+[data-sonner-toaster] [data-sonner-toast] [data-title] {
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  position: relative !important;
+  z-index: 10 !important;
+  margin: 0 !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast] [data-description] {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  position: relative !important;
+  z-index: 10 !important;
+  margin: 0 !important;
+}
+
+/* Icon styling */
+[data-sonner-toaster] [data-sonner-toast] [data-icon] {
+  color: rgba(255, 255, 255, 0.9) !important;
+  position: relative !important;
+  z-index: 10 !important;
+  flex-shrink: 0 !important;
+}
+
+/* Close button */
+[data-sonner-toaster] [data-sonner-toast] [data-close-button] {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  border-radius: 6px !important;
+  position: relative !important;
+  z-index: 10 !important;
+  flex-shrink: 0 !important;
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast] [data-close-button]:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Stack animation for multiple toasts */
+[data-sonner-toaster] [data-sonner-toast][data-front="false"] {
+  animation: stackToast 0.3s cubic-bezier(0.21, 1.02, 0.73, 1) forwards !important;
+}
+
+@keyframes stackToast {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(4px) scale(0.98);
+    opacity: 0.8;
+  }
+}
+
+/* Ensure multiple toasts stack properly */
+[data-sonner-toaster] {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  max-width: 420px !important;
+}
+
+/* Proper z-index stacking */
+[data-sonner-toaster] [data-sonner-toast]:nth-child(1) { z-index: 1000; }
+[data-sonner-toaster] [data-sonner-toast]:nth-child(2) { z-index: 999; }
+[data-sonner-toaster] [data-sonner-toast]:nth-child(3) { z-index: 998; }
+[data-sonner-toaster] [data-sonner-toast]:nth-child(4) { z-index: 997; }
+[data-sonner-toaster] [data-sonner-toast]:nth-child(5) { z-index: 996; }

@@ -8,7 +8,7 @@ import {
   BanknoteArrowUp,
 } from "lucide-react";
 import Link from "next/link";
-import { useSidebar } from "../../../app/layout"; // Adjust path sesuai struktur
+import { useSidebar } from "@/modules/ui/context/SidebarContext";
 import Image from "next/image";
 import logo from "@/modules/ui/assets/chrematos_logo.png";
 
@@ -27,8 +27,8 @@ const items = [
     icon: TrendingUp,
   },
   {
-    title: "Income and Expenses",
-    url: "/money-management",
+    title: "Financial Report",
+    url: "/financial-report",
     icon: Wallet,
   },
   {

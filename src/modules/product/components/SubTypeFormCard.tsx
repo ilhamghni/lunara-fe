@@ -44,9 +44,6 @@ export default function SubTypeFormCard(props: SubTypeFormCardProps) {
         <SubTypeForm
           name={props.name}
           setName={props.setName}
-          typeId={props.typeId}
-          setTypeId={props.setTypeId}
-          types={props.types}
           onSubmit={props.onSubmit}
           loading={props.loading}
           isEdit={props.isEdit}

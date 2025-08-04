@@ -102,11 +102,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         name: "",
       });
 
-      if (response.user) {
-        const token = response.user.access_token;
+      if (response.data) {
+        const token = response.data.access_token;
         document.cookie = `auth-token=${token}; Path=/; Secure; SameSite=Strict; Max-Age=86400`;
 
-        setUser(response.user);
+        setUser(response.data);
 
         const urlParams = new URLSearchParams(window.location.search);
         const redirect = urlParams.get("redirect");

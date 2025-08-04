@@ -7,7 +7,7 @@ const PROTECTED_ROUTES = [
   "/dashboard",
   "/analytics",
   "/strategic-finance",
-  "/money-management",
+  "/financial-report",
   "/transactions-input",
   "/ask-atos",
 ];
