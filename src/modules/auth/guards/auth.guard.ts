@@ -5,7 +5,7 @@ const PUBLIC_ROUTES = ["/", "/auth/login", "/auth/register"];
 
 const PROTECTED_ROUTES = [
   "/dashboard",
-  "/sales-analytics",
+  "/analytics",
   "/strategic-finance",
   "/money-management",
   "/transactions-input",

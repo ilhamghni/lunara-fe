@@ -219,12 +219,12 @@ const Dashboard = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-y-10 gap-x-10 items-stretch">
-          <Link href="/sales-analytics">
+          <Link href="/analytics">
             <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 h-full">
               <div className="flex items-center space-x-3 mb-3">
                 <div className="w-full flex flex-col space-y-4">
                   <h3 className="text-white font-semibold text-xl">
-                    Sales Analytics
+                    Analytics
                   </h3>
                   <p className="text-white/60 text-sm">
                     Revenue trend over the last 30 days
@@ -363,8 +363,8 @@ const Dashboard = () => {
                   </p>
                   <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl shadow-2xl p-6 hover:from-blue-400 hover:to-blue-500 transition-all duration-300">
                     <p className="text-white">
-                      Hi, it&apos;s Atos 👋 I&apos;m your go-to for easy financial
-                      insights and stress-free decisions.
+                      Hi, it&apos;s Atos 👋 I&apos;m your go-to for easy
+                      financial insights and stress-free decisions.
                     </p>
                   </div>
                   <div className="flex flex-row space-x-4">

@@ -17,8 +17,8 @@ import { LogOut, User } from "lucide-react";
 
 const items = [
   {
-    title: "Sales Analytics",
-    url: "/sales-analytics",
+    title: "Analytics",
+    url: "/analytics",
     icon: BarChart3,
   },
   {
