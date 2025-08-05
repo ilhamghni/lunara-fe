@@ -1,4 +1,4 @@
-import { getAccessToken } from "@/modules/auth/utils";
+import { getAccessToken, isTokenValid } from "@/modules/auth/utils";
 import {
   Business,
   BusinessFormData,
@@ -10,6 +10,11 @@ const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 
 function getAuthHeaders() {
   const token = getAccessToken?.();
+
+  if (!token || !isTokenValid(token)) {
+    throw new Error("Invalid or missing authentication token");
+  }
+
   return {
     "Content-Type": "application/json",
     Authorization: `Bearer ${token}`,
@@ -19,24 +24,43 @@ function getAuthHeaders() {
 // Get business for current user
 export async function getAllBusinesses(): Promise<Business[]> {
   try {
+    const headers = getAuthHeaders();
+
     const res = await fetch(`${apiUrl}/api/business`, {
       method: "GET",
-      headers: getAuthHeaders(),
+      headers,
     });
 
     if (!res.ok) {
+      if (res.status === 401) {
+        throw new Error("Authentication token is invalid or expired");
+      }
       if (res.status === 404) {
-        // No business found, return empty array
+        console.log("No business found for user (404)");
         return [];
       }
-      throw new Error(await res.text());
+      const errorText = await res.text();
+      throw new Error(`API Error: ${res.status} - ${errorText}`);
     }
 
     const response: BusinessResponse = await res.json();
 
-    return response.data ? [response.data] : [];
+
+    const result = response.data ? [response.data] : [];
+    console.log("API business response:", { hasData: !!response.data, result });
+
+    return result;
   } catch (error) {
     console.error("Error fetching business:", error);
+
+    if (
+      error instanceof Error &&
+      (error.message.includes("token") ||
+        error.message.includes("Authentication"))
+    ) {
+      throw error;
+    }
+
     return [];
   }
 }
@@ -45,13 +69,28 @@ export async function getAllBusinesses(): Promise<Business[]> {
 export async function createBusiness(
   data: BusinessFormData
 ): Promise<BusinessCreateResponse> {
-  const res = await fetch(`${apiUrl}/api/business`, {
-    method: "POST",
-    headers: getAuthHeaders(),
-    body: JSON.stringify(data),
-  });
-  if (!res.ok) throw new Error(await res.text());
-  return res.json();
+  try {
+    const headers = getAuthHeaders();
+
+    const res = await fetch(`${apiUrl}/api/business`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(data),
+    });
+
+    if (!res.ok) {
+      if (res.status === 401) {
+        throw new Error("Authentication token is invalid or expired");
+      }
+      const errorText = await res.text();
+      throw new Error(`API Error: ${res.status} - ${errorText}`);
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error("Error creating business:", error);
+    throw error;
+  }
 }
 
 // Update business
@@ -59,23 +98,53 @@ export async function updateBusiness(
   id: number,
   data: Partial<BusinessFormData>
 ): Promise<BusinessCreateResponse> {
-  const res = await fetch(`${apiUrl}/api/business/${id}`, {
-    method: "PATCH",
-    headers: getAuthHeaders(),
-    body: JSON.stringify(data),
-  });
-  if (!res.ok) throw new Error(await res.text());
-  return res.json();
+  try {
+    const headers = getAuthHeaders();
+
+    const res = await fetch(`${apiUrl}/api/business/${id}`, {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify(data),
+    });
+
+    if (!res.ok) {
+      if (res.status === 401) {
+        throw new Error("Authentication token is invalid or expired");
+      }
+      const errorText = await res.text();
+      throw new Error(`API Error: ${res.status} - ${errorText}`);
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error("Error updating business:", error);
+    throw error;
+  }
 }
 
 // Delete business
 export async function deleteBusiness(
   id: number
 ): Promise<BusinessCreateResponse> {
-  const res = await fetch(`${apiUrl}/api/business/${id}`, {
-    method: "DELETE",
-    headers: getAuthHeaders(),
-  });
-  if (!res.ok) throw new Error(await res.text());
-  return res.json();
+  try {
+    const headers = getAuthHeaders();
+
+    const res = await fetch(`${apiUrl}/api/business/${id}`, {
+      method: "DELETE",
+      headers,
+    });
+
+    if (!res.ok) {
+      if (res.status === 401) {
+        throw new Error("Authentication token is invalid or expired");
+      }
+      const errorText = await res.text();
+      throw new Error(`API Error: ${res.status} - ${errorText}`);
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error("Error deleting business:", error);
+    throw error;
+  }
 }

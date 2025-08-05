@@ -4,67 +4,86 @@ import { useAuth } from "@/modules/auth/context/AuthContext";
 import { useBusinessCheck } from "@/hooks/business-check.hook";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { getAccessToken, isTokenValid } from "@/modules/auth/utils";
 
 export default function ProtectedLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { checkAuth } = useAuth();
+  const { checkAuth, logout, isAuthenticated } = useAuth();
   const { isChecking, hasBusinessData } = useBusinessCheck();
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+  const [isAuthChecked, setIsAuthChecked] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
 
-  // Check authentication first
+  // Check authentication once
   useEffect(() => {
-    const validateAuth = () => {
-      const isValid = checkAuth();
+    const validateAuth = async () => {
+      try {
+        const token = getAccessToken();
+        if (!token) {
+          router.replace("/auth/login");
+          return;
+        }
 
-      if (!isValid) {
-        const currentPath = window.location.pathname;
-        router.replace(`/auth/login?redirect=${currentPath}`);
-        return;
+        if (!isTokenValid(token)) {
+          logout();
+          router.replace("/auth/login");
+          return;
+        }
+
+        // Check auth using the context method
+        const isValid = checkAuth();
+        if (!isValid) {
+          router.replace("/auth/login");
+          return;
+        }
+
+        setIsAuthChecked(true);
+      } catch (error) {
+        console.error("Auth validation error:", error);
+        logout();
+        router.replace("/auth/login");
       }
-
-      setIsAuthenticated(true);
     };
 
     validateAuth();
-  }, [checkAuth, router]);
+  }, [checkAuth, logout, router]);
 
-  // Show loading while checking auth or business info
-  if (isAuthenticated === null || isChecking) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
-      </div>
-    );
-  }
-
-  // If not authenticated, return null (auth effect will redirect)
-  if (!isAuthenticated) {
-    return null;
-  }
-
-  // If on business-info page, always show it (allow user to complete setup)
-  if (pathname === "/business-info") {
-    return <>{children}</>;
-  }
-
-  // If business check completed but no business data, redirect will happen in the hook
-  // Just show loading while redirect is happening
-  if (!hasBusinessData) {
+  // Show loading while checking auth or business data
+  if (!isAuthChecked || !isAuthenticated || (isAuthenticated && isChecking)) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 flex items-center justify-center">
         <div className="text-white text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
-          <p>Mengecek informasi bisnis...</p>
+          <p>
+            {!isAuthChecked || !isAuthenticated
+              ? "Validating authentication..."
+              : "Checking business setup..."}
+          </p>
         </div>
       </div>
     );
   }
 
-  // All checks passed, show the content
+  // Allow access to business-info page regardless of business data
+  if (pathname === "/business-info") {
+    return <>{children}</>;
+  }
+
+  // Redirect to business-info if no business data
+  if (!hasBusinessData) {
+    router.replace("/business-info");
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 flex items-center justify-center">
+        <div className="text-white text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
+          <p>Setting up your business profile...</p>
+        </div>
+      </div>
+    );
+  }
+
   return <>{children}</>;
 }

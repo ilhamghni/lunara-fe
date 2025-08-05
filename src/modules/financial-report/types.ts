@@ -34,7 +34,7 @@ export interface Profit {
   id: number;
   amount: number;
   description: string;
-  type: "manual" | "auto";
+  type: "manual" | "auto" | "monthly" | "daily";
   is_seen: boolean;
   user_id: string;
   created_at: string;

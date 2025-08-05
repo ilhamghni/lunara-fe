@@ -5,7 +5,6 @@ import {
   TrendingUp,
   Wallet,
   BarChart3,
-  BanknoteArrowUp,
   Package,
   Building2,
 } from "lucide-react";
@@ -37,11 +36,6 @@ const items = [
     title: "Product Management",
     url: "/product",
     icon: Package,
-  },
-  {
-    title: "Transactions Input",
-    url: "/transactions-input",
-    icon: BanknoteArrowUp,
   },
   {
     title: "Financial Chatbot",

@@ -10,6 +10,7 @@ import React, {
 import { useRouter } from "next/navigation";
 import { AuthFormData, AuthResponse } from "../types";
 import { login as loginApi } from "../api/auth.api";
+import { toast } from "sonner";
 
 interface User {
   email: string;
@@ -69,6 +70,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
           // Clear expired token
           document.cookie =
             "auth-token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
+          toast.error("Session expired", {
+            description: "Please sign in again to continue.",
+          });
           return false;
         }
 
@@ -84,6 +88,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         // Clear invalid token
         document.cookie =
           "auth-token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
+        toast.error("Invalid session", {
+          description: "Please sign in again.",
+        });
         return false;
       }
     } catch (error) {
@@ -92,6 +99,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       return false;
     }
   }, []);
+
+  const logout = useCallback(() => {
+    document.cookie =
+      "auth-token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
+    document.cookie =
+      "session-id=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
+
+    setUser(null);
+    toast.success("Signed out successfully", {
+      description: "You have been logged out of your account.",
+    });
+    router.push("/");
+  }, [router]);
 
   const login = async (credentials: Omit<AuthFormData, "name">) => {
     setIsLoading(true);
@@ -110,29 +130,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
         const urlParams = new URLSearchParams(window.location.search);
         const redirect = urlParams.get("redirect");
+
+        // Don't show toast here as it's handled in AuthForm
         router.push(redirect || "/dashboard");
       }
     } catch (error) {
       setUser(null);
-      throw error;
+      throw error; // Re-throw to be handled by AuthForm
     } finally {
       setIsLoading(false);
     }
   };
 
-  const logout = () => {
-    document.cookie =
-      "auth-token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
-    document.cookie =
-      "session-id=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
-
-    setUser(null);
-    router.push("/");
-  };
-
   useEffect(() => {
     checkAuth();
-  }, [checkAuth]); 
+  }, [checkAuth]);
 
   const value: AuthContextType = {
     user,
