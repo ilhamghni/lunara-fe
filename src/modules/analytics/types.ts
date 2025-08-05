@@ -46,3 +46,49 @@ export type AnalyticsChatRes = {
   chart_title?: string;
   error_details?: string;
 };
+
+// Dashboard Analytics Types
+export interface DashboardMetrics {
+  total_revenue: number;
+  average_per_transaction: number;
+  total_transactions: number;
+  items_sold: number;
+  revenue_growth: number;
+  transaction_growth: number;
+}
+
+export interface TransactionOverTime {
+  date: string;
+  revenue: number;
+  transactions: number;
+  items: number;
+}
+
+export interface CategoryBreakdown {
+  category: string;
+  revenue: number;
+  count: number;
+  items: number;
+}
+
+export interface TopProduct {
+  product_name: string;
+  revenue: number;
+  count: number;
+  items: number;
+}
+
+export interface DateRange {
+  start_date?: string;
+  end_date?: string;
+}
+
+export interface DashboardState {
+  metrics: DashboardMetrics | null;
+  transactionsOverTime: TransactionOverTime[];
+  categoryBreakdown: CategoryBreakdown[];
+  topProducts: TopProduct[];
+  loading: boolean;
+  error: string | null;
+  dateRange: DateRange;
+}

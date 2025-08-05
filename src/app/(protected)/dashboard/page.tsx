@@ -5,146 +5,15 @@ import { Input } from "@/components/ui/input";
 import { Sparkles, Inbox, MoveUp, Target, Zap } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  ResponsiveContainer,
-  Tooltip,
-} from "recharts";
+import { DashboardTransactionChart } from "@/components/DashboardTransactionChart";
+import { getTransactionsOverTime } from "@/modules/analytics/api/analyticsDashboard.api";
+import { TransactionOverTime, DateRange } from "@/modules/analytics/types";
+import dayjs from "dayjs";
 
-// Generate dummy sales data for the last 30 days
-const generateSalesData = () => {
-  const data: ChartDataItem[] = []; // [line 19] Beri tipe array
-  const now = new Date();
-
-for (let i = 29; i >= 0; i--) {
-  const date = new Date(now);
-  date.setDate(date.getDate() - i);
-
-  // Generate realistic sales data with some trends
-  const baseValue = 50000;
-  const trend = Math.sin(i * 0.3) * 20000; // Creates ups and downs
-  const randomVariation = (Math.random() - 0.5) * 15000;
-  const value = Math.max(10000, baseValue + trend + randomVariation);
-
-  data.push({
-    date: date.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-    }),
-    fullDate: date.toISOString().split("T")[0],
-    revenue: Math.round(value),
-    previousRevenue: i === 29 ? value : data[data.length - 1]?.revenue || value,
-    growth: 0, // Tambahkan ini
-    isGrowing: true, // Tambahkan ini
-  });
-}
-
-  // Calculate growth for each day
-  return data.map((item, index) => ({
-    ...item,
-    growth: index === 0 ? 0 : item.revenue - data[index - 1].revenue,
-    isGrowing: index === 0 ? true : item.revenue >= data[index - 1].revenue,
-  }));
-};
-
-const salesData = generateSalesData();
-
-interface ChartDataItem {
-  date: string;
-  fullDate: string;
-  revenue: number;
-  growth: number;
-  isGrowing: boolean;
-  previousRevenue: number;
-}
-
-interface SalesChartProps {
-  data: ChartDataItem[];
-}
-
-const SalesChart = ({ data }: SalesChartProps) => {
-  // Determine overall trend for the area color
-  const totalGrowth = data[data.length - 1]?.revenue - data[0]?.revenue;
-  const isOverallGrowing = totalGrowth >= 0;
-
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat("id-ID", {
-      style: "currency",
-      currency: "IDR",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(value);
-  };
-
-  return (
-    <div className="w-full h-40">
-      <ResponsiveContainer width="100%" height="100%">
-        <AreaChart
-          data={data}
-          margin={{ top: 10, right: 10, left: 10, bottom: 0 }}
-        >
-          <defs>
-            <linearGradient id="growthGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.8} />
-              <stop offset="95%" stopColor="#3B82F6" stopOpacity={0.1} />
-            </linearGradient>
-            <linearGradient id="declineGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#EF4444" stopOpacity={0.8} />
-              <stop offset="95%" stopColor="#EF4444" stopOpacity={0.1} />
-            </linearGradient>
-          </defs>
-          <XAxis
-            dataKey="date"
-            tick={{ fontSize: 10, fill: "#9CA3AF" }}
-            axisLine={{ stroke: "#374151" }}
-            tickLine={{ stroke: "#374151" }}
-            interval="preserveStartEnd"
-          />
-          <YAxis
-            tick={{ fontSize: 10, fill: "#9CA3AF" }}
-            axisLine={{ stroke: "#374151" }}
-            tickLine={{ stroke: "#374151" }}
-            tickFormatter={(value) => `${Math.round(value / 1000)}K`}
-            width={40}
-          />
-          <Tooltip
-            content={({ active, payload, label }) => {
-              if (active && payload && payload.length) {
-                const data = payload[0].payload;
-                return (
-                  <div className="bg-black/80 backdrop-blur-sm border border-white/20 rounded-lg p-3 text-white">
-                    <p className="text-sm font-medium">{label}</p>
-                    <p className="text-lg font-bold">
-                      {formatCurrency(data.revenue)}
-                    </p>
-                    <p
-                      className={`text-sm ${
-                        data.growth >= 0 ? "text-green-400" : "text-red-400"
-                      }`}
-                    >
-                      {data.growth >= 0 ? "+" : ""}
-                      {formatCurrency(data.growth)} vs yesterday
-                    </p>
-                  </div>
-                );
-              }
-              return null;
-            }}
-          />
-          <Area
-            type="monotone"
-            dataKey="revenue"
-            stroke={isOverallGrowing ? "#3B82F6" : "#EF4444"}
-            strokeWidth={2}
-            fill={`url(#${isOverallGrowing ? "growth" : "decline"}Gradient)`}
-          />
-        </AreaChart>
-      </ResponsiveContainer>
-    </div>
-  );
+const getLast30DaysRange = (): DateRange => {
+  const endDate = dayjs().format("YYYY-MM-DD");
+  const startDate = dayjs().subtract(30, "day").format("YYYY-MM-DD");
+  return { start_date: startDate, end_date: endDate };
 };
 
 const Dashboard = () => {
@@ -160,6 +29,33 @@ const Dashboard = () => {
   const [currentSuggestion, setCurrentSuggestion] = useState(0);
   const [nextSuggestion, setNextSuggestion] = useState(1);
   const [isAnimating, setIsAnimating] = useState(false);
+
+  const [transactionData, setTransactionData] = useState<TransactionOverTime[]>(
+    []
+  );
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const loadTransactionData = async () => {
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const data = await getTransactionsOverTime(getLast30DaysRange(), "day");
+      setTransactionData(data);
+    } catch (err) {
+      console.error("Failed to load transaction data:", err);
+      setError(
+        err instanceof Error ? err.message : "Failed to load transaction data"
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadTransactionData();
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -232,7 +128,19 @@ const Dashboard = () => {
                   <p className="text-white/60 text-sm">
                     Revenue trend over the last 30 days
                   </p>
-                  <SalesChart data={salesData} />
+                  {isLoading ? (
+                    <div className="h-40 flex items-center justify-center">
+                      <p className="text-white/60 text-sm">
+                        Loading chart data...
+                      </p>
+                    </div>
+                  ) : error ? (
+                    <div className="h-40 flex items-center justify-center">
+                      <p className="text-red-400 text-sm">Error: {error}</p>
+                    </div>
+                  ) : (
+                    <DashboardTransactionChart data={transactionData} />
+                  )}
                 </div>
               </div>
             </div>
