@@ -23,6 +23,7 @@ import {
   getAllExpensesCategories,
 } from "./api/expense.api";
 import { getAllProfits, updateProfitAsSeen } from "./api/profit.api";
+import { getAllProducts } from "../product/api/product.api";
 import {
   Income,
   Expenses,
@@ -30,6 +31,7 @@ import {
   ExpensesCategory,
   Profit,
 } from "./types";
+import { Product } from "../product/types";
 import SummaryCard from "./components/SummaryCard";
 import DataTable from "./components/DataTable";
 import AddEditDialog from "./components/AddEditDialog";
@@ -50,6 +52,7 @@ const FinancialReportManager: React.FC = () => {
   const [incomes, setIncomes] = useState<Income[]>([]);
   const [expenses, setExpenses] = useState<Expenses[]>([]);
   const [profits, setProfits] = useState<Profit[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
   const [incomeCategories, setIncomeCategories] = useState<IncomeCategory[]>(
     []
   );
@@ -78,16 +81,18 @@ const FinancialReportManager: React.FC = () => {
   const fetchAll = useCallback(async () => {
     setLoading(true);
     try {
-      const [inc, exp, prof, incCat, expCat] = await Promise.all([
+      const [inc, exp, prof, prod, incCat, expCat] = await Promise.all([
         getAllIncomes(),
         getAllExpenses(),
         getAllProfits(),
+        getAllProducts(),
         getAllIncomeCategories(),
         getAllExpensesCategories(),
       ]);
       setIncomes(inc);
       setExpenses(exp);
       setProfits(prof);
+      setProducts(prod.products || []);
       setIncomeCategories(incCat);
       setExpensesCategories(expCat);
     } catch (error) {
@@ -135,7 +140,6 @@ const FinancialReportManager: React.FC = () => {
       setLoading(true);
 
       if (editingItem) {
-        // Update existing item
         if (activeTab === "income") {
           await updateIncome(editingItem.id, data as Partial<Income>);
           toast.success("Income updated successfully");
@@ -144,7 +148,6 @@ const FinancialReportManager: React.FC = () => {
           toast.success("Expense updated successfully");
         }
       } else {
-        // Create new item
         if (activeTab === "income") {
           await createIncome(data as Partial<Income>);
           toast.success("Income created successfully");
@@ -509,6 +512,7 @@ const FinancialReportManager: React.FC = () => {
               expenses={expenses}
               incomeCategories={incomeCategories}
               expensesCategories={expensesCategories}
+              products={products.filter(p => !p.deleted_at)}
               formatCurrency={formatCurrency}
               onAdd={handleAdd}
               onEdit={handleEdit}
@@ -532,6 +536,7 @@ const FinancialReportManager: React.FC = () => {
           editingItem={editingItem}
           incomeCategories={incomeCategories}
           expensesCategories={expensesCategories}
+          products={products.filter(p => !p.deleted_at)}
           loading={loading}
         />
       )}

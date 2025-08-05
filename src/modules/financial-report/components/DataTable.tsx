@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { Plus, Edit, Trash2 } from "lucide-react";
+import { Plus, Edit, Trash2, Package, Edit3 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Income, Expenses, IncomeCategory, ExpensesCategory } from "../types";
+import { Product } from "../../product/types";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,6 +18,7 @@ interface DataTableProps {
   expenses: Expenses[];
   incomeCategories: IncomeCategory[];
   expensesCategories: ExpensesCategory[];
+  products: Product[];
   formatCurrency: (amount: number) => string;
   onAdd: () => void;
   onEdit: (item: Income | Expenses) => void;
@@ -29,6 +32,7 @@ export default function DataTable({
   expenses,
   incomeCategories,
   expensesCategories,
+  products,
   formatCurrency,
   onAdd,
   onEdit,
@@ -57,9 +61,10 @@ export default function DataTable({
         <table className="w-full">
           <thead>
             <tr className="border-b border-white/10">
-                          <th className="text-left p-3 text-white font-medium">Name</th>
+              <th className="text-left p-3 text-white font-medium">Name</th>
               <th className="text-left p-3 text-white font-medium">Date</th>
               <th className="text-left p-3 text-white font-medium">Category</th>
+              <th className="text-left p-3 text-white font-medium">Product</th>
               <th className="text-left p-3 text-white font-medium">
                 Description
               </th>
@@ -70,7 +75,7 @@ export default function DataTable({
           <tbody>
             {currentData.length === 0 ? (
               <tr>
-                <td colSpan={5} className="p-8 text-center text-white/60">
+                <td colSpan={7} className="p-8 text-center text-white/60">
                   No {activeTab} data available
                 </td>
               </tr>
@@ -92,6 +97,19 @@ export default function DataTable({
                             (c) => c.id === (item as Expenses).category_id
                           )?.name || "Unknown"}
                     </span>
+                  </td>
+                  <td className="p-3 text-white">
+                    {item.product_id ? (
+                      <Badge variant="secondary" className="bg-blue-500/20 text-blue-300 text-xs">
+                        <Package className="w-3 h-3 mr-1" />
+                        {products.find(p => p.id === item.product_id)?.name || "Unknown Product"}
+                      </Badge>
+                    ) : (
+                      <Badge variant="secondary" className="bg-gray-500/20 text-gray-400 text-xs">
+                        <Edit3 className="w-3 h-3 mr-1" />
+                        Manual Entry
+                      </Badge>
+                    )}
                   </td>
                   <td className="p-3 text-white">{item.description}</td>
                   <td
