@@ -1,15 +1,29 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  TrendingUp,
+  TrendingDown,
+  DollarSign,
+  PieChart,
+  BarChart3,
+  Download,
+  Filter,
+  RefreshCw,
+  Plus,
+} from "lucide-react";
+
+// API imports
 import {
   getAllIncomes,
   createIncome,
   updateIncome,
   deleteIncome,
-  createIncomeCategory,
-  updateIncomeCategory,
-  deleteIncomeCategory,
   getAllIncomeCategories,
 } from "./api/income.api";
 import {
@@ -17,36 +31,52 @@ import {
   createExpenses,
   updateExpenses,
   deleteExpenses,
-  createExpensesCategory,
-  updateExpensesCategory,
-  deleteExpensesCategory,
   getAllExpensesCategories,
 } from "./api/expense.api";
 import { getAllProfits, updateProfitAsSeen } from "./api/profit.api";
+
+// Component imports
+import FinancialDashboard from "./components/FinancialDashboard";
+import EnhancedDataTable from "./components/DataTable";
+import FinancialCharts from "./components/FinancialChart";
+import AdvancedFilters from "./components/AdvancedFilter";
+import AddEditDialog from "./components/AddEditDialog";
+import ProfitList from "./components/ProfitList";
+import CategoryManagement from "./components/CategoryManagement";
+import ExportDialog from "./components/ExportDialog";
+
+// Types & Utils
 import {
   Income,
   Expenses,
   IncomeCategory,
   ExpensesCategory,
   Profit,
+  FinancialSummary,
+  FinancialFilters,
 } from "./types";
-import SummaryCard from "./components/SummaryCard";
-import DataTable from "./components/DataTable";
-import AddEditDialog from "./components/AddEditDialog";
-import ProfitList from "./components/ProfitList";
-import { toast } from "sonner";
-import CategoryFormDialog from "./components/CategoryFormDialog";
-import { Button } from "@/components/ui/button";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  formatCurrency,
+  generateMonthlyTrends,
+  generateCategoryBreakdown,
+  applyFiltersToData,
+  calculateMonthlyGrowth,
+} from "./utils";
 
 const FinancialReportManager: React.FC = () => {
   const searchParams = useSearchParams();
   const initialTab =
-    (searchParams.get("tab") as "income" | "expenses" | "profit") || "income";
+    (searchParams.get("tab") as
+      | "dashboard"
+      | "income"
+      | "expenses"
+      | "profit"
+      | "analytics") || "dashboard";
 
-  const [activeTab, setActiveTab] = useState<"income" | "expenses" | "profit">(
-    initialTab
-  );
+  // State Management
+  const [activeTab, setActiveTab] = useState<
+    "dashboard" | "income" | "expenses" | "profit" | "analytics"
+  >(initialTab);
   const [incomes, setIncomes] = useState<Income[]>([]);
   const [expenses, setExpenses] = useState<Expenses[]>([]);
   const [profits, setProfits] = useState<Profit[]>([]);
@@ -57,24 +87,68 @@ const FinancialReportManager: React.FC = () => {
     ExpensesCategory[]
   >([]);
   const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   // Dialog states
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<Income | Expenses | null>(
     null
   );
+  const [showExportDialog, setShowExportDialog] = useState(false);
+  const [showCategoryManagement, setShowCategoryManagement] = useState(false);
 
-  // Update tab based on URL parameter
-  useEffect(() => {
-    const tabParam = searchParams.get("tab") as
-      | "income"
-      | "expenses"
-      | "profit";
-    if (tabParam && ["income", "expenses", "profit"].includes(tabParam)) {
-      setActiveTab(tabParam);
-    }
-  }, [searchParams]);
+  // Filter states
+  const [filters, setFilters] = useState<FinancialFilters>({
+    dateRange: {
+      startDate: new Date(new Date().getFullYear(), new Date().getMonth(), 1)
+        .toISOString()
+        .split("T")[0],
+      endDate: new Date().toISOString().split("T")[0],
+    },
+    category: "all",
+    minAmount: 0,
+    maxAmount: 0,
+    searchQuery: "",
+  });
 
+  // Calculate financial summary using utils
+  const financialSummary = useMemo((): FinancialSummary => {
+    const filteredIncomes = applyFiltersToData(incomes, filters);
+    const filteredExpenses = applyFiltersToData(expenses, filters);
+
+    const totalIncome = filteredIncomes.reduce((sum, i) => sum + i.amount, 0);
+    const totalExpenses = filteredExpenses.reduce(
+      (sum, e) => sum + e.amount,
+      0
+    );
+    const netProfit = totalIncome - totalExpenses;
+    const profitMargin = totalIncome > 0 ? (netProfit / totalIncome) * 100 : 0;
+
+    const categoryBreakdown = generateCategoryBreakdown(
+      filteredIncomes,
+      filteredExpenses,
+      incomeCategories,
+      expensesCategories
+    );
+
+    const monthlyTrends = generateMonthlyTrends(
+      filteredIncomes,
+      filteredExpenses,
+      6
+    );
+
+    return {
+      totalIncome,
+      totalExpenses,
+      netProfit,
+      profitMargin,
+      monthlyGrowth: calculateMonthlyGrowth(monthlyTrends),
+      categoryBreakdown,
+      monthlyTrends,
+    };
+  }, [incomes, expenses, filters, incomeCategories, expensesCategories]);
+
+  // Fetch all data
   const fetchAll = useCallback(async () => {
     setLoading(true);
     try {
@@ -85,6 +159,7 @@ const FinancialReportManager: React.FC = () => {
         getAllIncomeCategories(),
         getAllExpensesCategories(),
       ]);
+
       setIncomes(inc);
       setExpenses(exp);
       setProfits(prof);
@@ -98,22 +173,106 @@ const FinancialReportManager: React.FC = () => {
     }
   }, []);
 
+  // Refresh data
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    await fetchAll();
+    setRefreshing(false);
+    toast.success("Data refreshed successfully");
+  };
+
   useEffect(() => {
     fetchAll();
   }, [fetchAll]);
 
-  const formatCurrency = (amount: number): string =>
-    new Intl.NumberFormat("id-ID", {
-      style: "currency",
-      currency: "IDR",
-      minimumFractionDigits: 0,
-    }).format(amount);
+  // Update tab when URL changes
+  useEffect(() => {
+    const tabParam = searchParams.get("tab") as
+      | "dashboard"
+      | "income"
+      | "expenses"
+      | "profit"
+      | "analytics";
+    if (
+      tabParam &&
+      ["dashboard", "income", "expenses", "profit", "analytics"].includes(
+        tabParam
+      )
+    ) {
+      setActiveTab(tabParam);
+    }
+  }, [searchParams]);
 
-  const totalIncome = incomes.reduce((sum, i) => sum + i.amount, 0);
-  const totalExpenses = expenses.reduce((sum, e) => sum + e.amount, 0);
-  const totalProfit = profits.reduce((sum, p) => sum + p.amount, 0);
+  // CRUD handlers - sesuaikan dengan API backend
+  const handleSave = async (data: {
+    name: string;
+    amount: number;
+    description: string;
+    date: string;
+    category_id: number;
+    product_id?: number;
+  }) => {
+    try {
+      setLoading(true);
+      if (editingItem) {
+        if (activeTab === "income") {
+          await updateIncome(editingItem.id, data);
+          toast.success("Income updated successfully");
+        } else {
+          await updateExpenses(editingItem.id, data);
+          toast.success("Expense updated successfully");
+        }
+      } else {
+        if (activeTab === "income") {
+          await createIncome(data);
+          toast.success("Income created successfully");
+        } else {
+          await createExpenses(data);
+          toast.success("Expense created successfully");
+        }
+      }
+      await fetchAll();
+      setIsDialogOpen(false);
+      setEditingItem(null);
+    } catch (error) {
+      toast.error(
+        `Failed to ${editingItem ? "update" : "create"} ${activeTab}`
+      );
+      console.error("Error saving data:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  // Handle mark profit as seen
+  const handleDelete = async (id: number) => {
+    try {
+      setLoading(true);
+      if (activeTab === "income") {
+        await deleteIncome(id);
+        toast.success("Income deleted successfully");
+      } else {
+        await deleteExpenses(id);
+        toast.success("Expense deleted successfully");
+      }
+      await fetchAll();
+    } catch (error) {
+      toast.error(`Failed to delete ${activeTab}`);
+      console.error("Error deleting data:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleEdit = (item: Income | Expenses) => {
+    setEditingItem(item);
+    setIsDialogOpen(true);
+  };
+
+  const handleAdd = () => {
+    setEditingItem(null);
+    setIsDialogOpen(true);
+  };
+
   const handleMarkProfitAsSeen = async (profitId: number) => {
     try {
       await updateProfitAsSeen(profitId);
@@ -129,412 +288,232 @@ const FinancialReportManager: React.FC = () => {
     }
   };
 
-  // Handle create/update operations
-  const handleSave = async (data: Partial<Income | Expenses>) => {
-    try {
-      setLoading(true);
-
-      if (editingItem) {
-        // Update existing item
-        if (activeTab === "income") {
-          await updateIncome(editingItem.id, data as Partial<Income>);
-          toast.success("Income updated successfully");
-        } else {
-          await updateExpenses(editingItem.id, data as Partial<Expenses>);
-          toast.success("Expense updated successfully");
-        }
-      } else {
-        // Create new item
-        if (activeTab === "income") {
-          await createIncome(data as Partial<Income>);
-          toast.success("Income created successfully");
-        } else {
-          await createExpenses(data as Partial<Expenses>);
-          toast.success("Expense created successfully");
-        }
-      }
-
-      await fetchAll();
-      setIsDialogOpen(false);
-      setEditingItem(null);
-    } catch (error) {
-      toast.error(
-        `Failed to ${editingItem ? "update" : "create"} ${activeTab}`
-      );
-      console.error("Error saving data:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Handle delete operation
-  const handleDelete = async (id: number) => {
-    try {
-      setLoading(true);
-
-      if (activeTab === "income") {
-        await deleteIncome(id);
-        toast.success("Income deleted successfully");
-      } else {
-        await deleteExpenses(id);
-        toast.success("Expense deleted successfully");
-      }
-
-      await fetchAll();
-    } catch (error) {
-      toast.error(`Failed to delete ${activeTab}`);
-      console.error("Error deleting data:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Handle edit
-  const handleEdit = (item: Income | Expenses) => {
-    setEditingItem(item);
-    setIsDialogOpen(true);
-  };
-
-  // Handle add new
-  const handleAdd = () => {
-    setEditingItem(null);
-    setIsDialogOpen(true);
-  };
-
-  const [showCategoryModal, setShowCategoryModal] = useState(false);
-  const [editingCategory, setEditingCategory] = useState<
-    IncomeCategory | ExpensesCategory | null
-  >(null);
-  const [categoryName, setCategoryName] = useState("");
-  const [categoryType, setCategoryType] = useState<"income" | "expenses">(
-    "income"
-  );
-
-  // Handler CRUD Category
-  const handleCategorySubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    try {
-      if (editingCategory) {
-        if (categoryType === "income") {
-          await updateIncomeCategory(editingCategory.id, {
-            name: categoryName,
-          });
-          toast.success("Income category updated successfully");
-        } else {
-          await updateExpensesCategory(editingCategory.id, {
-            name: categoryName,
-          });
-          toast.success("Expense category updated successfully");
-        }
-      } else {
-        if (categoryType === "income") {
-          await createIncomeCategory({ name: categoryName });
-          toast.success("Income category created successfully");
-        } else {
-          await createExpensesCategory({ name: categoryName });
-          toast.success("Expense category created successfully");
-        }
-      }
-      setShowCategoryModal(false);
-      setEditingCategory(null);
-      setCategoryName("");
-      fetchAll();
-    } catch {
-      toast.error("Failed to save category");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleEditCategory = (
-    cat: IncomeCategory | ExpensesCategory,
-    type: "income" | "expenses"
-  ) => {
-    setEditingCategory(cat);
-    setCategoryName(cat.name);
-    setCategoryType(type);
-    setShowCategoryModal(true);
-  };
-
-  const handleDeleteCategory = async (
-    id: number,
-    type: "income" | "expenses"
-  ) => {
-    setLoading(true);
-    try {
-      if (type === "income") {
-        await deleteIncomeCategory(id);
-        toast.success("Income category deleted successfully");
-      } else {
-        await deleteExpensesCategory(id);
-        toast.success("Expense category deleted successfully");
-      }
-      fetchAll();
-    } catch {
-      toast.error("Failed to delete category");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
-    <div className="p-6 ml-16">
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-8"
-      >
-        <h1 className="text-4xl font-bold text-white">Financial Report</h1>
-        <p className="text-white/60 mt-2">
-          Manage your income, expenses, and track profit dynamically.
-        </p>
-      </motion.div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 p-6">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex justify-between items-center"
+        >
+          <div>
+            <h1 className="text-4xl font-bold text-white">
+              Financial Management
+            </h1>
+          </div>
 
-      {/* Summary Cards */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-        className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8"
-      >
-        <SummaryCard
-          label="Total Income"
-          value={formatCurrency(totalIncome)}
-          icon="up"
-          color="text-green-400"
-        />
-        <SummaryCard
-          label="Total Expenses"
-          value={formatCurrency(totalExpenses)}
-          icon="down"
-          color="text-red-400"
-        />
-        <SummaryCard
-          label="Net Profit"
-          value={formatCurrency(totalIncome - totalExpenses)}
-          icon="calendar"
-          color={
-            totalIncome - totalExpenses >= 0 ? "text-green-400" : "text-red-400"
-          }
-        />
-        <SummaryCard
-          label="Calculated Profit"
-          value={formatCurrency(totalProfit)}
-          icon="up"
-          color={totalProfit >= 0 ? "text-green-400" : "text-red-400"}
-        />
-      </motion.div>
-
-      {/* Category Management - Only show for income/expenses tabs */}
-      <AnimatePresence>
-        {(activeTab === "income" || activeTab === "expenses") && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"
-          >
-            {/* Income Categories */}
-            <div className="bg-white/5 rounded-lg p-4">
-              <div className="flex justify-between items-center mb-2">
-                <h3 className="text-lg font-bold text-white">
-                  Income Categories
-                </h3>
-                <Button
-                  size="sm"
-                  className="bg-blue-600 text-white"
-                  onClick={() => {
-                    setEditingCategory(null);
-                    setCategoryName("");
-                    setCategoryType("income");
-                    setShowCategoryModal(true);
-                  }}
-                >
-                  + Add
-                </Button>
-              </div>
-              <ul className="space-y-2">
-                {incomeCategories.map((cat) => (
-                  <li
-                    key={cat.id}
-                    className="flex justify-between items-center"
-                  >
-                    <span className="text-white">{cat.name}</span>
-                    <div className="flex gap-2">
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => handleEditCategory(cat, "income")}
-                      >
-                        Edit
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        className="text-red-400"
-                        onClick={() => handleDeleteCategory(cat.id, "income")}
-                      >
-                        Delete
-                      </Button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Expenses Categories */}
-            <div className="bg-white/5 rounded-lg p-4">
-              <div className="flex justify-between items-center mb-2">
-                <h3 className="text-lg font-bold text-white">
-                  Expenses Categories
-                </h3>
-                <Button
-                  size="sm"
-                  className="bg-blue-600 text-white"
-                  onClick={() => {
-                    setEditingCategory(null);
-                    setCategoryName("");
-                    setCategoryType("expenses");
-                    setShowCategoryModal(true);
-                  }}
-                >
-                  + Add
-                </Button>
-              </div>
-              <ul className="space-y-2">
-                {expensesCategories.map((cat) => (
-                  <li
-                    key={cat.id}
-                    className="flex justify-between items-center"
-                  >
-                    <span className="text-white">{cat.name}</span>
-                    <div className="flex gap-2">
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => handleEditCategory(cat, "expenses")}
-                      >
-                        Edit
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        className="text-red-400"
-                        onClick={() => handleDeleteCategory(cat.id, "expenses")}
-                      >
-                        Delete
-                      </Button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Category Modal */}
-      {showCategoryModal && (
-        <CategoryFormDialog
-          open={showCategoryModal}
-          name={categoryName}
-          setName={setCategoryName}
-          onSubmit={handleCategorySubmit}
-          loading={loading}
-          isEdit={!!editingCategory}
-          onClose={() => setShowCategoryModal(false)}
-          type={categoryType}
-        />
-      )}
-
-      {/* Tab Navigation */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-      >
-        <div className="flex space-x-1 bg-white/5 rounded-lg p-1 mb-6 w-fit">
-          {[
-            { key: "income", label: "Income" },
-            { key: "expenses", label: "Expenses" },
-            { key: "profit", label: "Profit Report" },
-          ].map((tab) => (
-            <button
-              key={tab.key}
-              onClick={() =>
-                setActiveTab(tab.key as "income" | "expenses" | "profit")
-              }
-              className={`px-6 py-2 rounded-md transition-all duration-200 font-medium ${
-                activeTab === tab.key
-                  ? "bg-blue-600 text-white shadow-md"
-                  : "text-white/70 hover:text-white hover:bg-white/10"
-              }`}
+          <div className="flex gap-3">
+            <Button
+              onClick={handleRefresh}
+              disabled={refreshing}
+              variant="outline"
+              className="border-white/20 text-white hover:bg-white/10 bg-transparent"
             >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </motion.div>
+              <RefreshCw
+                className={`w-4 h-4 mr-2 ${refreshing ? "animate-spin" : ""}`}
+              />
+              Refresh
+            </Button>
 
-      {/* Content based on active tab */}
-      <AnimatePresence mode="wait">
-        {activeTab === "profit" ? (
-          <motion.div
-            key="profit"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.3 }}
-          >
-            <ProfitList
-              profits={profits}
-              formatCurrency={formatCurrency}
-              onMarkAsSeen={handleMarkProfitAsSeen}
-              loading={loading}
-            />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="data-table"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.3 }}
-          >
-            <DataTable
-              activeTab={activeTab as "income" | "expenses"}
-              incomes={incomes}
-              expenses={expenses}
-              incomeCategories={incomeCategories}
-              expensesCategories={expensesCategories}
-              formatCurrency={formatCurrency}
-              onAdd={handleAdd}
-              onEdit={handleEdit}
-              onDelete={handleDelete}
-              loading={loading}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <Button
+              onClick={() => setShowExportDialog(true)}
+              variant="outline"
+              className="border-white/20 text-white hover:bg-white/10 bg-transparent"
+            >
+              <Download className="w-4 h-4 mr-2" />
+              Export
+            </Button>
 
-      {/* Add/Edit Dialog - Only for income/expenses */}
-      {(activeTab === "income" || activeTab === "expenses") && (
-        <AddEditDialog
-          isOpen={isDialogOpen}
-          onClose={() => {
-            setIsDialogOpen(false);
-            setEditingItem(null);
-          }}
-          onSave={handleSave}
-          activeTab={activeTab}
-          editingItem={editingItem}
+            <Button
+              onClick={() => setShowCategoryManagement(true)}
+              variant="outline"
+              className="border-white/20 text-white hover:bg-white/10 bg-transparent"
+            >
+              <Filter className="w-4 h-4 mr-2" />
+              Categories
+            </Button>
+          </div>
+        </motion.div>
+
+        {/* Advanced Filters */}
+        <AdvancedFilters
+          filters={filters}
+          onFiltersChange={setFilters}
           incomeCategories={incomeCategories}
           expensesCategories={expensesCategories}
-          loading={loading}
         />
-      )}
+
+        {/* Main Tabs */}
+        <Tabs
+          value={activeTab}
+          onValueChange={(value) =>
+            setActiveTab(
+              value as
+                | "dashboard"
+                | "income"
+                | "expenses"
+                | "profit"
+                | "analytics"
+            )
+          }
+          className="w-full"
+        >
+          <TabsList className="grid w-full grid-cols-5 bg-black/20 border border-white/10 backdrop-blur-sm">
+            <TabsTrigger
+              value="dashboard"
+              className="data-[state=active]:bg-blue-600 data-[state=active]:text-white text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200"
+            >
+              <BarChart3 className="w-4 h-4 mr-2" />
+              Dashboard
+            </TabsTrigger>
+            <TabsTrigger
+              value="income"
+              className="data-[state=active]:bg-green-600 data-[state=active]:text-white text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200"
+            >
+              <TrendingUp className="w-4 h-4 mr-2" />
+              Income
+            </TabsTrigger>
+            <TabsTrigger
+              value="expenses"
+              className="data-[state=active]:bg-red-600 data-[state=active]:text-white text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200"
+            >
+              <TrendingDown className="w-4 h-4 mr-2" />
+              Expenses
+            </TabsTrigger>
+            <TabsTrigger
+              value="profit"
+              className="data-[state=active]:bg-purple-600 data-[state=active]:text-white text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200"
+            >
+              <DollarSign className="w-4 h-4 mr-2" />
+              Profit
+            </TabsTrigger>
+            <TabsTrigger
+              value="analytics"
+              className="data-[state=active]:bg-orange-600 data-[state=active]:text-white text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200"
+            >
+              <PieChart className="w-4 h-4 mr-2" />
+              Analytics
+            </TabsTrigger>
+          </TabsList>
+
+          <div className="mt-6">
+            <AnimatePresence mode="wait">
+              <TabsContent key="dashboard" value="dashboard" className="mt-0">
+                <FinancialDashboard
+                  summary={financialSummary}
+                  formatCurrency={formatCurrency}
+                  loading={loading}
+                />
+              </TabsContent>
+
+              <TabsContent key="income" value="income" className="mt-0">
+                <div className="space-y-6">
+                  <div className="flex justify-between items-center">
+                    <h2 className="text-2xl font-bold text-white">
+                      Income Management
+                    </h2>
+                    <Button
+                      onClick={handleAdd}
+                      className="bg-green-600 hover:bg-green-700"
+                    >
+                      <Plus className="w-4 h-4 mr-2" />
+                      Add Income
+                    </Button>
+                  </div>
+
+                  <EnhancedDataTable
+                    data={applyFiltersToData(incomes, filters)}
+                    type="income"
+                    categories={incomeCategories}
+                    formatCurrency={formatCurrency}
+                    onEdit={handleEdit}
+                    onDelete={handleDelete}
+                    loading={loading}
+                  />
+                </div>
+              </TabsContent>
+
+              <TabsContent key="expenses" value="expenses" className="mt-0">
+                <div className="space-y-6">
+                  <div className="flex justify-between items-center">
+                    <h2 className="text-2xl font-bold text-white">
+                      Expense Management
+                    </h2>
+                    <Button
+                      onClick={handleAdd}
+                      className="bg-red-600 hover:bg-red-700"
+                    >
+                      <Plus className="w-4 h-4 mr-2" />
+                      Add Expense
+                    </Button>
+                  </div>
+
+                  <EnhancedDataTable
+                    data={applyFiltersToData(expenses, filters)}
+                    type="expenses"
+                    categories={expensesCategories}
+                    formatCurrency={formatCurrency}
+                    onEdit={handleEdit}
+                    onDelete={handleDelete}
+                    loading={loading}
+                  />
+                </div>
+              </TabsContent>
+
+              <TabsContent key="profit" value="profit" className="mt-0">
+                <ProfitList
+                  profits={profits}
+                  formatCurrency={formatCurrency}
+                  onMarkAsSeen={handleMarkProfitAsSeen}
+                  loading={loading}
+                />
+              </TabsContent>
+
+              <TabsContent key="analytics" value="analytics" className="mt-0">
+                <FinancialCharts
+                  summary={financialSummary}
+                  formatCurrency={formatCurrency}
+                  loading={loading}
+                />
+              </TabsContent>
+            </AnimatePresence>
+          </div>
+        </Tabs>
+
+        {/* Dialogs */}
+        {(activeTab === "income" || activeTab === "expenses") && (
+          <AddEditDialog
+            isOpen={isDialogOpen}
+            onClose={() => {
+              setIsDialogOpen(false);
+              setEditingItem(null);
+            }}
+            onSave={handleSave}
+            activeTab={activeTab}
+            editingItem={editingItem}
+            incomeCategories={incomeCategories}
+            expensesCategories={expensesCategories}
+            loading={loading}
+          />
+        )}
+
+        <ExportDialog
+          isOpen={showExportDialog}
+          onClose={() => setShowExportDialog(false)}
+          data={{ incomes, expenses, profits }}
+          summary={financialSummary}
+          formatCurrency={formatCurrency}
+        />
+
+        <CategoryManagement
+          isOpen={showCategoryManagement}
+          onClose={() => setShowCategoryManagement(false)}
+          incomeCategories={incomeCategories}
+          expensesCategories={expensesCategories}
+          onRefresh={fetchAll}
+        />
+      </div>
     </div>
   );
 };

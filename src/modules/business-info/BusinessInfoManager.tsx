@@ -13,7 +13,7 @@ import {
 
 import WelcomeStep from "./components/WelcomeStep";
 import NameStep from "./components/NameStep";
-import TypeStep from "./components/BusinessTypeStep";
+import DescriptionStep from "./components/DescriptionStep";
 import ModelStep from "./components/BusinessModelStep";
 import IndustryStep from "./components/IndustryStep";
 import ScaleStep from "./components/ScaleStep";
@@ -31,7 +31,7 @@ export default function BusinessInfoManager() {
 
   const [formData, setFormData] = useState<BusinessFormData>({
     name: "",
-    type: "",
+    description: "",
     model: "",
     industry_sector: "",
     operation_scale: "",
@@ -43,7 +43,7 @@ export default function BusinessInfoManager() {
   const steps: FormStep[] = [
     "welcome",
     "name",
-    "type",
+    "description",
     "model",
     "industry",
     "scale",
@@ -68,7 +68,7 @@ export default function BusinessInfoManager() {
       if (existingBusiness) {
         setFormData({
           name: existingBusiness.name,
-          type: existingBusiness.type,
+          description: existingBusiness.description,
           model: existingBusiness.model,
           industry_sector: existingBusiness.industry_sector,
           operation_scale: existingBusiness.operation_scale,
@@ -110,6 +110,11 @@ export default function BusinessInfoManager() {
 
   const updateFormData = (field: keyof BusinessFormData, value: unknown) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleSkipQuiz = (level: string) => {
+    updateFormData("financial_literacy_level", level);
+    setCurrentStep("summary");
   };
 
   const handleSubmit = async () => {
@@ -161,12 +166,12 @@ export default function BusinessInfoManager() {
           />
         )}
 
-        {currentStep === "type" && (
-          <TypeStep
-            key="type"
+        {currentStep === "description" && (
+          <DescriptionStep
+            key="description"
             businessName={formData.name}
-            value={formData.type}
-            onChange={(value) => updateFormData("type", value)}
+            value={formData.description}
+            onChange={(value) => updateFormData("description", value)}
             onNext={nextStep}
             onBack={prevStep}
           />
@@ -228,7 +233,12 @@ export default function BusinessInfoManager() {
         )}
 
         {currentStep === "pre-quiz" && (
-          <PreQuizStep key="pre-quiz" onNext={nextStep} onBack={prevStep} />
+          <PreQuizStep
+            key="pre-quiz"
+            onNext={nextStep}
+            onBack={prevStep}
+            onSkipQuiz={handleSkipQuiz}
+          />
         )}
 
         {currentStep === "quiz" && (

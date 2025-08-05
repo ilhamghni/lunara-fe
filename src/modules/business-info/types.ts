@@ -1,7 +1,7 @@
 export interface Business {
   id: number;
   name: string;
-  type: string;
+  description: string;
   model: string;
   industry_sector: string;
   operation_scale: string;
@@ -15,7 +15,7 @@ export interface Business {
 
 export interface BusinessFormData {
   name: string;
-  type: string;
+  description: string;
   model: string;
   industry_sector: string;
   operation_scale: string;
@@ -57,7 +57,7 @@ export interface QuizResult {
 export type FormStep =
   | "welcome"
   | "name"
-  | "type"
+  | "description"
   | "model"
   | "industry"
   | "scale"

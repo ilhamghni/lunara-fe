@@ -2,37 +2,57 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeft, Send, User, Bot } from "lucide-react";
-import { updateChat, getAllChats } from "@/modules/ask-atos/api/ask-atos.api";
+import {
+  ArrowLeft,
+  Send,
+  User,
+  Bot,
+  Trash2,
+  MoreHorizontal,
+} from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  updateChat,
+  getAllChats,
+  deleteChat,
+} from "@/modules/ask-atos/api/ask-atos.api";
 import { Chat, ChatHistoryItem } from "@/modules/ask-atos/types";
+import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
 
 export default function ChatDetailPage() {
   const params = useParams();
   const router = useRouter();
   const chatId = parseInt(params.id as string);
-
   const [chat, setChat] = useState<Chat | null>(null);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [newMessage, setNewMessage] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
+  const [isSending, setIsSending] = useState(false);
   const [streaming, setStreaming] = useState(false);
   const [streamingMessage, setStreamingMessage] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    loadChat();
-  }, [chatId]);
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
 
-  useEffect(() => {
-    scrollToBottom();
-  }, [chat?.chat_history, streamingMessage]);
+  useEffect(scrollToBottom, [chat?.chat_history, streamingMessage]);
 
   const loadChat = async () => {
     try {
+      setLoading(true);
       const chats = await getAllChats();
       const foundChat = chats.find((c: Chat) => c.id === chatId);
+
       if (foundChat) {
         setChat(foundChat);
       } else {
@@ -40,12 +60,29 @@ export default function ChatDetailPage() {
       }
     } catch (error) {
       console.error("Failed to load chat:", error);
+      toast.error("Failed to load chat");
       router.push("/ask-atos");
+    } finally {
+      setLoading(false);
     }
   };
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  useEffect(() => {
+    if (chatId) {
+      loadChat();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chatId]);
+
+  const handleDeleteChat = async () => {
+    try {
+      await deleteChat(chatId);
+      toast.success("Chat deleted successfully");
+      router.push("/ask-atos");
+    } catch (error) {
+      console.error("Failed to delete chat:", error);
+      toast.error("Failed to delete chat");
+    }
   };
 
   const simulateStreamingResponse = async (responseText: string) => {
@@ -85,26 +122,31 @@ export default function ChatDetailPage() {
     return fullContext;
   };
 
-  const handleSendMessage = async () => {
-    if (!input.trim() || !chat) return;
+  const sendMessage = async () => {
+    if (!newMessage.trim() || isSending || !chat) return;
 
-    setLoading(true);
-    const userMessage: ChatHistoryItem = {
-      sender: "user",
-      text: input,
-      timestamp: new Date().toISOString(),
-    };
-
-    // Add user message to display history
-    const updatedHistory = [...chat.chat_history, userMessage];
-    setChat({ ...chat, chat_history: updatedHistory });
-    const currentInput = input;
-    setInput("");
+    const userMessage = newMessage.trim();
+    setNewMessage("");
+    setIsSending(true);
+    setIsTyping(true);
 
     try {
+      // Add user message immediately
+      const newUserMsg: ChatHistoryItem = {
+        sender: "user",
+        text: userMessage,
+        timestamp: new Date().toISOString(),
+      };
+
+      const updatedHistory = [...chat.chat_history, newUserMsg];
+      setChat((prev) =>
+        prev ? { ...prev, chat_history: updatedHistory } : null
+      );
+
+      // Build context for AI
       const contextForAI = buildContextFromHistory(
         chat.chat_history,
-        currentInput
+        userMessage
       );
 
       console.log("Context yang dikirim ke AI:", contextForAI);
@@ -112,13 +154,12 @@ export default function ChatDetailPage() {
       const response = await updateChat(chatId, {
         title: chat.title,
         context: contextForAI,
-        chat_history: [userMessage],
+        chat_history: [newUserMsg],
       });
 
       console.log("Backend response:", response);
 
-      let aiResponseText =
-        "Saya mengerti, mohon tunggu sebentar";
+      let aiResponseText = "Saya mengerti, mohon tunggu sebentar";
 
       if (response && response.message && response.message.text) {
         aiResponseText = response.message.text;
@@ -146,7 +187,7 @@ export default function ChatDetailPage() {
         prev
           ? {
               ...prev,
-              context: contextForAI + ` ${finalAiResponse}`, 
+              context: contextForAI + ` ${finalAiResponse}`,
               chat_history: [...prev.chat_history, aiMessage],
             }
           : null
@@ -155,6 +196,7 @@ export default function ChatDetailPage() {
       setStreamingMessage("");
     } catch (error) {
       console.error("Failed to send message:", error);
+      toast.error("Failed to send message");
 
       setChat((prev) =>
         prev
@@ -188,135 +230,334 @@ export default function ChatDetailPage() {
 
       setStreamingMessage("");
     } finally {
-      setLoading(false);
+      setIsSending(false);
+      setIsTyping(false);
     }
   };
 
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  };
+
+  // Animation variants
+  const pageVariants = {
+    initial: { opacity: 0, y: 20 },
+    animate: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.4,
+        ease: [0.6, -0.05, 0.01, 0.99] as const,
+      },
+    },
+    exit: { opacity: 0, y: -20 },
+  };
+
+  const messageVariants = {
+    initial: { opacity: 0, y: 20, scale: 0.95 },
+    animate: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.3,
+        ease: [0.6, -0.05, 0.01, 0.99] as const,
+      },
+    },
+    exit: { opacity: 0, scale: 0.95 },
+  };
+
+  const inputVariants = {
+    initial: { opacity: 0, y: 20 },
+    animate: {
+      opacity: 1,
+      y: 0,
+      transition: { delay: 0.2, duration: 0.3 },
+    },
+  };
+
+  const typingVariants = {
+    initial: { opacity: 0, y: 10 },
+    animate: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.3,
+        repeat: Infinity,
+        repeatType: "reverse" as const,
+      },
+    },
+  };
+
+  if (loading) {
+    return (
+      <motion.div
+        className="flex items-center justify-center h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3 }}
+      >
+        <div className="flex flex-col items-center gap-4">
+          <motion.div
+            className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+          />
+          <motion.p
+            className="text-white"
+            animate={{ opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+          >
+            Loading chat...
+          </motion.p>
+        </div>
+      </motion.div>
+    );
+  }
+
   if (!chat) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
-        <div className="text-white">Loading chat...</div>
-      </div>
+      <motion.div
+        className="flex items-center justify-center h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+      >
+        <div className="text-center">
+          <h2 className="text-xl font-semibold text-white mb-2">
+            Chat not found
+          </h2>
+          <p className="text-white/70 mb-4">
+            The chat you&apos;re looking for doesn&apos;t exist.
+          </p>
+          <Button onClick={() => router.push("/ask-atos")}>
+            Go back to Ask Atos
+          </Button>
+        </div>
+      </motion.div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 flex flex-col">
-      {/* Header - Fixed */}
-      <div className="flex-shrink-0 flex items-center justify-between p-4 border-b border-white/10 bg-gray-900/50 backdrop-blur-sm sticky top-0 z-10">
-        <div className="flex items-center space-x-3">
-          <Button
-            variant="ghost"
-            size="sm"
+    <motion.div
+      className="flex flex-col h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900"
+      variants={pageVariants}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+    >
+      {/* Header */}
+      <motion.div
+        className="flex items-center justify-between p-4 bg-black/20 backdrop-blur-sm border-b border-white/10"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1, duration: 0.3 }}
+      >
+        <div className="flex items-center gap-3">
+          <motion.button
             onClick={() => router.push("/ask-atos")}
-            className="text-white hover:bg-white/10 transition-colors duration-200"
+            className="p-2 hover:bg-white/10 rounded-full transition-colors text-white"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
           >
-            <ArrowLeft className="w-4 h-4" />
-          </Button>
+            <ArrowLeft className="w-5 h-5" />
+          </motion.button>
           <div>
-            <h1 className="text-white font-semibold">
+            <h1 className="font-semibold text-white truncate max-w-md">
               {chat.title || "Untitled Chat"}
             </h1>
-            <p className="text-white/60 text-sm">
-              {chat.chat_history.length} messages
+            <p className="text-sm text-white/60">
+              {chat.chat_history?.length || 0} messages
             </p>
           </div>
         </div>
-      </div>
 
-      {/* Messages Container */}
-      <div className="flex-1 overflow-hidden flex flex-col">
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 scroll-smooth">
-          {chat.chat_history.map((message, index) => (
-            <div
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <motion.button
+              className="p-2 hover:bg-white/10 rounded-full transition-colors text-white"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <MoreHorizontal className="w-5 h-5" />
+            </motion.button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            align="end"
+            className="bg-gray-800 border-white/20"
+          >
+            <DropdownMenuItem
+              onClick={handleDeleteChat}
+              className="text-red-400 hover:text-red-300 hover:bg-red-500/10 focus:text-red-300 focus:bg-red-500/10"
+            >
+              <Trash2 className="w-4 h-4 mr-2" />
+              Delete Chat
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </motion.div>
+
+      {/* Messages */}
+      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <AnimatePresence mode="popLayout">
+          {chat.chat_history?.map((message, index) => (
+            <motion.div
               key={index}
-              className={`flex ${
+              variants={messageVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              layout
+              className={`flex gap-3 ${
                 message.sender === "user" ? "justify-end" : "justify-start"
               }`}
             >
-              <div
-                className={`flex max-w-[80%] ${
-                  message.sender === "user" ? "flex-row-reverse" : "flex-row"
-                } items-start space-x-3`}
+              {message.sender === "ai" && (
+                <motion.div
+                  className="w-8 h-8 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 flex items-center justify-center flex-shrink-0"
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                >
+                  <Bot className="w-4 h-4 text-white" />
+                </motion.div>
+              )}
+
+              <motion.div
+                className={`max-w-[70%] p-3 rounded-lg ${
+                  message.sender === "user"
+                    ? "bg-blue-600 text-white"
+                    : "bg-white/10 text-white border border-white/20"
+                }`}
+                whileHover={{ scale: 1.02 }}
+                transition={{ type: "spring", stiffness: 300 }}
               >
-                <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-                    message.sender === "user"
-                      ? "bg-blue-600"
-                      : "bg-gradient-to-r from-purple-500 to-blue-500"
-                  } ${message.sender === "user" ? "ml-3" : "mr-3"}`}
-                >
-                  {message.sender === "user" ? (
-                    <User className="w-4 h-4 text-white" />
-                  ) : (
-                    <Bot className="w-4 h-4 text-white" />
-                  )}
-                </div>
-                <div
-                  className={`rounded-2xl p-4 ${
-                    message.sender === "user"
-                      ? "bg-blue-600 text-white"
-                      : "bg-white/10 text-white border border-white/20"
-                  }`}
-                >
-                  <div className="whitespace-pre-wrap break-words">
+                {message.sender === "user" ? (
+                  <p className="whitespace-pre-wrap">{message.text}</p>
+                ) : (
+                  <div className="prose prose-sm max-w-none text-white prose-headings:text-white prose-p:text-white prose-strong:text-white prose-code:text-blue-200">
                     <ReactMarkdown>{message.text}</ReactMarkdown>
                   </div>
+                )}
+                {message.timestamp && (
                   <p className="text-xs opacity-60 mt-2">
-                    {new Date(message.timestamp || "").toLocaleTimeString()}
+                    {new Date(message.timestamp).toLocaleTimeString()}
                   </p>
-                </div>
-              </div>
-            </div>
+                )}
+              </motion.div>
+
+              {message.sender === "user" && (
+                <motion.div
+                  className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0"
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                >
+                  <User className="w-4 h-4 text-white" />
+                </motion.div>
+              )}
+            </motion.div>
           ))}
+        </AnimatePresence>
 
-          {/* Streaming Message */}
+        {/* Streaming Message */}
+        <AnimatePresence>
           {streaming && (
-            <div className="flex justify-start">
-              <div className="flex max-w-[80%] flex-row items-start space-x-3">
-                <div className="w-8 h-8 rounded-full flex items-center justify-center bg-gradient-to-r from-purple-500 to-blue-500 flex-shrink-0">
-                  <Bot className="w-4 h-4 text-white" />
-                </div>
-                <div className="rounded-2xl p-4 bg-white/10 text-white border border-white/20">
-                  <p className="whitespace-pre-wrap break-words">
-                    {streamingMessage}
-                    <span className="animate-pulse">|</span>
-                  </p>
+            <motion.div
+              variants={typingVariants}
+              initial="initial"
+              animate="animate"
+              exit={{ opacity: 0, y: -10 }}
+              className="flex gap-3 justify-start"
+            >
+              <div className="w-8 h-8 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 flex items-center justify-center flex-shrink-0">
+                <Bot className="w-4 h-4 text-white" />
+              </div>
+              <div className="bg-white/10 border border-white/20 p-3 rounded-lg max-w-[70%]">
+                <div className="whitespace-pre-wrap text-white">
+                  {streamingMessage}
+                  <span className="animate-pulse">|</span>
                 </div>
               </div>
-            </div>
+            </motion.div>
           )}
+        </AnimatePresence>
 
-          <div ref={messagesEndRef} />
-        </div>
+        {/* Typing indicator */}
+        <AnimatePresence>
+          {isTyping && !streaming && (
+            <motion.div
+              variants={typingVariants}
+              initial="initial"
+              animate="animate"
+              exit={{ opacity: 0, y: -10 }}
+              className="flex gap-3 justify-start"
+            >
+              <div className="w-8 h-8 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 flex items-center justify-center flex-shrink-0">
+                <Bot className="w-4 h-4 text-white" />
+              </div>
+              <div className="bg-white/10 border border-white/20 p-3 rounded-lg">
+                <div className="flex gap-1">
+                  <motion.div
+                    className="w-2 h-2 bg-white/60 rounded-full"
+                    animate={{ scale: [1, 1.2, 1] }}
+                    transition={{ duration: 1, repeat: Infinity, delay: 0 }}
+                  />
+                  <motion.div
+                    className="w-2 h-2 bg-white/60 rounded-full"
+                    animate={{ scale: [1, 1.2, 1] }}
+                    transition={{ duration: 1, repeat: Infinity, delay: 0.2 }}
+                  />
+                  <motion.div
+                    className="w-2 h-2 bg-white/60 rounded-full"
+                    animate={{ scale: [1, 1.2, 1] }}
+                    transition={{ duration: 1, repeat: Infinity, delay: 0.4 }}
+                  />
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div ref={messagesEndRef} />
       </div>
 
-      {/* Input - Fixed Bottom */}
-      <div className="flex-shrink-0 p-4 border-t border-white/10 bg-gray-900/50 backdrop-blur-sm">
-        <div className="flex space-x-2 max-w-4xl mx-auto">
+      {/* Input */}
+      <motion.div
+        className="p-4 bg-black/20 backdrop-blur-sm border-t border-white/10"
+        variants={inputVariants}
+        initial="initial"
+        animate="animate"
+      >
+        <div className="flex gap-2">
           <Input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) =>
-              e.key === "Enter" && !e.shiftKey && handleSendMessage()
-            }
+            value={newMessage}
+            onChange={(e) => setNewMessage(e.target.value)}
+            onKeyPress={handleKeyPress}
             placeholder="Type your message..."
-            disabled={loading || streaming}
-            className="flex-1 bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-blue-400/50 focus:ring-1 focus:ring-blue-400/50 transition-all duration-200"
+            disabled={isSending || streaming}
+            className="flex-1 bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-blue-400/50 focus:ring-1 focus:ring-blue-400/50"
           />
-          <Button
-            onClick={handleSendMessage}
-            disabled={loading || streaming || !input.trim()}
-            className="bg-blue-600 hover:bg-blue-700 text-white transition-colors duration-200 flex-shrink-0"
-          >
-            {loading ? (
-              <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-            ) : (
-              <Send className="w-4 h-4" />
-            )}
-          </Button>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Button
+              onClick={sendMessage}
+              disabled={isSending || streaming || !newMessage.trim()}
+              className="px-3 bg-blue-600 hover:bg-blue-700"
+            >
+              <motion.div
+                animate={isSending ? { rotate: 360 } : { rotate: 0 }}
+                transition={{
+                  duration: 1,
+                  repeat: isSending ? Infinity : 0,
+                  ease: "linear",
+                }}
+              >
+                <Send className="w-4 h-4" />
+              </motion.div>
+            </Button>
+          </motion.div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

@@ -18,27 +18,27 @@ import { LogOut, User } from "lucide-react";
 
 const items = [
   {
-    title: "Analytics",
+    title: "Analisis Bisnis",
     url: "/analytics",
     icon: BarChart3,
   },
   {
-    title: "Strategic Finance",
+    title: "Strategi Finansial",
     url: "/strategic-finance",
     icon: TrendingUp,
   },
   {
-    title: "Financial Report",
+    title: "Laporan Finansial",
     url: "/financial-report",
     icon: Wallet,
   },
   {
-    title: "Product Management",
+    title: "Manajemen Produk",
     url: "/product",
     icon: Package,
   },
   {
-    title: "Financial Chatbot",
+    title: "Tanya Atos",
     url: "/ask-atos",
     icon: Bot,
   },

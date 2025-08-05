@@ -82,9 +82,11 @@ export default function SummaryStep({
                   {formData.name}
                 </p>
               </div>
-              <div>
-                <span className="text-gray-400 text-sm">Jenis Bisnis</span>
-                <p className="text-white font-medium">{formData.type}</p>
+              <div className="md:col-span-2">
+                <span className="text-gray-400 text-sm">Deskripsi Bisnis</span>
+                <p className="text-white font-medium leading-relaxed">
+                  {formData.description}
+                </p>
               </div>
               <div>
                 <span className="text-gray-400 text-sm">Model Bisnis</span>

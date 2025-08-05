@@ -1,6 +1,11 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 export default function AskAtosHeader() {
+  const router = useRouter();
+
   return (
     <div className="flex flex-row justify-between items-center mb-8">
       <div>
@@ -20,6 +25,7 @@ export default function AskAtosHeader() {
         <Button
           variant="ghost"
           className="bg-white/10 backdrop-blur-xl border border-white/20 text-white hover:bg-white/20 transition-all duration-200"
+          onClick={() => router.push("/ask-atos/history")}
         >
           Chat History
         </Button>

@@ -26,10 +26,11 @@ export default function ProfitCard({
 }: ProfitCardProps) {
   const isPositive = profit.amount >= 0;
   const typeColors = {
-    manual: "bg-blue-500/20 text-blue-300 border-blue-500/50",
-    auto: "bg-green-500/20 text-green-300 border-green-500/50",
-    monthly: "bg-purple-500/20 text-purple-300 border-purple-500/50",
-    daily: "bg-orange-500/20 text-orange-300 border-orange-500/50",
+    manual: "bg-blue-500/20 text-blue-300 border-blue-500/50 text-white",
+    auto: "bg-green-500/20 text-green-300 border-green-500/50 text-white",
+    monthly: "bg-purple-500/20 text-purple-300 border-purple-500/50 text-white",
+    daily: "bg-orange-500/20 text-orange-300 border-orange-500/50 text-white",
+    weekly: "bg-yellow-500/20 text-yellow-300 border-yellow-500/50 text-white",
   };
 
   const formatDate = (dateString: string) => {

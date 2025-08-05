@@ -1,146 +1,215 @@
+"use client";
+
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { Plus, Edit, Trash2 } from "lucide-react";
-import { Income, Expenses, IncomeCategory, ExpensesCategory } from "../types";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Ellipsis } from "lucide-react";
+import {
+  Edit,
+  Trash2,
+  MoreHorizontal,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import { Income, Expenses, IncomeCategory, ExpensesCategory } from "../types";
+import { formatDate, getCategoryName } from "../utils";
 
 interface DataTableProps {
-  activeTab: "income" | "expenses";
-  incomes: Income[];
-  expenses: Expenses[];
-  incomeCategories: IncomeCategory[];
-  expensesCategories: ExpensesCategory[];
+  data: (Income | Expenses)[];
+  type: "income" | "expenses";
+  categories: (IncomeCategory | ExpensesCategory)[];
   formatCurrency: (amount: number) => string;
-  onAdd: () => void;
   onEdit: (item: Income | Expenses) => void;
   onDelete: (id: number) => void;
-  loading: boolean;
+  loading?: boolean;
 }
 
-export default function DataTable({
-  activeTab,
-  incomes,
-  expenses,
-  incomeCategories,
-  expensesCategories,
+export default function EnhancedDataTable({
+  data,
+  type,
+  categories,
   formatCurrency,
-  onAdd,
   onEdit,
   onDelete,
-  loading,
+  loading = false,
 }: DataTableProps) {
-  const currentData = activeTab === "income" ? incomes : expenses;
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
+  const totalPages = Math.ceil(data.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const paginatedData = data.slice(startIndex, startIndex + itemsPerPage);
+
+  if (loading) {
+    return (
+      <Card className="bg-black/20 border-white/10">
+        <CardContent className="p-6">
+          <div className="flex items-center justify-center h-32">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-lg p-6">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-bold text-white">
-          {activeTab === "income" ? "Income" : "Expenses"} List
-        </h2>
-        <Button
-          onClick={onAdd}
-          className="bg-blue-600 hover:bg-blue-700 text-white"
-          disabled={loading}
-        >
-          <Plus className="h-4 w-4 mr-2" />
-          Add {activeTab === "income" ? "Income" : "Expense"}
-        </Button>
-      </div>
-
-      <div className="overflow-x-auto">
-        <table className="w-full">
-          <thead>
-            <tr className="border-b border-white/10">
-                          <th className="text-left p-3 text-white font-medium">Name</th>
-              <th className="text-left p-3 text-white font-medium">Date</th>
-              <th className="text-left p-3 text-white font-medium">Category</th>
-              <th className="text-left p-3 text-white font-medium">
-                Description
-              </th>
-              <th className="text-left p-3 text-white font-medium">Amount</th>
-              <th className="text-left p-3 text-white font-medium">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {currentData.length === 0 ? (
-              <tr>
-                <td colSpan={5} className="p-8 text-center text-white/60">
-                  No {activeTab} data available
-                </td>
-              </tr>
-            ) : (
-              currentData.map((item) => (
-                <tr
-                  key={item.id}
-                  className="border-b border-white/5 hover:bg-white/5"
-                >
-                  <td className="p-3 text-white">{item.name}</td>
-                  <td className="p-3 text-white">{item.date}</td>
-                  <td className="p-3 text-white">
-                    <span className="px-2 py-1 rounded-full text-xs bg-blue-500/20 text-blue-300">
-                      {activeTab === "income"
-                        ? incomeCategories.find(
-                            (c) => c.id === (item as Income).category_id
-                          )?.name || "Unknown"
-                        : expensesCategories.find(
-                            (c) => c.id === (item as Expenses).category_id
-                          )?.name || "Unknown"}
-                    </span>
-                  </td>
-                  <td className="p-3 text-white">{item.description}</td>
-                  <td
-                    className={`p-3 font-semibold ${
-                      activeTab === "income" ? "text-green-400" : "text-red-400"
-                    }`}
-                  >
-                    {formatCurrency(item.amount)}
-                  </td>
-                  <td className="p-3">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          className="text-white hover:bg-white/10"
-                          disabled={loading}
+    <Card className="bg-black/20 border-white/10">
+      <CardHeader>
+        <CardTitle className="text-white">
+          {type === "income" ? "Income" : "Expenses"} Records ({data.length})
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        {data.length === 0 ? (
+          <div className="text-center py-8">
+            <p className="text-gray-400">
+              No {type} records found. Add some data to get started.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow className="border-white/10">
+                    <TableHead className="text-gray-300">Name</TableHead>
+                    <TableHead className="text-gray-300">Amount</TableHead>
+                    <TableHead className="text-gray-300">Category</TableHead>
+                    <TableHead className="text-gray-300">Date</TableHead>
+                    <TableHead className="text-gray-300">Description</TableHead>
+                    <TableHead className="text-gray-300 text-right">
+                      Actions
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {paginatedData.map((item, index) => (
+                    <motion.tr
+                      key={item.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                      className="border-white/10 hover:bg-white/5 transition-colors"
+                    >
+                      <TableCell className="text-white font-medium">
+                        {item.name}
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant="outline"
+                          className={
+                            type === "income"
+                              ? "border-green-500/50 text-green-400 bg-green-500/10"
+                              : "border-red-500/50 text-red-400 bg-red-500/10"
+                          }
                         >
-                          <Ellipsis className="h-4 w-4" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent
-                        align="start"
-                        className="bg-gray-800 border-white/20"
-                      >
-                        <DropdownMenuGroup>
-                          <DropdownMenuItem
-                            className="text-white hover:bg-white/10"
-                            onClick={() => onEdit(item)}
+                          {formatCurrency(item.amount)}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-gray-300">
+                        {getCategoryName(item.category_id, categories)}
+                      </TableCell>
+                      <TableCell className="text-gray-300">
+                        {formatDate(item.date)}
+                      </TableCell>
+                      <TableCell className="text-gray-300 max-w-[200px] truncate">
+                        {item.description}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="text-gray-400 hover:text-white hover:bg-white/10"
+                            >
+                              <MoreHorizontal className="w-4 h-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent
+                            align="end"
+                            className="bg-slate-800 border-white/10"
                           >
-                            <Edit className="h-4 w-4 mr-2" />
-                            Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            className="text-red-400 hover:bg-red-500/10"
-                            onClick={() => onDelete(item.id)}
-                          >
-                            <Trash2 className="h-4 w-4 mr-2" />
-                            Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuGroup>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </td>
-                </tr>
-              ))
+                            <DropdownMenuItem
+                              onClick={() => onEdit(item)}
+                              className="text-white hover:bg-white/10 cursor-pointer"
+                            >
+                              <Edit className="w-4 h-4 mr-2" />
+                              Edit
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onClick={() => onDelete(item.id)}
+                              className="text-red-400 hover:bg-red-500/10 cursor-pointer"
+                            >
+                              <Trash2 className="w-4 h-4 mr-2" />
+                              Delete
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </TableCell>
+                    </motion.tr>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="flex items-center justify-between mt-4">
+                <p className="text-sm text-gray-400">
+                  Showing {startIndex + 1} to{" "}
+                  {Math.min(startIndex + itemsPerPage, data.length)} of{" "}
+                  {data.length} entries
+                </p>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      setCurrentPage((prev) => Math.max(1, prev - 1))
+                    }
+                    disabled={currentPage === 1}
+                    className="border-white/20 text-white hover:bg-white/10"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </Button>
+
+                  <span className="flex items-center px-3 text-sm text-gray-300">
+                    Page {currentPage} of {totalPages}
+                  </span>
+
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      setCurrentPage((prev) => Math.min(totalPages, prev + 1))
+                    }
+                    disabled={currentPage === totalPages}
+                    className="border-white/20 text-white hover:bg-white/10"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
             )}
-          </tbody>
-        </table>
-      </div>
-    </div>
+          </>
+        )}
+      </CardContent>
+    </Card>
   );
 }

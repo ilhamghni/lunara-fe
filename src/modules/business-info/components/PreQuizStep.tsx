@@ -1,16 +1,29 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, Brain, Target, BookOpen } from "lucide-react";
+import SkipQuizModal from "./SkipQuizModal";
 
 interface PreQuizStepProps {
   onNext: () => void;
   onBack: () => void;
+  onSkipQuiz: (level: string) => void;
 }
 
-export default function PreQuizStep({ onNext, onBack }: PreQuizStepProps) {
+export default function PreQuizStep({
+  onNext,
+  onBack,
+  onSkipQuiz,
+}: PreQuizStepProps) {
+  const [showSkipModal, setShowSkipModal] = useState(false);
+
+  const handleSkipQuiz = (level: string) => {
+    onSkipQuiz(level);
+    setShowSkipModal(false);
+  };
   return (
     <motion.div
       initial={{ opacity: 0, x: 100 }}
@@ -129,15 +142,53 @@ export default function PreQuizStep({ onNext, onBack }: PreQuizStepProps) {
               Kembali
             </Button>
 
-            <Button
-              onClick={onNext}
-              className="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-6"
-            >
-              Mulai Kuis
-              <ArrowRight className="w-4 h-4" />
-            </Button>
+            <div className="flex gap-3">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setShowSkipModal(true)}
+                  className="border-purple-500/50 text-purple-300 hover:bg-purple-500/10 bg-transparent transition-all duration-300"
+                >
+                  Lewati Quiz
+                </Button>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button
+                  onClick={onNext}
+                  className="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-6 transition-all duration-300"
+                >
+                  <motion.span
+                    animate={{
+                      scale: [1, 1.1, 1],
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  >
+                    Mulai Kuis
+                  </motion.span>
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </motion.div>
+            </div>
           </motion.div>
         </CardContent>
+
+        <SkipQuizModal
+          isOpen={showSkipModal}
+          onClose={() => setShowSkipModal(false)}
+          onSelectLevel={handleSkipQuiz}
+        />
       </Card>
     </motion.div>
   );
