@@ -6,6 +6,8 @@ import {
   Wallet,
   BarChart3,
   BanknoteArrowUp,
+  Package,
+  Building2,
 } from "lucide-react";
 import Link from "next/link";
 import { useSidebar } from "@/modules/ui/context/SidebarContext";
@@ -30,6 +32,11 @@ const items = [
     title: "Financial Report",
     url: "/financial-report",
     icon: Wallet,
+  },
+  {
+    title: "Product Management",
+    url: "/product",
+    icon: Package,
   },
   {
     title: "Transactions Input",
@@ -103,6 +110,27 @@ const AppSidebar = () => {
             ))}
           </ul>
         </nav>
+
+        {/* Business Info Section */}
+        <div className="p-4 border-t border-slate-700/30">
+          <Link href="/business-info">
+            <div className="group flex items-center space-x-3 p-3 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 cursor-pointer relative overflow-hidden">
+              <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
+                <Building2 className="w-5 h-5" />
+              </div>
+              <span
+                className={`font-medium transition-all duration-300 whitespace-nowrap ${
+                  isExpanded
+                    ? "opacity-100 translate-x-0"
+                    : "opacity-0 -translate-x-4"
+                }`}
+              >
+                Data Bisnisku
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-r from-green-500/10 to-blue-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 -z-10"></div>
+            </div>
+          </Link>
+        </div>
 
         {/* User Profile Section */}
         <div className="p-4 border-t border-slate-700/30 mt-auto">

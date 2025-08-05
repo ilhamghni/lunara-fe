@@ -194,7 +194,7 @@ const FinancialReportManager: React.FC = () => {
       setEditingCategory(null);
       setCategoryName("");
       fetchAll();
-    } catch (err) {
+    } catch {
       toast.error("Failed to save category");
     } finally {
       setLoading(false);
