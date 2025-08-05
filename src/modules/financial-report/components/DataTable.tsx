@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Product } from "../../product/types";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,6 +26,8 @@ import {
   MoreHorizontal,
   ChevronLeft,
   ChevronRight,
+  Package,
+  Edit3,
 } from "lucide-react";
 import { Income, Expenses, IncomeCategory, ExpensesCategory } from "../types";
 import { formatDate, getCategoryName } from "../utils";
@@ -33,6 +36,7 @@ interface DataTableProps {
   data: (Income | Expenses)[];
   type: "income" | "expenses";
   categories: (IncomeCategory | ExpensesCategory)[];
+  products: Product[];
   formatCurrency: (amount: number) => string;
   onEdit: (item: Income | Expenses) => void;
   onDelete: (id: number) => void;
@@ -43,6 +47,7 @@ export default function EnhancedDataTable({
   data,
   type,
   categories,
+  products,
   formatCurrency,
   onEdit,
   onDelete,
@@ -90,6 +95,7 @@ export default function EnhancedDataTable({
                     <TableHead className="text-gray-300">Name</TableHead>
                     <TableHead className="text-gray-300">Amount</TableHead>
                     <TableHead className="text-gray-300">Category</TableHead>
+                    <TableHead className="text-gray-300">Product</TableHead>
                     <TableHead className="text-gray-300">Date</TableHead>
                     <TableHead className="text-gray-300">Description</TableHead>
                     <TableHead className="text-gray-300 text-right">
@@ -123,6 +129,26 @@ export default function EnhancedDataTable({
                       </TableCell>
                       <TableCell className="text-gray-300">
                         {getCategoryName(item.category_id, categories)}
+                      </TableCell>
+                      <TableCell className="text-gray-300">
+                        {item.product_id ? (
+                          <Badge
+                            variant="secondary"
+                            className="bg-blue-500/20 text-blue-300 text-xs"
+                          >
+                            <Package className="w-3 h-3 mr-1" />
+                            {products.find((p) => p.id === item.product_id)
+                              ?.name || "Unknown Product"}
+                          </Badge>
+                        ) : (
+                          <Badge
+                            variant="secondary"
+                            className="bg-gray-500/20 text-gray-400 text-xs"
+                          >
+                            <Edit3 className="w-3 h-3 mr-1" />
+                            Manual Entry
+                          </Badge>
+                        )}
                       </TableCell>
                       <TableCell className="text-gray-300">
                         {formatDate(item.date)}

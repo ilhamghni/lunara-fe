@@ -46,6 +46,7 @@ import CategoryManagement from "./components/CategoryManagement";
 import ExportDialog from "./components/ExportDialog";
 
 // Types & Utils
+import { getAllProducts } from "../product/api/product.api";
 import {
   Income,
   Expenses,
@@ -55,6 +56,7 @@ import {
   FinancialSummary,
   FinancialFilters,
 } from "./types";
+import { Product } from "../product/types";
 import {
   formatCurrency,
   generateMonthlyTrends,
@@ -80,6 +82,7 @@ const FinancialReportManager: React.FC = () => {
   const [incomes, setIncomes] = useState<Income[]>([]);
   const [expenses, setExpenses] = useState<Expenses[]>([]);
   const [profits, setProfits] = useState<Profit[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
   const [incomeCategories, setIncomeCategories] = useState<IncomeCategory[]>(
     []
   );
@@ -152,10 +155,11 @@ const FinancialReportManager: React.FC = () => {
   const fetchAll = useCallback(async () => {
     setLoading(true);
     try {
-      const [inc, exp, prof, incCat, expCat] = await Promise.all([
+      const [inc, exp, prof, prod, incCat, expCat] = await Promise.all([
         getAllIncomes(),
         getAllExpenses(),
         getAllProfits(),
+        getAllProducts(),
         getAllIncomeCategories(),
         getAllExpensesCategories(),
       ]);
@@ -163,6 +167,7 @@ const FinancialReportManager: React.FC = () => {
       setIncomes(inc);
       setExpenses(exp);
       setProfits(prof);
+      setProducts(prod.products || []);
       setIncomeCategories(incCat);
       setExpensesCategories(expCat);
     } catch (error) {
@@ -426,6 +431,7 @@ const FinancialReportManager: React.FC = () => {
                     data={applyFiltersToData(incomes, filters)}
                     type="income"
                     categories={incomeCategories}
+                    products={products}
                     formatCurrency={formatCurrency}
                     onEdit={handleEdit}
                     onDelete={handleDelete}
@@ -453,6 +459,7 @@ const FinancialReportManager: React.FC = () => {
                     data={applyFiltersToData(expenses, filters)}
                     type="expenses"
                     categories={expensesCategories}
+                    products={products}
                     formatCurrency={formatCurrency}
                     onEdit={handleEdit}
                     onDelete={handleDelete}
@@ -494,6 +501,7 @@ const FinancialReportManager: React.FC = () => {
             editingItem={editingItem}
             incomeCategories={incomeCategories}
             expensesCategories={expensesCategories}
+            products={products.filter((p) => !p.deleted_at)}
             loading={loading}
           />
         )}
