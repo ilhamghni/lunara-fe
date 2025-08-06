@@ -17,13 +17,16 @@ export default function CategoryForm({
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <div className="grid gap-2">
-        <label htmlFor="category-name" className="text-white">
-          Category Name
+        <label
+          htmlFor="category-name"
+          className="text-white text-sm sm:text-base"
+        >
+          Nama Kategori
         </label>
         <Input
           id="category-name"
-          className="bg-gray-800 text-white border-gray-700"
-          placeholder="Category Name"
+          className="bg-gray-800 text-white border-gray-700 text-sm sm:text-base"
+          placeholder="Nama Kategori"
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
@@ -32,9 +35,13 @@ export default function CategoryForm({
       <Button
         type="submit"
         disabled={loading}
-        className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+        className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm sm:text-base py-2 sm:py-3"
       >
-        {loading ? "Saving..." : isEdit ? "Update Category" : "Add Category"}
+        {loading
+          ? "Menyimpan..."
+          : isEdit
+          ? "Perbarui Kategori"
+          : "Tambah Kategori"}
       </Button>
     </form>
   );

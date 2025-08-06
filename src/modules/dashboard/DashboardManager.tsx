@@ -69,7 +69,7 @@ export default function DashboardManager() {
         error:
           error instanceof Error
             ? error.message
-            : "Failed to load dashboard data",
+            : "Gagal memuat data dashboard",
         loading: false,
       }));
     }
@@ -91,9 +91,9 @@ export default function DashboardManager() {
         ),
       }));
 
-      toast.success("Profit notification marked as seen");
+      toast.success("Notifikasi keuntungan ditandai sudah dilihat");
     } catch (error) {
-      toast.error("Failed to update profit notification");
+      toast.error("Gagal memperbarui notifikasi keuntungan");
       console.error("Error updating profit:", error);
     }
   };
@@ -106,7 +106,7 @@ export default function DashboardManager() {
     dashboardState;
 
   return (
-    <div className="pl-10">
+    <div className="md:pl-10">
       <div className="p-4 flex flex-col space-y-4 w-full">
         {/* Header */}
         <motion.div
@@ -168,13 +168,13 @@ export default function DashboardManager() {
         >
           {/* Analytics Card */}
           <DashboardCard
-            title="Analytics"
-            description="Revenue trend over the last 30 days"
+            title="Analitik"
+            description="Tren pendapatan dalam 30 hari terakhir"
             href="/analytics"
           >
             {loading ? (
               <div className="h-40 flex items-center justify-center">
-                <p className="text-white/60 text-sm">Loading chart data...</p>
+                <p className="text-white/60 text-sm">Memuat data grafik...</p>
               </div>
             ) : error ? (
               <div className="h-40 flex items-center justify-center">
@@ -187,8 +187,8 @@ export default function DashboardManager() {
 
           {/* Strategic Finance Card */}
           <DashboardCard
-            title="Strategic Finance"
-            description="AI-powered financial insights and strategic recommendations"
+            title="Keuangan Strategis"
+            description="Insight keuangan berbasis AI dan rekomendasi strategis"
             href="/strategic-finance"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -196,17 +196,17 @@ export default function DashboardManager() {
               <div className="space-y-3">
                 <h4 className="text-white font-medium flex items-center text-sm">
                   <Zap className="w-4 h-4 text-yellow-400 mr-2" />
-                  Key Trends
+                  Tren Utama
                 </h4>
                 <div className="space-y-2">
                   <div className="flex items-start space-x-2">
                     <div className="w-1.5 h-1.5 bg-green-400 rounded-full mt-1.5 flex-shrink-0"></div>
                     <div>
                       <p className="text-white/90 text-xs font-medium">
-                        Revenue Acceleration
+                        Akselerasi Pendapatan
                       </p>
                       <p className="text-white/70 text-xs">
-                        18.5% growth month-over-month
+                        Pertumbuhan 18.5% bulan ke bulan
                       </p>
                     </div>
                   </div>
@@ -214,10 +214,10 @@ export default function DashboardManager() {
                     <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-1.5 flex-shrink-0"></div>
                     <div>
                       <p className="text-white/90 text-xs font-medium">
-                        Margin Expansion
+                        Ekspansi Margin
                       </p>
                       <p className="text-white/70 text-xs">
-                        Operating margin improved 3.2%
+                        Margin operasional meningkat 3.2%
                       </p>
                     </div>
                   </div>
@@ -228,17 +228,17 @@ export default function DashboardManager() {
               <div className="space-y-3">
                 <h4 className="text-white font-medium flex items-center text-sm">
                   <Target className="w-4 h-4 text-green-400 mr-2" />
-                  Recommended Actions
+                  Rekomendasi Tindakan
                 </h4>
                 <div className="space-y-2">
                   <div className="flex items-start space-x-2">
                     <div className="w-1.5 h-1.5 bg-green-400 rounded-full mt-1.5 flex-shrink-0"></div>
                     <div>
                       <p className="text-white/90 text-xs font-medium">
-                        Scale High-Margin Services
+                        Kembangkan Layanan Margin Tinggi
                       </p>
                       <p className="text-white/70 text-xs">
-                        Focus on Service A (70.3% margin)
+                        Fokus pada Layanan A (margin 70.3%)
                       </p>
                     </div>
                   </div>
@@ -246,10 +246,10 @@ export default function DashboardManager() {
                     <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-1.5 flex-shrink-0"></div>
                     <div>
                       <p className="text-white/90 text-xs font-medium">
-                        Optimize Personnel Costs
+                        Optimalisasi Biaya Personel
                       </p>
                       <p className="text-white/70 text-xs">
-                        Consider automation opportunities
+                        Pertimbangkan peluang otomatisasi
                       </p>
                     </div>
                   </div>
@@ -260,8 +260,8 @@ export default function DashboardManager() {
 
           {/* Financial Report Card */}
           <DashboardCard
-            title="Income and Expenses"
-            description="Your Revenue and Expenses in a glance"
+            title="Pendapatan dan Pengeluaran"
+            description="Ringkasan pendapatan dan pengeluaran Anda"
             href="/financial-report"
           >
             <div className="flex flex-col space-y-4">
@@ -289,13 +289,13 @@ export default function DashboardManager() {
 
               <div className="flex flex-row space-x-4">
                 <div className="flex flex-col space-y-1">
-                  <p className="text-white/60 text-sm">Income</p>
+                  <p className="text-white/60 text-sm">Pendapatan</p>
                   <p className="text-2xl">
                     {formatCurrency(financialSummary.totalIncome)}
                   </p>
                 </div>
                 <div className="flex flex-col space-y-1">
-                  <p className="text-white/60 text-sm">Expense</p>
+                  <p className="text-white/60 text-sm">Pengeluaran</p>
                   <p className="text-2xl">
                     {formatCurrency(financialSummary.totalExpenses)}
                   </p>
@@ -304,16 +304,16 @@ export default function DashboardManager() {
             </div>
           </DashboardCard>
 
-          {/* FinSense Chat Card */}
+          {/* Tanya Nara Chat Card */}
           <DashboardCard
-            title="FinSense Chat and tools"
-            description="Ask Atos anything about finance and your business"
-            href="/ask-atos"
+            title="Tanya Nara"
+            description="Tanya Nara tentang keuangan dan bisnis Anda"
+            href="/ask-nara"
           >
             <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl shadow-2xl p-6 hover:from-blue-400 hover:to-blue-500 transition-all duration-300">
               <p className="text-white">
-                Hi, it&apos;s Atos 👋 I&apos;m your go-to for easy financial
-                insights and stress-free decisions.
+                Hai, saya Nara 👋 Saya siap membantu Anda dengan insight
+                keuangan yang mudah dan keputusan tanpa stress.
               </p>
             </div>
             <div className="flex flex-row space-x-4">
@@ -321,7 +321,7 @@ export default function DashboardManager() {
                 <div className="flex flex-col">
                   <p className="text-white font-semibold">FinChoice</p>
                   <p className="text-white/80 text-sm">
-                    Smart guide for financial decisions
+                    Panduan cerdas untuk keputusan keuangan
                   </p>
                 </div>
               </div>

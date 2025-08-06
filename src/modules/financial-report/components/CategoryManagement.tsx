@@ -70,7 +70,7 @@ export default function CategoryManagement({
     e.preventDefault();
 
     if (!categoryName.trim()) {
-      toast.error("Category name is required");
+      toast.error("Nama kategori harus diisi");
       return;
     }
 
@@ -85,18 +85,18 @@ export default function CategoryManagement({
       if (editingCategory) {
         if (activeTab === "income") {
           await updateIncomeCategory(editingCategory.id, categoryData);
-          toast.success("Income category updated successfully");
+          toast.success("Kategori pemasukan berhasil diperbarui");
         } else {
           await updateExpensesCategory(editingCategory.id, categoryData);
-          toast.success("Expense category updated successfully");
+          toast.success("Kategori pengeluaran berhasil diperbarui");
         }
       } else {
         if (activeTab === "income") {
           await createIncomeCategory(categoryData);
-          toast.success("Income category created successfully");
+          toast.success("Kategori pemasukan berhasil dibuat");
         } else {
           await createExpensesCategory(categoryData);
-          toast.success("Expense category created successfully");
+          toast.success("Kategori pengeluaran berhasil dibuat");
         }
       }
 
@@ -107,7 +107,7 @@ export default function CategoryManagement({
     } catch (error) {
       console.error("Error saving category:", error);
       toast.error(
-        `Failed to ${editingCategory ? "update" : "create"} category`
+        `Gagal ${editingCategory ? "memperbarui" : "membuat"} kategori`
       );
     } finally {
       setLoading(false);
@@ -117,7 +117,7 @@ export default function CategoryManagement({
   const handleDeleteCategory = async (
     category: IncomeCategory | ExpensesCategory
   ) => {
-    if (!confirm(`Are you sure you want to delete "${category.name}"?`)) {
+    if (!confirm(`Apakah Anda yakin ingin menghapus "${category.name}"?`)) {
       return;
     }
 
@@ -125,15 +125,15 @@ export default function CategoryManagement({
       setLoading(true);
       if (activeTab === "income") {
         await deleteIncomeCategory(category.id);
-        toast.success("Income category deleted successfully");
+        toast.success("Kategori pemasukan berhasil dihapus");
       } else {
         await deleteExpensesCategory(category.id);
-        toast.success("Expense category deleted successfully");
+        toast.success("Kategori pengeluaran berhasil dihapus");
       }
       onRefresh();
     } catch (error) {
       console.error("Error deleting category:", error);
-      toast.error("Failed to delete category");
+      toast.error("Gagal menghapus kategori");
     } finally {
       setLoading(false);
     }
@@ -251,7 +251,8 @@ export default function CategoryManagement({
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
           >
-            No {activeTab} categories found
+            Tidak ada kategori{" "}
+            {activeTab === "income" ? "pemasukan" : "pengeluaran"} ditemukan
           </motion.p>
           <motion.p
             className="text-white/40 text-sm"
@@ -259,7 +260,7 @@ export default function CategoryManagement({
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
           >
-            Start by creating your first category
+            Mulai dengan membuat kategori pertama Anda
           </motion.p>
         </motion.div>
       )}
@@ -309,15 +310,15 @@ export default function CategoryManagement({
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 0.1, duration: 0.3 }}
               >
-                <DialogTitle className="text-2xl font-bold flex items-center">
+                <DialogTitle className="text-xl sm:text-2xl font-bold flex items-center">
                   <motion.div
                     className="p-2 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg mr-3"
                     whileHover={{ scale: 1.05, rotate: 5 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <Tag className="w-6 h-6 text-white" />
+                    <Tag className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </motion.div>
-                  Category Management
+                  Manajemen Kategori
                   <motion.div
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -326,9 +327,9 @@ export default function CategoryManagement({
                   >
                     <Badge
                       variant="outline"
-                      className="border-indigo-500/50 text-indigo-300 bg-indigo-500/10"
+                      className="border-indigo-500/50 text-indigo-300 bg-indigo-500/10 text-xs"
                     >
-                      Financial Categories
+                      Kategori Keuangan
                     </Badge>
                   </motion.div>
                 </DialogTitle>
@@ -379,15 +380,15 @@ export default function CategoryManagement({
                     <TabsList className="grid w-full max-w-md grid-cols-2 bg-black/20 border border-white/10 backdrop-blur-sm">
                       <TabsTrigger
                         value="income"
-                        className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-green-600 data-[state=active]:to-emerald-600 data-[state=active]:text-white transition-all duration-300 text-white text-[0.8rem]"
+                        className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-green-600 data-[state=active]:to-emerald-600 data-[state=active]:text-white transition-all duration-300 text-white text-xs sm:text-sm"
                       >
-                        Income Categories
+                        Kategori Pemasukan
                       </TabsTrigger>
                       <TabsTrigger
                         value="expense"
-                        className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-red-600 data-[state=active]:to-rose-600 data-[state=active]:text-white transition-all duration-300 text-white text-[0.8rem]"
+                        className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-red-600 data-[state=active]:to-rose-600 data-[state=active]:text-white transition-all duration-300 text-white text-xs sm:text-sm"
                       >
-                        Expense Categories
+                        Kategori Pengeluaran
                       </TabsTrigger>
                     </TabsList>
 
@@ -401,12 +402,12 @@ export default function CategoryManagement({
                           activeTab === "income"
                             ? "bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
                             : "bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700"
-                        } text-white font-semibold shadow-lg transition-all duration-300`}
+                        } text-white font-semibold shadow-lg transition-all duration-300 text-xs sm:text-sm px-3 py-2 sm:px-4 sm:py-2`}
                         disabled={loading}
                       >
                         <Plus className="w-4 h-4 mr-2" />
-                        Add {activeTab === "income" ? "Income" : "Expense"}{" "}
-                        Category
+                        Tambah Kategori{" "}
+                        {activeTab === "income" ? "Pemasukan" : "Pengeluaran"}
                       </Button>
                     </motion.div>
                   </div>
@@ -479,8 +480,8 @@ export default function CategoryManagement({
                   >
                     <Tag className="w-5 h-5 text-white" />
                   </motion.div>
-                  {editingCategory ? "Edit" : "Add"}{" "}
-                  {activeTab === "income" ? "Income" : "Expense"} Category
+                  {editingCategory ? "Edit" : "Tambah"} Kategori{" "}
+                  {activeTab === "income" ? "Pemasukan" : "Pengeluaran"}
                 </DialogTitle>
               </motion.div>
             </DialogHeader>
@@ -501,13 +502,13 @@ export default function CategoryManagement({
                   htmlFor="category-name"
                   className="text-white/90 font-medium"
                 >
-                  Category Name *
+                  Nama Kategori *
                 </Label>
                 <Input
                   id="category-name"
                   value={categoryName}
                   onChange={(e) => setCategoryName(e.target.value)}
-                  placeholder="Enter category name"
+                  placeholder="Masukkan nama kategori"
                   className="bg-black/20 border-white/20 text-white placeholder-gray-400 focus:border-purple-500/50 transition-all duration-300"
                   required
                 />
@@ -530,7 +531,7 @@ export default function CategoryManagement({
                     disabled={loading}
                     className="bg-white/10 border-white/30 text-white hover:bg-white/20 transition-all duration-300"
                   >
-                    Cancel
+                    Batal
                   </Button>
                 </motion.div>
                 <motion.div
@@ -556,7 +557,7 @@ export default function CategoryManagement({
                           className="flex items-center"
                         >
                           <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
-                          Saving...
+                          Menyimpan...
                         </motion.div>
                       ) : (
                         <motion.span
@@ -565,7 +566,7 @@ export default function CategoryManagement({
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
                         >
-                          {editingCategory ? "Update" : "Create"} Category
+                          {editingCategory ? "Perbarui" : "Buat"} Kategori
                         </motion.span>
                       )}
                     </AnimatePresence>

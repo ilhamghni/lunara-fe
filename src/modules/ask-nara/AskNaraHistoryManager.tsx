@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { getAllChats, deleteChat } from "./api/ask-atos.api";
+import { getAllChats, deleteChat } from "./api/ask-nara.api";
 import {
   MessageSquare,
   ChevronRight,
@@ -43,8 +43,8 @@ export default function AskAtosHistoryManager() {
       setChats(chatData);
       setFilteredChats(chatData);
     } catch (error) {
-      console.error("Failed to fetch chats:", error);
-      toast.error("Failed to load chat history");
+      console.error("Gagal mengambil chat:", error);
+      toast.error("Gagal memuat riwayat chat");
     } finally {
       setLoading(false);
     }
@@ -100,7 +100,7 @@ export default function AskAtosHistoryManager() {
   }, [chats, searchQuery, sortBy]);
 
   const handleChatClick = (chatId: number) => {
-    router.push(`/ask-atos/chat/${chatId}`);
+    router.push(`/ask-nara/chat/${chatId}`);
   };
 
   const handleDeleteChat = async (chatId: number, e: React.MouseEvent) => {
@@ -110,10 +110,10 @@ export default function AskAtosHistoryManager() {
       setDeletingId(chatId);
       await deleteChat(chatId);
       setChats((prev) => prev.filter((chat) => chat.id !== chatId));
-      toast.success("Chat deleted successfully");
+      toast.success("Chat berhasil dihapus");
     } catch (error) {
-      console.error("Failed to delete chat:", error);
-      toast.error("Failed to delete chat");
+      console.error("Gagal menghapus chat:", error);
+      toast.error("Gagal menghapus chat");
     } finally {
       setDeletingId(null);
     }
@@ -122,7 +122,7 @@ export default function AskAtosHistoryManager() {
   const formatTimeAgo = (chat: Chat): string => {
     // Use the last message timestamp or fallback
     const lastMessage = chat.chat_history?.[chat.chat_history.length - 1];
-    if (!lastMessage?.timestamp) return "Unknown";
+    if (!lastMessage?.timestamp) return "Tidak diketahui";
 
     const now = new Date();
     const messageTime = new Date(lastMessage.timestamp);
@@ -131,31 +131,31 @@ export default function AskAtosHistoryManager() {
 
     if (diffInHours < 1) {
       const diffInMins = Math.floor(diffInMs / (1000 * 60));
-      return `${diffInMins}m ago`;
+      return `${diffInMins} menit lalu`;
     } else if (diffInHours < 24) {
-      return `${Math.floor(diffInHours)}h ago`;
+      return `${Math.floor(diffInHours)} jam lalu`;
     } else {
       const diffInDays = Math.floor(diffInHours / 24);
       if (diffInDays < 7) {
-        return `${diffInDays}d ago`;
+        return `${diffInDays} hari lalu`;
       } else if (diffInDays < 30) {
         const weeks = Math.floor(diffInDays / 7);
-        return `${weeks}w ago`;
+        return `${weeks} minggu lalu`;
       } else if (diffInDays < 365) {
         const months = Math.floor(diffInDays / 30);
-        return `${months}mo ago`;
+        return `${months} bulan lalu`;
       } else {
         const years = Math.floor(diffInDays / 365);
-        return `${years}y ago`;
+        return `${years} tahun lalu`;
       }
     }
   };
 
   const formatDate = (chat: Chat): string => {
     const lastMessage = chat.chat_history?.[chat.chat_history.length - 1];
-    if (!lastMessage?.timestamp) return "Unknown";
+    if (!lastMessage?.timestamp) return "Tidak diketahui";
 
-    return new Date(lastMessage.timestamp).toLocaleDateString("en-US", {
+    return new Date(lastMessage.timestamp).toLocaleDateString("id-ID", {
       month: "short",
       day: "numeric",
       year: "numeric",
@@ -217,7 +217,7 @@ export default function AskAtosHistoryManager() {
         >
           <div className="flex items-center gap-4">
             <motion.button
-              onClick={() => router.push("/ask-atos")}
+              onClick={() => router.push("/ask-nara")}
               className="p-2 hover:bg-white/10 rounded-full transition-colors"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -309,7 +309,7 @@ export default function AskAtosHistoryManager() {
                   animate={{ rotate: 360 }}
                   transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                 />
-                <p>Loading your conversations...</p>
+                <p>Memuat percakapan Anda...</p>
               </div>
             </motion.div>
           ) : filteredChats.length === 0 ? (

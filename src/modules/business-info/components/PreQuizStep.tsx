@@ -30,9 +30,9 @@ export default function PreQuizStep({
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -100 }}
       transition={{ duration: 0.5 }}
-      className="min-h-screen flex items-center justify-center p-6"
+      className="w-full max-w-4xl mx-auto"
     >
-      <Card className="w-full max-w-2xl bg-gradient-to-br from-slate-900/90 to-purple-900/90 border-purple-500/20">
+      <Card className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl">
         <CardHeader className="text-center pb-6">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
@@ -40,21 +40,20 @@ export default function PreQuizStep({
             transition={{ delay: 0.2 }}
             className="space-y-4"
           >
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-500 to-blue-600 rounded-full mb-4">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-500 to-blue-600 rounded-2xl mb-4">
               <Brain className="w-8 h-8 text-white" />
             </div>
-            <CardTitle className="text-3xl font-bold text-white mb-2">
+            <CardTitle className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3">
               Kuis Literasi Keuangan
             </CardTitle>
-            <p className="text-xl text-purple-100">
-              Agar{" "}
-              <span className="text-blue-400 font-semibold">Chrematos</span>{" "}
+            <p className="text-lg md:text-xl text-purple-100">
+              Agar <span className="text-blue-400 font-semibold">Lunara</span>{" "}
               bisa lebih memahami kamu
             </p>
           </motion.div>
         </CardHeader>
 
-        <CardContent className="space-y-8">
+        <CardContent className="space-y-8 px-6 md:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -118,7 +117,7 @@ export default function PreQuizStep({
               transition={{ delay: 1.0 }}
               className="p-4 bg-blue-500/10 border border-blue-500/20 rounded-lg"
             >
-              <p className="text-blue-100 text-sm">
+              <p className="text-blue-100 text-sm md:text-base">
                 💡 <strong>Tips:</strong> Jangan terburu-buru dan baca setiap
                 pertanyaan dengan teliti. Setiap jawaban akan membantu kami
                 memberikan insight yang lebih tepat untuk bisnis kamu.
@@ -130,28 +129,29 @@ export default function PreQuizStep({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="flex justify-between pt-4"
+            className="flex flex-col sm:flex-row justify-between gap-4 pt-6"
           >
             <Button
               type="button"
               variant="outline"
               onClick={onBack}
-              className="flex items-center gap-2 border-white/20 text-white hover:bg-white/10 bg-transparent"
+              className="flex items-center justify-center gap-2 border-white/20 text-white hover:bg-white/10 bg-transparent rounded-xl px-6 py-3 order-3 sm:order-1"
             >
               <ArrowLeft className="w-4 h-4" />
               Kembali
             </Button>
 
-            <div className="flex gap-3">
+            <div className="flex flex-col sm:flex-row gap-3 order-1 sm:order-2">
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                className="order-2 sm:order-1"
               >
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => setShowSkipModal(true)}
-                  className="border-purple-500/50 text-purple-300 hover:bg-purple-500/10 bg-transparent transition-all duration-300"
+                  className="w-full border-purple-500/50 text-purple-300 hover:bg-purple-500/10 bg-transparent transition-all duration-300 rounded-xl px-6 py-3"
                 >
                   Lewati Quiz
                 </Button>
@@ -160,10 +160,11 @@ export default function PreQuizStep({
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                className="order-1 sm:order-2"
               >
                 <Button
                   onClick={onNext}
-                  className="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-6 transition-all duration-300"
+                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-6 py-3 transition-all duration-300 rounded-xl"
                 >
                   <motion.span
                     animate={{

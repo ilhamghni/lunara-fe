@@ -11,26 +11,26 @@ export async function login(data: AuthFormData): Promise<AuthResponse> {
     });
 
     if (!res.ok) {
-      let message = "Login failed";
+      let message = "Login gagal";
       try {
         const errorData = await res.json();
         message = errorData.message || message;
       } catch {
         switch (res.status) {
           case 401:
-            message = "Invalid email or password";
+            message = "Email atau kata sandi tidak valid";
             break;
           case 403:
-            message = "Account is disabled or not verified";
+            message = "Akun dinonaktifkan atau belum diverifikasi";
             break;
           case 429:
-            message = "Too many login attempts. Please try again later";
+            message = "Terlalu banyak percobaan login. Silakan coba lagi nanti";
             break;
           case 500:
-            message = "Server error. Please try again later";
+            message = "Kesalahan server. Silakan coba lagi nanti";
             break;
           default:
-            message = "Login failed. Please check your credentials";
+            message = "Login gagal. Silakan periksa kredensial Anda";
         }
       }
       throw new Error(message);
@@ -41,7 +41,7 @@ export async function login(data: AuthFormData): Promise<AuthResponse> {
     if (error instanceof Error) {
       throw error;
     }
-    throw new Error("Network error. Please check your connection");
+    throw new Error("Kesalahan jaringan. Silakan periksa koneksi Anda");
   }
 }
 
@@ -54,26 +54,26 @@ export async function register(data: AuthFormData): Promise<AuthResponse> {
     });
 
     if (!res.ok) {
-      let message = "Registration failed";
+      let message = "Pendaftaran gagal";
       try {
         const errorData = await res.json();
         message = errorData.message || message;
       } catch {
         switch (res.status) {
           case 400:
-            message = "Please check your input and try again";
+            message = "Silakan periksa input Anda dan coba lagi";
             break;
           case 409:
-            message = "Email already exists. Please use a different email";
+            message = "Email sudah terdaftar. Silakan gunakan email lain";
             break;
           case 422:
-            message = "Please provide valid information";
+            message = "Silakan berikan informasi yang valid";
             break;
           case 500:
-            message = "Server error. Please try again later";
+            message = "Kesalahan server. Silakan coba lagi nanti";
             break;
           default:
-            message = "Registration failed. Please try again";
+            message = "Pendaftaran gagal. Silakan coba lagi";
         }
       }
       throw new Error(message);
@@ -84,6 +84,6 @@ export async function register(data: AuthFormData): Promise<AuthResponse> {
     if (error instanceof Error) {
       throw error;
     }
-    throw new Error("Network error. Please check your connection");
+    throw new Error("Kesalahan jaringan. Silakan periksa koneksi Anda");
   }
 }

@@ -120,14 +120,25 @@ export default function ProfitList({
       daily: "bg-orange-500/20 text-orange-300 border-orange-500/50",
     };
 
+    const typeLabels = {
+      auto: "Otomatis",
+      manual: "Manual",
+      monthly: "Bulanan",
+      daily: "Harian",
+    };
+
     return (
       <Badge
         variant="outline"
-        className={variants[type as keyof typeof variants] || variants.manual}
+        className={`${
+          variants[type as keyof typeof variants] || variants.manual
+        } text-xs`}
       >
         <div className="flex items-center space-x-1">
           {getTypeIcon(type)}
-          <span className="capitalize">{type}</span>
+          <span className="capitalize">
+            {typeLabels[type as keyof typeof typeLabels] || type}
+          </span>
         </div>
       </Badge>
     );
@@ -137,8 +148,8 @@ export default function ProfitList({
     return (
       <div className="space-y-6">
         <Card className="bg-black/20 border-white/10 animate-pulse">
-          <CardContent className="p-6">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <CardContent className="p-4 sm:p-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[...Array(4)].map((_, i) => (
                 <div key={i} className="space-y-2">
                   <div className="h-4 bg-white/10 rounded"></div>
@@ -165,7 +176,7 @@ export default function ProfitList({
   return (
     <div className="space-y-6">
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -174,13 +185,15 @@ export default function ProfitList({
           <Card className="bg-gradient-to-br from-green-500/10 to-emerald-500/10 border-green-500/20">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-gray-400 text-sm">Total Profit</p>
-                  <p className="text-2xl font-bold text-green-400">
+                <div className="min-w-0 flex-1">
+                  <p className="text-gray-400 text-xs sm:text-sm">
+                    Total Keuntungan
+                  </p>
+                  <p className="text-lg sm:text-2xl font-bold text-green-400 truncate">
                     {formatCurrency(profitSummary.total)}
                   </p>
                 </div>
-                <TrendingUp className="w-8 h-8 text-green-400" />
+                <TrendingUp className="w-6 h-6 sm:w-8 sm:h-8 text-green-400 flex-shrink-0" />
               </div>
             </CardContent>
           </Card>
@@ -195,12 +208,14 @@ export default function ProfitList({
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-gray-400 text-sm">Total Records</p>
-                  <p className="text-2xl font-bold text-blue-400">
+                  <p className="text-gray-400 text-xs sm:text-sm">
+                    Total Catatan
+                  </p>
+                  <p className="text-lg sm:text-2xl font-bold text-blue-400">
                     {profitSummary.count}
                   </p>
                 </div>
-                <DollarSign className="w-8 h-8 text-blue-400" />
+                <DollarSign className="w-6 h-6 sm:w-8 sm:h-8 text-blue-400 flex-shrink-0" />
               </div>
             </CardContent>
           </Card>
@@ -215,12 +230,12 @@ export default function ProfitList({
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-gray-400 text-sm">New</p>
-                  <p className="text-2xl font-bold text-orange-400">
+                  <p className="text-gray-400 text-xs sm:text-sm">Baru</p>
+                  <p className="text-lg sm:text-2xl font-bold text-orange-400">
                     {profitSummary.unseenCount}
                   </p>
                 </div>
-                <AlertCircle className="w-8 h-8 text-orange-400" />
+                <AlertCircle className="w-6 h-6 sm:w-8 sm:h-8 text-orange-400 flex-shrink-0" />
               </div>
             </CardContent>
           </Card>
@@ -235,12 +250,14 @@ export default function ProfitList({
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-gray-400 text-sm">Auto / Manual</p>
-                  <p className="text-2xl font-bold text-purple-400">
+                  <p className="text-gray-400 text-xs sm:text-sm">
+                    Otomatis / Manual
+                  </p>
+                  <p className="text-lg sm:text-2xl font-bold text-purple-400">
                     {profitSummary.autoCount} / {profitSummary.manualCount}
                   </p>
                 </div>
-                <Zap className="w-8 h-8 text-purple-400" />
+                <Zap className="w-6 h-6 sm:w-8 sm:h-8 text-purple-400 flex-shrink-0" />
               </div>
             </CardContent>
           </Card>
@@ -255,73 +272,73 @@ export default function ProfitList({
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                 <Input
-                  placeholder="Search profits..."
+                  placeholder="Cari keuntungan..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 bg-white/5 border-white/20 text-white placeholder:text-gray-400 w-full sm:w-64"
+                  className="pl-10 bg-white/5 border-white/20 text-white placeholder:text-gray-400 w-full sm:w-64 text-sm"
                 />
               </div>
 
               <Select value={typeFilter} onValueChange={setTypeFilter}>
-                <SelectTrigger className="bg-white/5 border-white/20 text-white w-full sm:w-40">
-                  <SelectValue placeholder="Type" />
+                <SelectTrigger className="bg-white/5 border-white/20 text-white w-full sm:w-40 text-sm">
+                  <SelectValue placeholder="Tipe" />
                 </SelectTrigger>
                 <SelectContent className="bg-gray-800 border-white/20">
                   <SelectItem
                     value="all"
-                    className="text-white hover:bg-white/10"
+                    className="text-white hover:bg-white/10 text-sm"
                   >
-                    All Types
+                    Semua Tipe
                   </SelectItem>
                   <SelectItem
                     value="auto"
-                    className="text-white hover:bg-white/10"
+                    className="text-white hover:bg-white/10 text-sm"
                   >
-                    Auto
+                    Otomatis
                   </SelectItem>
                   <SelectItem
                     value="manual"
-                    className="text-white hover:bg-white/10"
+                    className="text-white hover:bg-white/10 text-sm"
                   >
                     Manual
                   </SelectItem>
                   <SelectItem
                     value="monthly"
-                    className="text-white hover:bg-white/10"
+                    className="text-white hover:bg-white/10 text-sm"
                   >
-                    Monthly
+                    Bulanan
                   </SelectItem>
                   <SelectItem
                     value="daily"
-                    className="text-white hover:bg-white/10"
+                    className="text-white hover:bg-white/10 text-sm"
                   >
-                    Daily
+                    Harian
                   </SelectItem>
                 </SelectContent>
               </Select>
 
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="bg-white/5 border-white/20 text-white w-full sm:w-40">
+                <SelectTrigger className="bg-white/5 border-white/20 text-white w-full sm:w-40 text-sm">
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent className="bg-gray-800 border-white/20">
                   <SelectItem
                     value="all"
-                    className="text-white hover:bg-white/10"
+                    className="text-white hover:bg-white/10 text-sm"
                   >
-                    All Status
+                    Semua Status
                   </SelectItem>
                   <SelectItem
                     value="seen"
-                    className="text-white hover:bg-white/10"
+                    className="text-white hover:bg-white/10 text-sm"
                   >
-                    Seen
+                    Sudah Dilihat
                   </SelectItem>
                   <SelectItem
                     value="new"
-                    className="text-white hover:bg-white/10"
+                    className="text-white hover:bg-white/10 text-sm"
                   >
-                    New
+                    Baru
                   </SelectItem>
                 </SelectContent>
               </Select>
@@ -329,9 +346,9 @@ export default function ProfitList({
 
             <Badge
               variant="outline"
-              className="border-white/20 text-white w-fit"
+              className="border-white/20 text-white w-fit text-xs"
             >
-              {filteredProfits.length} records found
+              {filteredProfits.length} catatan ditemukan
             </Badge>
           </div>
         </CardContent>
@@ -339,25 +356,27 @@ export default function ProfitList({
 
       {/* Profit List */}
       <Card className="bg-black/20 border-white/10">
-        <CardHeader>
-          <CardTitle className="text-white flex items-center">
-            <DollarSign className="w-5 h-5 mr-2 text-green-400" />
-            Profit Records
+        <CardHeader className="pb-3 sm:pb-6">
+          <CardTitle className="text-white flex items-center text-sm sm:text-base">
+            <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-green-400" />
+            Catatan Keuntungan
           </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-0">
           <div className="space-y-3">
             <AnimatePresence>
               {paginatedProfits.length === 0 ? (
                 <div className="text-center py-12">
-                  <DollarSign className="w-12 h-12 text-gray-400 opacity-50 mx-auto mb-4" />
-                  <p className="text-white/60">No profit records found</p>
-                  <p className="text-white/40 text-sm">
+                  <DollarSign className="w-10 h-10 sm:w-12 sm:h-12 text-gray-400 opacity-50 mx-auto mb-4" />
+                  <p className="text-white/60 text-sm sm:text-base">
+                    Tidak ada catatan keuntungan ditemukan
+                  </p>
+                  <p className="text-white/40 text-xs sm:text-sm">
                     {searchQuery ||
                     typeFilter !== "all" ||
                     statusFilter !== "all"
-                      ? "Try adjusting your filters"
-                      : "Profit records will appear here"}
+                      ? "Coba sesuaikan filter Anda"
+                      : "Catatan keuntungan akan muncul di sini"}
                   </p>
                 </div>
               ) : (
@@ -374,21 +393,21 @@ export default function ProfitList({
                         !profit.is_seen ? "border-l-4 border-l-orange-500" : ""
                       }`}
                     >
-                      <CardContent className="p-4">
-                        <div className="flex items-center justify-between">
-                          <div className="flex-1">
+                      <CardContent className="p-3 sm:p-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                          <div className="flex-1 min-w-0">
                             <div className="flex items-center space-x-3 mb-2">
                               <div
-                                className={`p-2 rounded-lg ${
+                                className={`p-2 rounded-lg flex-shrink-0 ${
                                   profit.amount >= 0
                                     ? "bg-green-500/20 text-green-400"
                                     : "bg-red-500/20 text-red-400"
                                 }`}
                               >
                                 {profit.amount >= 0 ? (
-                                  <TrendingUp className="w-4 h-4" />
+                                  <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4" />
                                 ) : (
-                                  <TrendingDown className="w-4 h-4" />
+                                  <TrendingDown className="w-3 h-3 sm:w-4 sm:h-4" />
                                 )}
                               </div>
                               <div>

@@ -33,8 +33,8 @@ export function withAuth<P extends object>(
           if (!token || token === "undefined" || token === "null") {
             // No token found, redirect
             const currentPath = window.location.pathname;
-            toast.error("Authentication required", {
-              description: "Please sign in to access this page.",
+            toast.error("Autentikasi diperlukan", {
+              description: "Silakan masuk untuk mengakses halaman ini.",
             });
             router.replace(`${redirectTo}?redirect=${currentPath}`);
             return;
@@ -44,7 +44,7 @@ export function withAuth<P extends object>(
           try {
             const parts = token.split(".");
             if (parts.length !== 3) {
-              throw new Error("Invalid token format");
+              throw new Error("Format token tidak valid");
             }
 
             const payload = JSON.parse(atob(parts[1]));
@@ -55,11 +55,11 @@ export function withAuth<P extends object>(
               document.cookie =
                 "auth-token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
               const currentPath = window.location.pathname;
-              toast.error("Session expired", {
-                description: "Please sign in again to continue.",
+              toast.error("Sesi telah berakhir", {
+                description: "Silakan masuk kembali untuk melanjutkan.",
               });
               router.replace(
-                `${redirectTo}?redirect=${currentPath}&message=Session expired`
+                `${redirectTo}?redirect=${currentPath}&message=Sesi berakhir`
               );
               return;
             }
@@ -72,8 +72,8 @@ export function withAuth<P extends object>(
             document.cookie =
               "auth-token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
             const currentPath = window.location.pathname;
-            toast.error("Invalid session", {
-              description: "Please sign in again.",
+            toast.error("Sesi tidak valid", {
+              description: "Silakan masuk kembali.",
             });
             router.replace(`${redirectTo}?redirect=${currentPath}`);
             return;
@@ -81,8 +81,8 @@ export function withAuth<P extends object>(
         } catch (error) {
           console.error("Auth check error:", error);
           const currentPath = window.location.pathname;
-          toast.error("Authentication error", {
-            description: "Please try signing in again.",
+          toast.error("Kesalahan autentikasi", {
+            description: "Silakan coba masuk kembali.",
           });
           router.replace(`${redirectTo}?redirect=${currentPath}`);
         }
@@ -98,7 +98,7 @@ export function withAuth<P extends object>(
         <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 flex items-center justify-center">
           <div className="text-white text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
-            <p>Checking authentication...</p>
+            <p>Memeriksa autentikasi...</p>
           </div>
         </div>
       );

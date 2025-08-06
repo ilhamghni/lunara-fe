@@ -27,7 +27,7 @@ export default function SearchBar() {
   return (
     <div>
       <p className="text-xl text-white font-semibold tracking-wide">
-        Quick sales insights? Ask Atos now.
+        Butuh insight penjualan cepat? Tanya Nara sekarang.
       </p>
       <div className="relative mt-2">
         <Sparkles className="absolute left-3 top-1/2 -translate-y-1/2 text-white w-5 h-5 z-10" />

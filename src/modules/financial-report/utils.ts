@@ -8,7 +8,7 @@ import {
   ExpensesCategory,
 } from "./types";
 
-// Format currency in IDR
+// Format mata uang dalam Rupiah
 export const formatCurrency = (amount: number): string =>
   new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -16,7 +16,7 @@ export const formatCurrency = (amount: number): string =>
     minimumFractionDigits: 0,
   }).format(amount);
 
-// Format date to Indonesian locale
+// Format tanggal ke bahasa Indonesia
 export const formatDate = (date: string | Date): string => {
   const dateObj = typeof date === "string" ? new Date(date) : date;
   return dateObj.toLocaleDateString("id-ID", {
@@ -26,7 +26,7 @@ export const formatDate = (date: string | Date): string => {
   });
 };
 
-// Format date and time
+// Format tanggal dan waktu
 export const formatDateTime = (date: string | Date): string => {
   const dateObj = typeof date === "string" ? new Date(date) : date;
   return dateObj.toLocaleDateString("id-ID", {
@@ -38,18 +38,18 @@ export const formatDateTime = (date: string | Date): string => {
   });
 };
 
-// Format date to RFC3339 format for API requests
+// Format tanggal ke format RFC3339 untuk permintaan API
 export const formatDateToRFC3339 = (dateString: string): string => {
   const date = new Date(dateString);
   return date.toISOString();
 };
 
-// Calculate percentage
+// Hitung persentase
 export const calculatePercentage = (value: number, total: number): number => {
   return total > 0 ? (value / total) * 100 : 0;
 };
 
-// Calculate monthly growth
+// Hitung pertumbuhan bulanan
 export const calculateMonthlyGrowth = (trends: MonthlyTrend[]): number => {
   if (trends.length < 2) return 0;
   const current = trends[trends.length - 1].profit;
@@ -57,7 +57,7 @@ export const calculateMonthlyGrowth = (trends: MonthlyTrend[]): number => {
   return previous !== 0 ? ((current - previous) / Math.abs(previous)) * 100 : 0;
 };
 
-// Generate monthly trends for the last N months
+// Buat tren bulanan untuk N bulan terakhir
 export const generateMonthlyTrends = (
   incomes: Income[],
   expenses: Expenses[],

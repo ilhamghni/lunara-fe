@@ -48,44 +48,44 @@ export default function DescriptionStep({
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -100 }}
       transition={{ duration: 0.5 }}
-      className="min-h-screen flex items-center justify-center p-6"
+      className="w-full max-w-4xl mx-auto"
     >
-      <Card className="w-full max-w-2xl bg-gradient-to-br from-slate-900/90 to-blue-900/90 border-blue-500/20">
+      <Card className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl">
         <CardHeader className="text-center pb-6">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full mb-4">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl mb-4">
               <FileText className="w-8 h-8 text-white" />
             </div>
-            <CardTitle className="text-3xl font-bold text-white mb-2">
+            <CardTitle className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3">
               Ceritakan tentang{" "}
               <span className="text-blue-400">{businessName}</span>
             </CardTitle>
-            <p className="text-gray-300">
+            <p className="text-gray-300 text-base md:text-lg">
               Deskripsikan bisnis Anda dalam minimal {minWords} kata
             </p>
           </motion.div>
         </CardHeader>
 
-        <CardContent className="space-y-6">
+        <CardContent className="space-y-6 p-6 sm:p-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
             className="space-y-4"
           >
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-300">
+            <div className="space-y-3">
+              <label className="text-lg font-medium text-white block">
                 Deskripsi Bisnis
               </label>
               <Textarea
                 value={value}
                 onChange={(e) => handleDescriptionChange(e.target.value)}
                 placeholder="Contoh: Kami adalah perusahaan teknologi yang berfokus pada pengembangan aplikasi mobile untuk sektor pendidikan. Kami menyediakan platform pembelajaran interaktif yang membantu siswa dan guru dalam proses belajar mengajar. Target pasar kami adalah sekolah-sekolah di Indonesia yang ingin memodernisasi sistem pembelajaran mereka..."
-                className={`min-h-[200px] bg-white/5 border-white/20 text-white placeholder:text-gray-400 resize-none ${
+                className={`min-h-[200px] md:min-h-[250px] bg-white/10 border-white/20 text-white placeholder:text-gray-400 resize-none rounded-xl text-base ${
                   wordCount > 0 && wordCount < minWords
                     ? "border-red-500/50 focus:border-red-500"
                     : isValid
@@ -95,7 +95,7 @@ export default function DescriptionStep({
               />
             </div>
 
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center pt-2">
               <motion.div
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
@@ -169,9 +169,9 @@ export default function DescriptionStep({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8 }}
-              className="p-4 bg-blue-500/10 border border-blue-500/20 rounded-lg"
+              className="p-4 md:p-6 bg-blue-500/10 border border-blue-500/20 rounded-xl"
             >
-              <p className="text-blue-100 text-sm">
+              <p className="text-blue-100 text-sm md:text-base">
                 💡 <strong>Tips:</strong> Jelaskan produk/layanan yang Anda
                 tawarkan, target pasar, dan apa yang membuat bisnis Anda unik.
                 Semakin detail, semakin baik insight yang bisa kami berikan!
@@ -183,13 +183,13 @@ export default function DescriptionStep({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="flex justify-between pt-4"
+            className="flex flex-col sm:flex-row justify-between gap-4 pt-6"
           >
             <Button
               type="button"
               variant="outline"
               onClick={onBack}
-              className="flex items-center gap-2 border-white/20 text-white hover:bg-white/10 bg-transparent"
+              className="flex items-center justify-center gap-2 border-white/20 text-white hover:bg-white/10 bg-transparent rounded-xl px-6 py-3 order-2 sm:order-1"
             >
               <ArrowLeft className="w-4 h-4" />
               Kembali
@@ -198,9 +198,9 @@ export default function DescriptionStep({
             <Button
               onClick={handleNext}
               disabled={!isValid}
-              className={`flex items-center gap-2 text-white transition-all duration-300 ${
+              className={`flex items-center justify-center gap-2 text-white transition-all duration-300 rounded-xl px-6 py-3 order-1 sm:order-2 ${
                 isValid
-                  ? "bg-blue-600 hover:bg-blue-700"
+                  ? "bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
                   : "bg-gray-600 opacity-50 cursor-not-allowed"
               }`}
             >

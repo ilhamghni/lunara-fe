@@ -4,20 +4,16 @@ import { Input } from "@/components/ui/input";
 import {
   Sparkles,
   TrendingUp,
-  TrendingDown,
   AlertCircle,
   DollarSign,
   PieChart,
-  BarChart3,
   Activity,
   Zap,
   Target,
-  Users,
   Briefcase,
 } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import {
-  AreaChart,
   Area,
   XAxis,
   YAxis,
@@ -25,7 +21,6 @@ import {
   Tooltip,
   BarChart,
   Bar,
-  LineChart,
   Line,
   ComposedChart,
   Cell,
@@ -119,7 +114,7 @@ const StrategicFinance = () => {
   }, [suggestions.length, nextSuggestion]);
 
   return (
-    <div className="relative z-10 p-6 pl-10">
+    <div className="relative z-10 p-6 md:pl-10">
       <div className="">
         <h1 className="text-4xl font-bold text-white">Strategic Finance</h1>
 

@@ -60,7 +60,7 @@ export default function AdvancedFilters({
       searchQuery: "",
     });
 
-    setActivePreset(null)
+    setActivePreset(null);
   };
 
   const getActiveFiltersCount = () => {
@@ -87,16 +87,16 @@ export default function AdvancedFilters({
         <CardContent className="p-4">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center space-x-2">
-              <Filter className="w-5 h-5 text-blue-400" />
-              <h3 className="text-lg font-semibold text-white">
-                Advanced Filters
+              <Filter className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
+              <h3 className="text-base sm:text-lg font-semibold text-white">
+                Filter Lanjutan
               </h3>
               {getActiveFiltersCount() > 0 && (
                 <Badge
                   variant="secondary"
-                  className="bg-blue-500/20 text-blue-300"
+                  className="bg-blue-500/20 text-blue-300 text-xs"
                 >
-                  {getActiveFiltersCount()} active
+                  {getActiveFiltersCount()} aktif
                 </Badge>
               )}
             </div>
@@ -104,36 +104,36 @@ export default function AdvancedFilters({
               variant="outline"
               size="sm"
               onClick={resetFilters}
-              className="border-white/20 text-white hover:bg-white/10 bg-transparent"
+              className="border-white/20 text-white hover:bg-white/10 bg-transparent text-xs sm:text-sm"
             >
-              <X className="w-4 h-4 mr-2" />
+              <X className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
               Reset
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Search */}
-            <div className="space-y-2 md:col-span-2 xl:col-span-1">
-              <Label className="text-white/90 flex items-center text-sm font-medium">
-                <Search className="w-4 h-4 mr-2" />
-                Search
+            <div className="space-y-2 sm:col-span-2 lg:col-span-1">
+              <Label className="text-white/90 flex items-center text-xs sm:text-sm font-medium">
+                <Search className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                Pencarian
               </Label>
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-3 h-3 sm:w-4 sm:h-4" />
                 <Input
-                  placeholder="Search transactions..."
+                  placeholder="Cari transaksi..."
                   value={filters.searchQuery}
                   onChange={(e) => updateFilter("searchQuery", e.target.value)}
-                  className="pl-10 bg-white/5 border-white/20 text-white placeholder:text-gray-400 focus:border-blue-400/50 focus:ring-1 focus:ring-blue-400/20"
+                  className="pl-8 sm:pl-10 bg-white/5 border-white/20 text-white placeholder:text-gray-400 focus:border-blue-400/50 focus:ring-1 focus:ring-blue-400/20 text-xs sm:text-sm"
                 />
               </div>
             </div>
 
             {/* Date Range */}
-            <div className="space-y-2 md:col-span-2 xl:col-span-1">
-              <Label className="text-white/90 flex items-center text-sm font-medium">
-                <CalendarDays className="w-4 h-4 mr-2" />
-                Date Range
+            <div className="space-y-2 sm:col-span-2 lg:col-span-1">
+              <Label className="text-white/90 flex items-center text-xs sm:text-sm font-medium">
+                <CalendarDays className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                Rentang Tanggal
               </Label>
               <div className="grid grid-cols-2 gap-2">
                 <Input
@@ -145,7 +145,7 @@ export default function AdvancedFilters({
                       startDate: e.target.value,
                     })
                   }
-                  className="bg-white/5 border-white/20 text-white focus:border-blue-400/50 focus:ring-1 focus:ring-blue-400/20"
+                  className="bg-white/5 border-white/20 text-white focus:border-blue-400/50 focus:ring-1 focus:ring-blue-400/20 text-xs sm:text-sm"
                 />
                 <Input
                   type="date"
@@ -156,7 +156,7 @@ export default function AdvancedFilters({
                       endDate: e.target.value,
                     })
                   }
-                  className="bg-white/5 border-white/20 text-white focus:border-blue-400/50 focus:ring-1 focus:ring-blue-400/20"
+                  className="bg-white/5 border-white/20 text-white focus:border-blue-400/50 focus:ring-1 focus:ring-blue-400/20 text-xs sm:text-sm"
                 />
               </div>
             </div>

@@ -33,31 +33,31 @@ export default function ModelStep({
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -100 }}
       transition={{ duration: 0.5 }}
-      className="min-h-screen flex items-center justify-center p-6"
+      className="w-full max-w-5xl mx-auto"
     >
-      <Card className="w-full max-w-2xl bg-gradient-to-br from-slate-900/90 to-blue-900/90 border-blue-500/20">
+      <Card className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl">
         <CardHeader className="text-center pb-6">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <CardTitle className="text-3xl font-bold text-white mb-2">
+            <CardTitle className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3">
               Model bisnis apa yang diterapkan oleh{" "}
               <span className="text-blue-400">{businessName}</span>?
             </CardTitle>
-            <p className="text-gray-300">
+            <p className="text-gray-300 text-base md:text-lg">
               Pilih model bisnis yang paling sesuai dengan cara Anda beroperasi
             </p>
           </motion.div>
         </CardHeader>
 
-        <CardContent className="space-y-8">
+        <CardContent className="space-y-8 px-6 md:px-12">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-3"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
           >
             {BUSINESS_MODELS.map((model, index) => (
               <motion.button
@@ -66,15 +66,15 @@ export default function ModelStep({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 * index }}
                 onClick={() => onChange(model)}
-                className={`p-4 rounded-lg border-2 transition-all duration-300 text-left ${
+                className={`p-4 md:p-6 rounded-xl border-2 transition-all duration-300 text-left hover:scale-105 ${
                   value === model
-                    ? "border-blue-500 bg-blue-500/20 text-blue-100"
+                    ? "border-blue-500 bg-blue-500/20 text-blue-100 shadow-lg"
                     : "border-white/20 bg-white/5 text-white hover:border-blue-400 hover:bg-blue-400/10"
                 }`}
               >
-                <div className="space-y-1">
-                  <span className="font-medium block">{model}</span>
-                  <span className="text-sm text-gray-400">
+                <div className="space-y-2">
+                  <span className="font-semibold block text-lg">{model}</span>
+                  <span className="text-sm text-gray-400 leading-relaxed block">
                     {getModelDescription(model)}
                   </span>
                 </div>
@@ -86,13 +86,13 @@ export default function ModelStep({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="flex justify-between pt-4"
+            className="flex flex-col sm:flex-row justify-between gap-4 pt-6"
           >
             <Button
               type="button"
               variant="outline"
               onClick={onBack}
-              className="flex items-center gap-2 border-white/20 text-white hover:bg-white/10 bg-transparent"
+              className="flex items-center justify-center gap-2 border-white/20 text-white hover:bg-white/10 bg-transparent rounded-xl px-6 py-3 order-2 sm:order-1"
             >
               <ArrowLeft className="w-4 h-4" />
               Kembali
@@ -101,7 +101,7 @@ export default function ModelStep({
             <Button
               onClick={handleNext}
               disabled={!value}
-              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50"
+              className="flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white disabled:opacity-50 rounded-xl px-6 py-3 order-1 sm:order-2"
             >
               Lanjut
               <ArrowRight className="w-4 h-4" />

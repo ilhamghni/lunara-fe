@@ -23,8 +23,8 @@ import {
   updateChat,
   getAllChats,
   deleteChat,
-} from "@/modules/ask-atos/api/ask-atos.api";
-import { Chat, ChatHistoryItem } from "@/modules/ask-atos/types";
+} from "@/modules/ask-nara/api/ask-nara.api";
+import { Chat, ChatHistoryItem } from "@/modules/ask-nara/types";
 import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
 
@@ -45,12 +45,12 @@ const useChatManager = (chatId: number) => {
       if (foundChat) {
         setChat(foundChat);
       } else {
-        setError("Chat not found");
+        setError("Chat tidak ditemukan");
       }
     } catch (error) {
-      console.error("Failed to load chat:", error);
-      setError("Failed to load chat");
-      toast.error("Failed to load chat");
+      console.error("Gagal memuat chat:", error);
+      setError("Gagal memuat chat");
+      toast.error("Gagal memuat chat");
     } finally {
       setLoading(false);
     }
@@ -181,7 +181,7 @@ const LoadingSpinner = () => (
         animate={{ rotate: 360 }}
         transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
       />
-      <p className="text-white/60">Loading chat...</p>
+      <p className="text-white/60">Memuat chat...</p>
     </div>
   </motion.div>
 );
@@ -249,7 +249,7 @@ export default function AskAtosChatManager() {
     try {
       await deleteChat(chat.id);
       toast.success("Chat deleted successfully");
-      router.push("/ask-atos");
+      router.push("/ask-nara");
     } catch (error) {
       console.error("Failed to delete chat:", error);
       toast.error("Failed to delete chat");
@@ -259,20 +259,19 @@ export default function AskAtosChatManager() {
   const buildContextFromHistory = useCallback(
     (history: ChatHistoryItem[], newUserMessage: string): string => {
       const baseContext =
-        chat?.context ||
-        "Saya adalah Atos, AI financial advisor untuk platform Chrematos.";
+        chat?.context || "Saya adalah Nara, AI financial advisor kalian.";
 
       let contextHistory = "";
       const recentMessages = history.slice(-10);
 
       recentMessages.forEach((msg) => {
-        contextHistory += `${msg.sender === "user" ? "User" : "Atos"}: ${
+        contextHistory += `${msg.sender === "user" ? "User" : "Nara"}: ${
           msg.text
         }\n`;
       });
 
       contextHistory += `User: ${newUserMessage}\n`;
-      const fullContext = `${baseContext}\n\nPercakapan sebelumnya:\n${contextHistory}\nAtos:`;
+      const fullContext = `${baseContext}\n\nPercakapan sebelumnya:\n${contextHistory}\nNara:`;
 
       return fullContext;
     },
@@ -320,7 +319,7 @@ export default function AskAtosChatManager() {
       const aiResponseText =
         response.data?.message ||
         response.message?.text ||
-        "Terima kasih atas pertanyaan Anda. Sebagai Atos, saya akan membantu memberikan saran finansial yang tepat.";
+        "Terima kasih atas pertanyaan Anda. Sebagai Nara, saya akan membantu memberikan saran finansial yang tepat.";
 
       // Simulate streaming response
       const finalResponse = await simulateStreamingResponse(aiResponseText);
@@ -401,7 +400,7 @@ export default function AskAtosChatManager() {
     return (
       <ErrorMessage
         message="Chat not found"
-        onRetry={() => router.push("/ask-atos")}
+        onRetry={() => router.push("/ask-nara")}
       />
     );
   }
@@ -426,7 +425,7 @@ export default function AskAtosChatManager() {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => router.push("/ask-atos")}
+              onClick={() => router.push("/ask-nara")}
               className="text-white hover:bg-white/10"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -435,7 +434,7 @@ export default function AskAtosChatManager() {
           </motion.div>
           <div>
             <h1 className="text-white font-semibold">
-              {chat.title || "Chat with Atos"}
+              {chat.title || "Chat dengan Nara"}
             </h1>
             <p className="text-white/60 text-sm">
               {chat.chat_history?.length || 0} messages

@@ -251,7 +251,7 @@ export default function ExportDialog({
               const profitCSV = generateCSV(exportData.profits);
               downloadFile(profitCSV, `${filename}-profits.csv`, "text/csv");
             }
-            toast.success("Files exported successfully!");
+            toast.success("File berhasil diekspor!");
             onClose();
             return;
           }
@@ -316,10 +316,10 @@ export default function ExportDialog({
       }
 
       downloadFile(content, filename, mimeType);
-      toast.success("Report exported successfully!");
+      toast.success("Laporan berhasil diekspor!");
       onClose();
     } catch (error) {
-      toast.error("Failed to export report");
+      toast.error("Gagal mengekspor laporan");
       console.error("Export error:", error);
     } finally {
       setLoading(false);
@@ -328,16 +328,16 @@ export default function ExportDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl bg-gray-900 border-white/20 text-white">
+      <DialogContent className="max-w-2xl bg-gray-900 border-white/20 text-white mx-4">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold flex items-center">
-            <Download className="w-6 h-6 mr-2 text-blue-400" />
-            Export Financial Report
+          <DialogTitle className="text-lg sm:text-2xl font-bold flex items-center">
+            <Download className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-blue-400" />
+            Ekspor Laporan Keuangan
             <Badge
               variant="outline"
-              className="ml-2 border-blue-500/50 text-blue-300"
+              className="ml-2 border-blue-500/50 text-blue-300 text-xs"
             >
-              Export Options
+              Opsi Ekspor
             </Badge>
           </DialogTitle>
         </DialogHeader>
@@ -346,30 +346,30 @@ export default function ExportDialog({
           {/* Export Format */}
           <Card className="bg-black/20 border-white/10">
             <CardContent className="p-4 space-y-4">
-              <h3 className="text-lg font-semibold text-white flex items-center">
-                <FileText className="w-5 h-5 mr-2 text-blue-400" />
-                Export Format
+              <h3 className="text-base sm:text-lg font-semibold text-white flex items-center">
+                <FileText className="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-blue-400" />
+                Format Ekspor
               </h3>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[
                   {
                     value: "csv",
                     label: "CSV",
                     icon: FileSpreadsheet,
-                    desc: "Excel compatible",
+                    desc: "Kompatibel Excel",
                   },
                   {
                     value: "json",
                     label: "JSON",
                     icon: FileText,
-                    desc: "Structured data",
+                    desc: "Data terstruktur",
                   },
                   {
                     value: "pdf",
                     label: "PDF",
                     icon: FileText,
-                    desc: "Printable report",
+                    desc: "Laporan cetak",
                   },
                 ].map((format) => (
                   <motion.div
@@ -388,8 +388,8 @@ export default function ExportDialog({
                       }
                     >
                       <div className="text-center">
-                        <format.icon className="w-8 h-8 mx-auto mb-2 text-white" />
-                        <h4 className="font-medium text-white">
+                        <format.icon className="w-6 h-6 sm:w-8 sm:h-8 mx-auto mb-2 text-white" />
+                        <h4 className="font-medium text-white text-sm">
                           {format.label}
                         </h4>
                         <p className="text-xs text-white/60">{format.desc}</p>

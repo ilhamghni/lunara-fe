@@ -1,5 +1,7 @@
 "use client";
 
+import React, { useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -12,78 +14,36 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Button } from "@/components/ui/button";
+import { Check, ChevronsUpDown, Plus, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Check, Plus, ChevronsUpDown } from "lucide-react";
-import { useState } from "react";
-import { createIncomeCategory } from "../api/income.api";
-import { createExpensesCategory } from "../api/expense.api";
-import { toast } from "sonner";
+import { IncomeCategory, ExpensesCategory } from "../types";
 
-type Category = {
-  id: number;
-  name: string;
-};
+interface CategoryComboboxProps {
+  value: string;
+  onValueChange: (value: string) => void;
+  categories: (IncomeCategory | ExpensesCategory)[];
+  type: "income" | "expenses";
+  placeholder?: string;
+  onAddNew?: () => void;
+  className?: string;
+  onRefresh?: () => Promise<void>;
+}
 
 export function CategoryCombobox({
-  categories,
-  activeTab,
   value,
-  onChange,
+  onValueChange,
+  categories,
+  type,
+  placeholder = "Pilih kategori...",
+  onAddNew,
+  className,
   onRefresh,
-}: {
-  categories: Category[];
-  onRefresh: () => void;
-  activeTab: "income" | "expenses";
-  value: string | null;
-  onChange: (value: string) => void;
-}) {
+}: CategoryComboboxProps) {
   const [open, setOpen] = useState(false);
-  const [inputValue, setInputValue] = useState("");
-  const [loading, setLoading] = useState(true);
 
-  const selectedCategory = categories.find((c) => c.id.toString() === value);
-
-  const filtered = categories.filter((cat) =>
-    cat.name.toLowerCase().includes(inputValue.toLowerCase())
+  const selectedCategory = categories.find(
+    (category) => category.id.toString() === value
   );
-
-  const handleAdd = async () => {
-    if (!inputValue.trim()) return;
-
-    try {
-      setLoading(true);
-
-      const categoryData = {
-        name: inputValue.trim(),
-      };
-
-      let newCategory;
-
-      if (activeTab === "income") {
-        newCategory = await createIncomeCategory(categoryData);
-        toast.success("Income category created successfully");
-      } else {
-        newCategory = await createExpensesCategory(categoryData);
-        toast.success("Expense category created successfully");
-      }
-
-      // Tambahkan ke state categories
-
-      // Pilih kategori yang baru saja ditambahkan
-      // onChange(newCategory.id.toString());
-
-      // Reset input dan tutup popover
-      setInputValue("");
-      setOpen(false);
-      onRefresh();
-    } catch (error) {
-      console.error("Error creating category:", error);
-      toast.error("Failed to create category");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -92,52 +52,81 @@ export function CategoryCombobox({
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-full justify-between bg-black/20 border-white/20 text-white hover:bg-white/10"
+          className={cn(
+            "w-full justify-between bg-white/5 border-white/20 text-white hover:bg-white/10 text-sm sm:text-base",
+            className
+          )}
         >
-          {selectedCategory ? selectedCategory.name : "Select category"}
-          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 text-white/60" />
+          <span className="truncate">
+            {selectedCategory ? selectedCategory.name : placeholder}
+          </span>
+          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-full p-0 bg-blue text-white border-white/20">
-        <Command className="bg-gray-600/95 border-white/20 backdrop-blur-sm">
+      <PopoverContent className="w-full p-0 bg-gray-800 border-white/20">
+        <Command>
           <CommandInput
-            placeholder="Search or add category..."
-            className="placeholder:text-white/40"
-            value={inputValue}
-            onValueChange={(val) => setInputValue(val)}
+            placeholder={`Cari kategori ${
+              type === "income" ? "pemasukan" : "pengeluaran"
+            }...`}
+            className="text-white text-sm"
           />
-          <CommandEmpty className="bg-gray-200/95 border-white/20 backdrop-blur-sm">
-            <button
-              onClick={handleAdd}
-              className="flex items-center space-x-2 py-2 px-3 hover:bg-white/10 w-full text-left"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Add “{inputValue}”</span>
-            </button>
+          <CommandEmpty className="text-gray-400 text-sm py-4 px-2">
+            Kategori tidak ditemukan.
           </CommandEmpty>
           <CommandGroup>
-            {filtered.map((category) => (
+            {categories.map((category) => (
               <CommandItem
                 key={category.id}
                 value={category.name}
                 onSelect={() => {
-                  onChange(category.id.toString());
-                  setInputValue("");
+                  onValueChange(
+                    category.id.toString() === value
+                      ? ""
+                      : category.id.toString()
+                  );
                   setOpen(false);
                 }}
-                className="hover:bg-white/10 text-white"
+                className="text-white hover:bg-white/10 cursor-pointer text-sm"
               >
                 <Check
                   className={cn(
                     "mr-2 h-4 w-4",
-                    category.id.toString() === value
+                    value === category.id.toString()
                       ? "opacity-100"
                       : "opacity-0"
                   )}
                 />
-                {category.name}
+                <span className="truncate">{category.name}</span>
               </CommandItem>
             ))}
+            {onAddNew && (
+              <>
+                <div className="border-t border-white/10 my-1" />
+                {onRefresh && (
+                  <CommandItem
+                    onSelect={() => {
+                      setOpen(false);
+                      onRefresh();
+                    }}
+                    className="text-green-400 hover:bg-green-500/10 cursor-pointer text-sm"
+                  >
+                    <RefreshCw className="mr-2 h-4 w-4" />
+                    Refresh kategori
+                  </CommandItem>
+                )}
+                <CommandItem
+                  onSelect={() => {
+                    setOpen(false);
+                    onAddNew();
+                  }}
+                  className="text-blue-400 hover:bg-blue-500/10 cursor-pointer text-sm"
+                >
+                  <Plus className="mr-2 h-4 w-4" />
+                  Tambah kategori baru
+                </CommandItem>
+              </>
+            )}
           </CommandGroup>
         </Command>
       </PopoverContent>

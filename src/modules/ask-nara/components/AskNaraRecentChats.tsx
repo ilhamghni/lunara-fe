@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { getAllChats, deleteChat } from "../api/ask-atos.api";
+import { getAllChats, deleteChat } from "../api/ask-nara.api";
 import {
   MessageSquare,
   ChevronRight,
@@ -33,8 +33,8 @@ export default function AskAtosRecentChats() {
       const chatData = await getAllChats();
       setChats(chatData);
     } catch (error) {
-      console.error("Failed to fetch chats:", error);
-      toast.error("Failed to load chat history");
+      console.error("Gagal mengambil chat:", error);
+      toast.error("Gagal memuat riwayat chat");
     } finally {
       setLoading(false);
     }
@@ -45,13 +45,13 @@ export default function AskAtosRecentChats() {
   }, []);
 
   const handleChatClick = (chatId: number) => {
-    router.push(`/ask-atos/chat/${chatId}`);
+    router.push(`/ask-nara/chat/${chatId}`);
   };
 
   const handleDeleteChat = async (chatId: number, e: React.MouseEvent) => {
-    e.stopPropagation(); // Prevent chat click when clicking delete
+    e.stopPropagation();
 
-    if (!confirm("Are you sure you want to delete this chat?")) {
+    if (!confirm("Apakah Anda yakin ingin menghapus chat ini?")) {
       return;
     }
 
@@ -59,17 +59,17 @@ export default function AskAtosRecentChats() {
     try {
       await deleteChat(chatId);
       setChats(chats.filter((chat) => chat.id !== chatId));
-      toast.success("Chat deleted successfully");
+      toast.success("Chat berhasil dihapus");
     } catch (error) {
-      console.error("Failed to delete chat:", error);
-      toast.error("Failed to delete chat");
+      console.error("Gagal menghapus chat:", error);
+      toast.error("Gagal menghapus chat");
     } finally {
       setDeletingId(null);
     }
   };
 
   const formatTimeAgo = (timestamp: string | undefined) => {
-    if (!timestamp) return "Unknown";
+    if (!timestamp) return "Tidak diketahui";
 
     const date = new Date(timestamp);
     const now = new Date();
@@ -78,42 +78,45 @@ export default function AskAtosRecentChats() {
 
     if (diffInHours < 1) {
       const diffInMins = Math.floor(diffInMs / (1000 * 60));
-      return `${diffInMins}m ago`;
+      return `${diffInMins} menit lalu`;
     } else if (diffInHours < 24) {
-      return `${Math.floor(diffInHours)}h ago`;
+      return `${Math.floor(diffInHours)} jam lalu`;
     } else {
       const diffInDays = Math.floor(diffInHours / 24);
-      return `${diffInDays}d ago`;
+      return `${diffInDays} hari lalu`;
     }
   };
 
   return (
     <motion.div
-      className="mb-8"
+      className="mb-6 sm:mb-8 mx-2 sm:mx-0"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-white/80 text-lg font-medium flex items-center">
-          <MessageSquare className="w-5 h-5 mr-2" />
-          Recent Conversations
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3 sm:mb-4 space-y-2 sm:space-y-0">
+        <h3 className="text-white/80 text-base sm:text-lg font-medium flex items-center">
+          <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 mr-2 flex-shrink-0" />
+          Percakapan Terbaru
         </h3>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {chats.length > 0 && (
-            <Badge variant="secondary" className="bg-blue-500/20 text-blue-300">
-              {chats.length} chat{chats.length !== 1 ? "s" : ""}
+            <Badge
+              variant="secondary"
+              className="bg-blue-500/20 text-blue-300 text-xs"
+            >
+              {chats.length} chat
             </Badge>
           )}
           {chats.length > 0 && (
             <motion.button
-              onClick={() => router.push("/ask-atos/history")}
-              className="text-blue-300 hover:text-blue-200 text-sm font-medium flex items-center gap-1 transition-colors"
+              onClick={() => router.push("/ask-nara/history")}
+              className="text-blue-300 hover:text-blue-200 text-xs sm:text-sm font-medium flex items-center gap-1 transition-colors"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              {chats.length > 3 ? "View All" : "History"}
-              <ChevronRight className="w-4 h-4" />
+              {chats.length > 3 ? "Lihat Semua" : "Riwayat"}
+              <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
             </motion.button>
           )}
         </div>
@@ -127,27 +130,27 @@ export default function AskAtosRecentChats() {
       >
         {loading ? (
           <motion.div
-            className="text-white/40 text-center py-8"
+            className="text-white/40 text-center py-6 sm:py-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
-            <div className="animate-spin w-6 h-6 border-2 border-white/20 border-t-white/60 rounded-full mx-auto mb-2"></div>
-            Loading conversations...
+            <div className="animate-spin w-5 h-5 sm:w-6 sm:h-6 border-2 border-white/20 border-t-white/60 rounded-full mx-auto mb-2"></div>
+            <span className="text-sm">Memuat percakapan...</span>
           </motion.div>
         ) : chats.length === 0 ? (
           <motion.div
-            className="text-white/40 text-center py-8 p-6"
+            className="text-white/40 text-center py-6 sm:py-8 p-4 sm:p-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
-            <MessageSquare className="w-12 h-12 mx-auto mb-3 opacity-50" />
-            <p className="text-lg">No conversations yet</p>
-            <p className="text-sm mt-1">
-              Start a new chat to see your history here
+            <MessageSquare className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-3 opacity-50" />
+            <p className="text-base sm:text-lg">Belum ada percakapan</p>
+            <p className="text-xs sm:text-sm mt-1">
+              Mulai chat baru untuk melihat riwayat di sini
             </p>
           </motion.div>
         ) : (
-          <div className="max-h-96 overflow-y-auto">
+          <div className="max-h-80 sm:max-h-96 overflow-y-auto">
             <AnimatePresence>
               {chats.slice(0, 3).map((chat, index) => (
                 <motion.div
@@ -170,20 +173,19 @@ export default function AskAtosRecentChats() {
 
                     <div className="flex-1 min-w-0">
                       <h4 className="text-white font-medium truncate">
-                        {chat.title || "Untitled Chat"}
+                        {chat.title || "Chat Tanpa Judul"}
                       </h4>
                       <p className="text-white/60 text-sm truncate">
                         {chat.chat_history.length > 0
                           ? chat.chat_history[
                               chat.chat_history.length - 1
                             ].text.slice(0, 60) + "..."
-                          : chat.context || "No messages"}
+                          : chat.context || "Tidak ada pesan"}
                       </p>
                       <div className="flex items-center space-x-3 mt-1">
                         <p className="text-white/40 text-xs flex items-center">
                           <Clock className="w-3 h-3 mr-1" />
-                          {chat.chat_history.length} message
-                          {chat.chat_history.length !== 1 ? "s" : ""}
+                          {chat.chat_history.length} pesan
                         </p>
                         {chat.chat_history.length > 0 &&
                           chat.chat_history[chat.chat_history.length - 1]
@@ -220,8 +222,8 @@ export default function AskAtosRecentChats() {
                         >
                           <Trash2 className="w-4 h-4 mr-2" />
                           {deletingId === chat.id
-                            ? "Deleting..."
-                            : "Delete Chat"}
+                            ? "Menghapus..."
+                            : "Hapus Chat"}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>

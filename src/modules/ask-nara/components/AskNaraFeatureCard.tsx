@@ -6,25 +6,25 @@ export default function AskAtosFeatureCard() {
     {
       icon: TrendingUp,
       title: "FinChoice",
-      description: "Smart guide for financial decisions",
+      description: "Panduan pintar untuk keputusan keuangan",
       color: "red",
     },
     {
       icon: BarChart3,
-      title: "Market Analysis",
-      description: "Real-time market insights",
+      title: "Analisis Pasar",
+      description: "Wawasan pasar real-time",
       color: "blue",
     },
     {
       icon: PieChart,
-      title: "Portfolio Review",
-      description: "Comprehensive portfolio analysis",
+      title: "Tinjauan Portofolio",
+      description: "Analisis portofolio komprehensif",
       color: "green",
     },
     {
       icon: DollarSign,
-      title: "Budget Planning",
-      description: "Personalized budget strategies",
+      title: "Perencanaan Anggaran",
+      description: "Strategi anggaran yang dipersonalisasi",
       color: "purple",
     },
   ];
@@ -38,7 +38,7 @@ export default function AskAtosFeatureCard() {
 
   return (
     <motion.div
-      className="flex flex-wrap justify-center gap-4 mb-12"
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-12 px-2 sm:px-0"
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, staggerChildren: 0.1 }}
@@ -59,31 +59,31 @@ export default function AskAtosFeatureCard() {
             y: -5,
             transition: { duration: 0.2 },
           }}
-          className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 hover:bg-black/30 transition-all duration-300 w-64 cursor-pointer group"
+          className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-4 sm:p-6 hover:bg-black/30 transition-all duration-300 cursor-pointer group"
         >
           <div className="flex items-center space-x-3 mb-3">
             <motion.div
-              className={`w-10 h-10 ${
+              className={`w-8 h-8 sm:w-10 sm:h-10 ${
                 colorVariants[
                   feature.color as keyof typeof colorVariants
                 ].split(" ")[0]
-              } rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-200`}
+              } rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-200 flex-shrink-0`}
               whileHover={{ rotate: 360 }}
               transition={{ duration: 0.5 }}
             >
               <feature.icon
-                className={`w-5 h-5 ${
+                className={`w-4 h-4 sm:w-5 sm:h-5 ${
                   colorVariants[
                     feature.color as keyof typeof colorVariants
                   ].split(" ")[1]
                 }`}
               />
             </motion.div>
-            <div>
-              <h3 className="text-white font-semibold group-hover:text-blue-300 transition-colors duration-200">
+            <div className="min-w-0">
+              <h3 className="text-white font-semibold group-hover:text-blue-300 transition-colors duration-200 text-sm sm:text-base truncate">
                 {feature.title}
               </h3>
-              <p className="text-white/60 text-sm group-hover:text-white/80 transition-colors duration-200">
+              <p className="text-white/60 text-xs sm:text-sm group-hover:text-white/80 transition-colors duration-200 line-clamp-2">
                 {feature.description}
               </p>
             </div>

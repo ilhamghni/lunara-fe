@@ -59,8 +59,8 @@ export default function ProtectedLayout({
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
           <p>
             {!isAuthChecked || !isAuthenticated
-              ? "Validating authentication..."
-              : "Checking business setup..."}
+              ? "memvalidasi otentikasi..."
+              : "memeriksa bisnis..."}
           </p>
         </div>
       </div>

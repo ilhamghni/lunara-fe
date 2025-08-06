@@ -30,7 +30,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { DollarSign, Save} from "lucide-react";
+import { DollarSign, Save } from "lucide-react";
 import { Income, Expenses, IncomeCategory, ExpensesCategory } from "../types";
 import { Product } from "../../product/types";
 import { toast } from "sonner";
@@ -53,7 +53,7 @@ interface AddEditDialogProps {
   expensesCategories: ExpensesCategory[];
   products: Product[];
   loading: boolean;
-  fetchAll: () => Promise<void>
+  fetchAll: () => Promise<void>;
 }
 
 export default function AddEditDialog({
@@ -66,7 +66,7 @@ export default function AddEditDialog({
   expensesCategories,
   products,
   loading,
-  fetchAll 
+  fetchAll,
 }: AddEditDialogProps) {
   const [formData, setFormData] = useState({
     name: "",
@@ -263,7 +263,7 @@ export default function AddEditDialog({
     e.preventDefault();
 
     if (!validateForm()) {
-      toast.error("Please fix the form errors");
+      toast.error("Silakan perbaiki kesalahan pada form");
       return;
     }
 
@@ -357,7 +357,7 @@ export default function AddEditDialog({
               />
             ))}
           </div>
-          
+
           <div className="overflow-y-auto custom-scrollbar">
             <DialogHeader className="space-y-4 pb-6 relative z-10">
               <motion.div
@@ -766,11 +766,13 @@ export default function AddEditDialog({
                       Category *
                     </Label>
                     <CategoryCombobox
-                      categories={categories}
-                      onRefresh={fetchAll}
-                      activeTab={activeTab}
                       value={formData.category_id}
-                      onChange={(val) => handleInputChange("category_id", val)}
+                      onValueChange={(val: string) =>
+                        handleInputChange("category_id", val)
+                      }
+                      categories={categories}
+                      type={activeTab}
+                      onRefresh={fetchAll}
                     />
                     {/* <Select
                     value={formData.category_id}
