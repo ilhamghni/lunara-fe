@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -20,10 +20,11 @@ import {
   Filter,
   X,
   CalendarDays,
-  DollarSign,
+  // DollarSign,
   Tag,
 } from "lucide-react";
 import { FinancialFilters, IncomeCategory, ExpensesCategory } from "../types";
+import { cn } from "@/lib/utils";
 
 interface AdvancedFiltersProps {
   filters: FinancialFilters;
@@ -48,19 +49,18 @@ export default function AdvancedFilters({
     });
   };
 
+  const [activePreset, setActivePreset] = useState<string | null>(null);
+
   const resetFilters = () => {
     onFiltersChange({
-      dateRange: {
-        startDate: new Date(new Date().getFullYear(), new Date().getMonth(), 1)
-          .toISOString()
-          .split("T")[0],
-        endDate: new Date().toISOString().split("T")[0],
-      },
+      dateRange: null,
       category: "all",
       minAmount: 0,
       maxAmount: 0,
       searchQuery: "",
     });
+
+    setActivePreset(null)
   };
 
   const getActiveFiltersCount = () => {
@@ -138,10 +138,10 @@ export default function AdvancedFilters({
               <div className="grid grid-cols-2 gap-2">
                 <Input
                   type="date"
-                  value={filters.dateRange.startDate}
+                  value={filters.dateRange?.startDate ?? ""}
                   onChange={(e) =>
                     updateFilter("dateRange", {
-                      ...filters.dateRange,
+                      ...(filters.dateRange || { startDate: "", endDate: "" }),
                       startDate: e.target.value,
                     })
                   }
@@ -149,10 +149,10 @@ export default function AdvancedFilters({
                 />
                 <Input
                   type="date"
-                  value={filters.dateRange.endDate}
+                  value={filters.dateRange?.endDate ?? ""}
                   onChange={(e) =>
                     updateFilter("dateRange", {
-                      ...filters.dateRange,
+                      ...(filters.dateRange || { startDate: "", endDate: "" }),
                       endDate: e.target.value,
                     })
                   }
@@ -208,7 +208,7 @@ export default function AdvancedFilters({
             </div>
 
             {/* Amount Range */}
-            <div className="space-y-2">
+            {/* <div className="space-y-2">
               <Label className="text-white/90 flex items-center text-sm font-medium">
                 <DollarSign className="w-4 h-4 mr-2" />
                 Amount Range
@@ -233,7 +233,7 @@ export default function AdvancedFilters({
                   className="bg-white/5 border-white/20 text-white placeholder:text-gray-400 focus:border-blue-400/50 focus:ring-1 focus:ring-blue-400/20"
                 />
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* Quick Filters */}
@@ -302,13 +302,18 @@ export default function AdvancedFilters({
                   key={`date-preset-${index}`}
                   variant="outline"
                   size="sm"
-                  onClick={() =>
+                  onClick={() => {
                     updateFilter("dateRange", {
                       startDate: preset.startDate,
                       endDate: preset.endDate,
-                    })
-                  }
-                  className="border-white/20 text-white hover:bg-white/10 text-xs bg-transparent hover:border-blue-400/50 transition-all duration-200"
+                    });
+                    setActivePreset(preset.label);
+                  }}
+                  className={cn(
+                    "border-white/20 text-white hover:bg-white/10 text-xs bg-transparent hover:border-blue-400/50 transition-all duration-200",
+                    activePreset === preset.label &&
+                      "bg-white/10 border-blue-400/50"
+                  )}
                 >
                   {preset.label}
                 </Button>

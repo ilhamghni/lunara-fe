@@ -71,7 +71,7 @@ export interface DateFilter {
 }
 
 export interface FinancialFilters {
-  dateRange: DateFilter;
+  dateRange: DateFilter | null;
   category: string;
   minAmount: number;
   maxAmount: number;

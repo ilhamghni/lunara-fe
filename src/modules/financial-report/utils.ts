@@ -89,7 +89,7 @@ export const generateMonthlyTrends = (
     });
   }
 
-  return trends;
+  return trends.reverse();
 };
 
 // Generate category breakdown
@@ -139,12 +139,18 @@ export const applyFiltersToData = (
   data: (Income | Expenses)[],
   filters: FinancialFilters
 ): (Income | Expenses)[] => {
-  return data.filter((item) => {
+  const filtered = data.filter((item) => {
     const itemDate = new Date(item.date);
-    const startDate = new Date(filters.dateRange.startDate);
-    const endDate = new Date(filters.dateRange.endDate);
+    const startDate = filters.dateRange?.startDate
+      ? new Date(filters.dateRange.startDate)
+      : null;
+    const endDate = filters.dateRange?.endDate
+      ? new Date(filters.dateRange.endDate)
+      : null;
 
-    const matchesDate = itemDate >= startDate && itemDate <= endDate;
+    const matchesDate =
+      (!startDate || itemDate >= startDate) &&
+      (!endDate || itemDate <= endDate);
     const matchesCategory =
       filters.category === "all" ||
       item.category_id.toString() === filters.category;
@@ -160,6 +166,10 @@ export const applyFiltersToData = (
 
     return matchesDate && matchesCategory && matchesAmount && matchesSearch;
   });
+
+  return filtered.sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
 };
 
 // Validate financial data
@@ -214,3 +224,10 @@ export const getCategoryName = (
   const category = categories.find((cat) => cat.id === categoryId);
   return category?.name || "Unknown Category";
 };
+
+// export const filterDataByMonth = (
+//   data: (Income | Expenses)[],
+//   month: string // format "2025-08"
+// ): (Income | Expenses)[] => {
+//   return data.filter((item) => item.date.startsWith(month));
+// };

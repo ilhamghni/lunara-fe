@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
-  PieChart,
+  PieChart as PieChartIcon,
   BarChart3,
   TrendingUp,
   Activity,
@@ -13,6 +13,14 @@ import {
   Target,
 } from "lucide-react";
 import { FinancialSummary } from "../types";
+import {
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  Tooltip,
+  Legend,
+} from "recharts";
 
 interface FinancialChartsProps {
   summary: FinancialSummary;
@@ -20,88 +28,127 @@ interface FinancialChartsProps {
   loading: boolean;
 }
 
+type InnerPayload = {
+  fill: string;
+  name: string;
+  percentage: number;
+  type: string;
+  value: number;
+};
+
+type TooltipPayload = {
+  dataKey: string;
+  name: string;
+  value: number;
+  type?: string;
+  payload: {
+    cx: string;
+    cy: string;
+    fill: string;
+    name: string;
+    percentage: number;
+    stroke: string;
+    type: string;
+    value: number;
+    payload: InnerPayload;
+  };
+};
+
+type CustomTooltipProps = {
+  active?: boolean;
+  payload?: TooltipPayload[];
+};
+
 export default function FinancialCharts({
   summary,
   formatCurrency,
   loading,
 }: FinancialChartsProps) {
-  // Simple pie chart data for categories
-  const categoryChartData = useMemo(() => {
+  // Data untuk PieChart
+  const pieChartData = useMemo(() => {
+    // Warna untuk income (hijau)
+    const incomeColors = [
+      "#10b981", // emerald
+      "#3b82f6", // blue
+      "#facc15", // yellow
+      "#22d3ee", // cyan
+      "#a3e635", // lime
+    ];
+    // Warna untuk expense (merah)
+    const expenseColors = [
+      "#ef4444", // red
+      "#f97316", // orange
+      "#a855f7", // purple
+      "#7f1d1d", // dark red
+      "#78350f", // brown
+    ];
+
     const incomeData = summary.categoryBreakdown
-      .filter((cat) => cat.type === "income")
-      .slice(0, 5);
+      .filter((item) => item.type === "income")
+      .slice(0, 5) // Ambil 5 kategori teratas
+      .map((item, index) => ({
+        name: item.category,
+        value: item.amount,
+        percentage: item.percentage,
+        type: item.type,
+        fill: incomeColors[index % incomeColors.length],
+      }));
+
     const expenseData = summary.categoryBreakdown
-      .filter((cat) => cat.type === "expense")
-      .slice(0, 5);
+      .filter((item) => item.type === "expense")
+      .slice(0, 5) // Ambil 5 kategori teratas
+      .map((item, index) => ({
+        name: item.category,
+        value: item.amount,
+        percentage: item.percentage,
+        type: item.type,
+        fill: expenseColors[index % expenseColors.length],
+      }));
 
     return { incomeData, expenseData };
   }, [summary.categoryBreakdown]);
 
-  // Generate simple pie chart visualization
-  interface CategoryData {
-    category: string;
-    type: "income" | "expense";
-    amount: number;
-    percentage: number;
-  }
-
-  const generateSimplePieChart = (data: CategoryData[], type: "income" | "expense") => {
-    let cumulativePercentage = 0;
-    const colors = {
-      income: ["#10b981", "#34d399", "#6ee7b7", "#a7f3d0", "#d1fae5"],
-      expense: ["#ef4444", "#f87171", "#fca5a5", "#fecaca", "#fee2e2"],
-    };
-
-    return (
-      <div className="flex items-center justify-center">
-        <div className="relative">
-          <svg width="200" height="200" className="transform -rotate-90">
-            <circle
-              cx="100"
-              cy="100"
-              r="80"
-              fill="none"
-              stroke="rgba(255,255,255,0.1)"
-              strokeWidth="20"
-            />
-            {data.map((item, index) => {
-              const percentage = item.percentage;
-              const strokeDasharray = `${percentage * 5.03} 502.65`;
-              const strokeDashoffset = -(cumulativePercentage * 5.03);
-              const color = colors[type][index % colors[type].length];
-
-              cumulativePercentage += percentage;
-
-              return (
-                <circle
-                  key={item.category}
-                  cx="100"
-                  cy="100"
-                  r="80"
-                  fill="none"
-                  stroke={color}
-                  strokeWidth="20"
-                  strokeDasharray={strokeDasharray}
-                  strokeDashoffset={strokeDashoffset}
-                  className="transition-all duration-1000 ease-out"
-                />
-              );
-            })}
-          </svg>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center">
-              <p className="text-2xl font-bold text-white">
-                {formatCurrency(
-                  data.reduce((sum, item) => sum + item.amount, 0)
-                )}
-              </p>
-              <p className="text-white/60 text-sm capitalize">{type}</p>
-            </div>
-          </div>
+  // Custom Tooltip component
+  const CustomTooltip: React.FC<CustomTooltipProps> = ({ active, payload }) => {
+    if (active && payload && payload.length) {
+      const data = payload[0];
+      return (
+        <div className="bg-black/80 backdrop-blur-md border border-white/20 rounded-lg p-3">
+          <p className="text-white font-medium">{data.name}</p>
+          <p
+            className={`font-semibold ${
+              data.payload.type === "income" ? "text-green-400" : "text-red-400"
+            }`}
+          >
+            {formatCurrency(data.value)}
+          </p>
+          <p className="text-white/60 text-sm">
+            {data.payload.percentage.toFixed(1)}% of total {data.payload.type}
+          </p>
         </div>
-      </div>
-    );
+      );
+    }
+    return null;
   };
+
+  // Simple pie chart data for categories (keep existing for fallback)
+  // const categoryChartData = useMemo(() => {
+  //   const incomeData = summary.categoryBreakdown
+  //     .filter((cat) => cat.type === "income")
+  //     .slice(0, 5);
+  //   const expenseData = summary.categoryBreakdown
+  //     .filter((cat) => cat.type === "expense")
+  //     .slice(0, 5);
+
+  //   return { incomeData, expenseData };
+  // }, [summary.categoryBreakdown]);
+
+  // interface CategoryData {
+  //   category: string;
+  //   type: "income" | "expense";
+  //   amount: number;
+  //   percentage: number;
+  // }
 
   if (loading) {
     return (
@@ -185,7 +232,7 @@ export default function FinancialCharts({
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-orange-500/10 to-yellow-500/10 border-orange-500/20">
+        {/* <Card className="bg-gradient-to-br from-orange-500/10 to-yellow-500/10 border-orange-500/20">
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
@@ -197,7 +244,7 @@ export default function FinancialCharts({
               <Calendar className="w-8 h-8 text-orange-400" />
             </div>
           </CardContent>
-        </Card>
+        </Card> */}
       </motion.div>
 
       {/* Charts Grid */}
@@ -211,7 +258,7 @@ export default function FinancialCharts({
           <Card className="bg-black/20 border-white/10 backdrop-blur-xl">
             <CardHeader>
               <CardTitle className="text-white flex items-center">
-                <PieChart className="w-5 h-5 mr-2 text-green-400" />
+                <PieChartIcon className="w-5 h-5 mr-2 text-green-400" />
                 Income Categories
                 <Badge
                   variant="outline"
@@ -222,42 +269,78 @@ export default function FinancialCharts({
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {categoryChartData.incomeData.length > 0 ? (
+              {pieChartData.incomeData.length > 0 ? (
                 <div className="space-y-6">
-                  {generateSimplePieChart(
-                    categoryChartData.incomeData,
-                    "income"
-                  )}
+                  <div className="h-64">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={pieChartData.incomeData}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={40}
+                          outerRadius={80}
+                          paddingAngle={2}
+                          dataKey="value"
+                          animationBegin={0}
+                          animationDuration={800}
+                        >
+                          {pieChartData.incomeData.map((entry, index) => (
+                            <Cell
+                              key={`income-cell-${index}`}
+                              fill={entry.fill}
+                            />
+                          ))}
+                        </Pie>
+                        <Tooltip content={<CustomTooltip />} />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+
+                  {/* Total Income Display */}
+                  <div className="text-center py-2">
+                    <p className="text-2xl font-bold text-green-400">
+                      {formatCurrency(
+                        pieChartData.incomeData.reduce(
+                          (sum, item) => sum + item.value,
+                          0
+                        )
+                      )}
+                    </p>
+                    <p className="text-white/60 text-sm">Total Income</p>
+                  </div>
+
+                  {/* Legend */}
                   <div className="space-y-2">
-                    {categoryChartData.incomeData.map((item, index) => (
+                    {pieChartData.incomeData.map((item, index) => (
                       <div
-                        key={item.category}
-                        className="flex items-center space-x-3"
+                        key={`income-legend-${index}`}
+                        className="flex items-center justify-between space-x-3 hover:bg-white/5 rounded-lg p-2 transition-colors"
                       >
-                        <div
-                          className="w-3 h-3 rounded-full"
-                          style={{
-                            backgroundColor: [
-                              "#10b981",
-                              "#34d399",
-                              "#6ee7b7",
-                              "#a7f3d0",
-                              "#d1fae5",
-                            ][index % 5],
-                          }}
-                        />
-                        <span className="text-white text-sm flex-1">
-                          {item.category}
-                        </span>
-                        <span className="text-white/80 text-sm">
-                          {item.percentage.toFixed(1)}%
-                        </span>
+                        <div className="flex items-center space-x-3">
+                          <div
+                            className="w-3 h-3 rounded-full"
+                            style={{ backgroundColor: item.fill }}
+                          />
+                          <span className="text-white text-sm">
+                            {item.name}
+                          </span>
+                        </div>
+                        <div className="text-right">
+                          <span className="text-white/80 text-sm">
+                            {formatCurrency(item.value)}
+                          </span>
+                          <span className="text-green-400/60 text-xs ml-2">
+                            ({item.percentage.toFixed(1)}%)
+                          </span>
+                        </div>
                       </div>
                     ))}
                   </div>
                 </div>
               ) : (
                 <div className="text-center py-8">
+                  <PieChartIcon className="w-16 h-16 text-white/20 mx-auto mb-4" />
                   <p className="text-white/60">No income data available</p>
                 </div>
               )}
@@ -274,7 +357,7 @@ export default function FinancialCharts({
           <Card className="bg-black/20 border-white/10 backdrop-blur-xl">
             <CardHeader>
               <CardTitle className="text-white flex items-center">
-                <PieChart className="w-5 h-5 mr-2 text-red-400" />
+                <PieChartIcon className="w-5 h-5 mr-2 text-red-400" />
                 Expense Categories
                 <Badge
                   variant="outline"
@@ -285,42 +368,78 @@ export default function FinancialCharts({
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {categoryChartData.expenseData.length > 0 ? (
+              {pieChartData.expenseData.length > 0 ? (
                 <div className="space-y-6">
-                  {generateSimplePieChart(
-                    categoryChartData.expenseData,
-                    "expense"
-                  )}
+                  <div className="h-64">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={pieChartData.expenseData}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={40}
+                          outerRadius={80}
+                          paddingAngle={2}
+                          dataKey="value"
+                          animationBegin={0}
+                          animationDuration={800}
+                        >
+                          {pieChartData.expenseData.map((entry, index) => (
+                            <Cell
+                              key={`expense-cell-${index}`}
+                              fill={entry.fill}
+                            />
+                          ))}
+                        </Pie>
+                        <Tooltip content={<CustomTooltip />} />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+
+                  {/* Total Expense Display */}
+                  <div className="text-center py-2">
+                    <p className="text-2xl font-bold text-red-400">
+                      {formatCurrency(
+                        pieChartData.expenseData.reduce(
+                          (sum, item) => sum + item.value,
+                          0
+                        )
+                      )}
+                    </p>
+                    <p className="text-white/60 text-sm">Total Expenses</p>
+                  </div>
+
+                  {/* Legend */}
                   <div className="space-y-2">
-                    {categoryChartData.expenseData.map((item, index) => (
+                    {pieChartData.expenseData.map((item, index) => (
                       <div
-                        key={item.category}
-                        className="flex items-center space-x-3"
+                        key={`expense-legend-${index}`}
+                        className="flex items-center justify-between space-x-3 hover:bg-white/5 rounded-lg p-2 transition-colors"
                       >
-                        <div
-                          className="w-3 h-3 rounded-full"
-                          style={{
-                            backgroundColor: [
-                              "#ef4444",
-                              "#f87171",
-                              "#fca5a5",
-                              "#fecaca",
-                              "#fee2e2",
-                            ][index % 5],
-                          }}
-                        />
-                        <span className="text-white text-sm flex-1">
-                          {item.category}
-                        </span>
-                        <span className="text-white/80 text-sm">
-                          {item.percentage.toFixed(1)}%
-                        </span>
+                        <div className="flex items-center space-x-3">
+                          <div
+                            className="w-3 h-3 rounded-full"
+                            style={{ backgroundColor: item.fill }}
+                          />
+                          <span className="text-white text-sm">
+                            {item.name}
+                          </span>
+                        </div>
+                        <div className="text-right">
+                          <span className="text-white/80 text-sm">
+                            {formatCurrency(item.value)}
+                          </span>
+                          <span className="text-red-400/60 text-xs ml-2">
+                            ({item.percentage.toFixed(1)}%)
+                          </span>
+                        </div>
                       </div>
                     ))}
                   </div>
                 </div>
               ) : (
                 <div className="text-center py-8">
+                  <PieChartIcon className="w-16 h-16 text-white/20 mx-auto mb-4" />
                   <p className="text-white/60">No expense data available</p>
                 </div>
               )}

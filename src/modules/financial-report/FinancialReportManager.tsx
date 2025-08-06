@@ -14,7 +14,7 @@ import {
   BarChart3,
   Download,
   Filter,
-  RefreshCw,
+  // RefreshCw,
   Plus,
 } from "lucide-react";
 
@@ -90,7 +90,7 @@ const FinancialReportManager: React.FC = () => {
     ExpensesCategory[]
   >([]);
   const [loading, setLoading] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
+  // const [refreshing, setRefreshing] = useState(false);
 
   // Dialog states
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -100,14 +100,19 @@ const FinancialReportManager: React.FC = () => {
   const [showExportDialog, setShowExportDialog] = useState(false);
   const [showCategoryManagement, setShowCategoryManagement] = useState(false);
 
+  const [showFilters, setShowFilters] = useState(false);
+
+  // const [activeMonth, setActiveMonth] = useState<string>(() => {
+  //   const now = new Date();
+  //   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(
+  //     2,
+  //     "0"
+  //   )}`;
+  // });
+
   // Filter states
   const [filters, setFilters] = useState<FinancialFilters>({
-    dateRange: {
-      startDate: new Date(new Date().getFullYear(), new Date().getMonth(), 1)
-        .toISOString()
-        .split("T")[0],
-      endDate: new Date().toISOString().split("T")[0],
-    },
+    dateRange: null,
     category: "all",
     minAmount: 0,
     maxAmount: 0,
@@ -179,12 +184,12 @@ const FinancialReportManager: React.FC = () => {
   }, []);
 
   // Refresh data
-  const handleRefresh = async () => {
-    setRefreshing(true);
-    await fetchAll();
-    setRefreshing(false);
-    toast.success("Data refreshed successfully");
-  };
+  // const handleRefresh = async () => {
+  //   setRefreshing(true);
+  //   await fetchAll();
+  //   setRefreshing(false);
+  //   toast.success("Data refreshed successfully");
+  // };
 
   useEffect(() => {
     fetchAll();
@@ -293,6 +298,20 @@ const FinancialReportManager: React.FC = () => {
     }
   };
 
+  // const changeMonth = (offset: number) => {
+  //   const [year, month] = activeMonth.split("-").map(Number);
+  //   const newDate = new Date(year, month - 1 + offset);
+  //   const newMonth = `${newDate.getFullYear()}-${String(
+  //     newDate.getMonth() + 1
+  //   ).padStart(2, "0")}`;
+  //   setActiveMonth(newMonth);
+  // };
+
+  // const formatMonthName = (month: string): string => {
+  //   const date = new Date(`${month}-01`);
+  //   return date.toLocaleString("id-ID", { month: "long", year: "numeric" });
+  // };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 p-6">
       <div className="max-w-7xl mx-auto space-y-6">
@@ -309,7 +328,7 @@ const FinancialReportManager: React.FC = () => {
           </div>
 
           <div className="flex gap-3">
-            <Button
+            {/* <Button
               onClick={handleRefresh}
               disabled={refreshing}
               variant="outline"
@@ -319,7 +338,7 @@ const FinancialReportManager: React.FC = () => {
                 className={`w-4 h-4 mr-2 ${refreshing ? "animate-spin" : ""}`}
               />
               Refresh
-            </Button>
+            </Button> */}
 
             <Button
               onClick={() => setShowExportDialog(true)}
@@ -338,16 +357,25 @@ const FinancialReportManager: React.FC = () => {
               <Filter className="w-4 h-4 mr-2" />
               Categories
             </Button>
+
+            <Button
+              onClick={() => setShowFilters((prev) => !prev)}
+              variant="outline"
+              className="border-white/20 text-white hover:bg-white/10 bg-transparent"
+            >
+              <Filter className="w-4 h-4 mr-2" />
+              {showFilters ? "Hide Filters" : "Show Filters"}
+            </Button>
           </div>
         </motion.div>
 
         {/* Advanced Filters */}
-        <AdvancedFilters
+        {showFilters && <AdvancedFilters
           filters={filters}
           onFiltersChange={setFilters}
           incomeCategories={incomeCategories}
           expensesCategories={expensesCategories}
-        />
+        />}
 
         {/* Main Tabs */}
         <Tabs
@@ -418,6 +446,10 @@ const FinancialReportManager: React.FC = () => {
                     <h2 className="text-2xl font-bold text-white">
                       Income Management
                     </h2>
+
+                    {/* <button onClick={() => changeMonth(-1)}>←</button>
+                    <span>{formatMonthName(activeMonth)}</span>
+                    <button onClick={() => changeMonth(1)}>→</button> */}
                     <Button
                       onClick={handleAdd}
                       className="bg-green-600 hover:bg-green-700"
@@ -503,6 +535,7 @@ const FinancialReportManager: React.FC = () => {
             expensesCategories={expensesCategories}
             products={products.filter((p) => !p.deleted_at)}
             loading={loading}
+            fetchAll={fetchAll}
           />
         )}
 

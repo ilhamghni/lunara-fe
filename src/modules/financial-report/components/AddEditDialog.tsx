@@ -14,13 +14,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+// import {
+//   Select,
+//   SelectContent,
+//   SelectItem,
+//   SelectTrigger,
+//   SelectValue,
+// } from "@/components/ui/select";
 import {
   ChevronDownIcon,
   CheckIcon,
@@ -28,11 +28,13 @@ import {
   Edit3,
   Info,
   Sparkles,
+  X,
 } from "lucide-react";
-import { DollarSign, Save, X } from "lucide-react";
+import { DollarSign, Save} from "lucide-react";
 import { Income, Expenses, IncomeCategory, ExpensesCategory } from "../types";
 import { Product } from "../../product/types";
 import { toast } from "sonner";
+import { CategoryCombobox } from "./CategoryCombobox";
 
 interface AddEditDialogProps {
   isOpen: boolean;
@@ -51,6 +53,7 @@ interface AddEditDialogProps {
   expensesCategories: ExpensesCategory[];
   products: Product[];
   loading: boolean;
+  fetchAll: () => Promise<void>
 }
 
 export default function AddEditDialog({
@@ -63,6 +66,7 @@ export default function AddEditDialog({
   expensesCategories,
   products,
   loading,
+  fetchAll 
 }: AddEditDialogProps) {
   const [formData, setFormData] = useState({
     name: "",
@@ -320,7 +324,7 @@ export default function AddEditDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="bg-gradient-to-br from-slate-900/95 to-purple-900/95 border-purple-500/20 text-white sm:max-w-[500px] max-h-[85vh] overflow-hidden backdrop-blur-xl">
+      <DialogContent className="pt-12 bg-gradient-to-br from-slate-900/95 to-purple-900/95 border-purple-500/20 text-white sm:max-w-[500px] max-h-[95vh] overflow-hidden backdrop-blur-xl">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -353,56 +357,56 @@ export default function AddEditDialog({
               />
             ))}
           </div>
+          
+          <div className="overflow-y-auto custom-scrollbar">
+            <DialogHeader className="space-y-4 pb-6 relative z-10">
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ delay: 0.1, duration: 0.3 }}
+                className="flex items-center justify-center"
+              >
+                <motion.div
+                  className={`p-3 rounded-full bg-gradient-to-br ${
+                    activeTab === "income"
+                      ? "from-green-500 to-emerald-600"
+                      : "from-red-500 to-rose-600"
+                  } shadow-lg`}
+                  whileHover={{ scale: 1.05, rotate: 5 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <DollarSign className="w-6 h-6 text-white" />
+                </motion.div>
+              </motion.div>
 
-          <DialogHeader className="space-y-4 pb-6 relative z-10">
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.1, duration: 0.3 }}
-              className="flex items-center justify-center"
+              <DialogTitle className="text-2xl font-bold text-center">
+                <motion.span
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2, duration: 0.3 }}
+                >
+                  {editingItem ? "Edit" : "Add"}{" "}
+                  {activeTab === "income" ? "Income" : "Expense"}
+                </motion.span>
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.3, duration: 0.3 }}
+                  className="flex justify-center mt-2"
+                ></motion.div>
+              </DialogTitle>
+            </DialogHeader>
+
+            <div
+              className="max-h-[60vh] pr-2"
+              style={{
+                scrollbarWidth: "thin",
+                scrollbarColor: "rgba(147, 51, 234, 0.6) rgba(30, 41, 59, 0.2)",
+              }}
             >
-              <motion.div
-                className={`p-3 rounded-full bg-gradient-to-br ${
-                  activeTab === "income"
-                    ? "from-green-500 to-emerald-600"
-                    : "from-red-500 to-rose-600"
-                } shadow-lg`}
-                whileHover={{ scale: 1.05, rotate: 5 }}
-                transition={{ duration: 0.2 }}
-              >
-                <DollarSign className="w-6 h-6 text-white" />
-              </motion.div>
-            </motion.div>
-
-            <DialogTitle className="text-2xl font-bold text-center">
-              <motion.span
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.3 }}
-              >
-                {editingItem ? "Edit" : "Add"}{" "}
-                {activeTab === "income" ? "Income" : "Expense"}
-              </motion.span>
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.3, duration: 0.3 }}
-                className="flex justify-center mt-2"
-              >
-              </motion.div>
-            </DialogTitle>
-          </DialogHeader>
-
-          <div
-            className="max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar"
-            style={{
-              scrollbarWidth: "thin",
-              scrollbarColor: "rgba(147, 51, 234, 0.6) rgba(30, 41, 59, 0.2)",
-            }}
-          >
-            <style
-              dangerouslySetInnerHTML={{
-                __html: `
+              <style
+                dangerouslySetInnerHTML={{
+                  __html: `
                 .custom-scrollbar::-webkit-scrollbar {
                   width: 8px;
                 }
@@ -423,343 +427,352 @@ export default function AddEditDialog({
                   background: transparent;
                 }
               `,
-              }}
-            />
-            <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
-              {/* Mode Toggle */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.3 }}
-                className="relative"
-              >
-                <div className="flex space-x-1 bg-black/20 rounded-xl p-1 border border-white/10 backdrop-blur-sm">
-                  <motion.button
-                    type="button"
-                    onClick={() => handleModeToggle(false)}
-                    className={`flex-1 flex items-center justify-center space-x-2 px-4 py-3 rounded-lg transition-all duration-300 font-medium relative overflow-hidden ${
-                      !isFromProduct
-                        ? "bg-gradient-to-r from-gray-600 to-gray-700 text-white shadow-lg"
-                        : "text-white/70 hover:text-white hover:bg-white/10"
-                    }`}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    {!isFromProduct && (
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-gray-500/20 to-gray-600/20"
-                        initial={{ x: "-100%" }}
-                        animate={{ x: "100%" }}
-                        transition={{
-                          duration: 1.5,
-                          repeat: Infinity,
-                          ease: "linear",
-                        }}
-                      />
-                    )}
-                    <Edit3 className="w-4 h-4 relative z-10" />
-                    <span className="relative z-10">Manual Entry</span>
-                  </motion.button>
-                  <motion.button
-                    type="button"
-                    onClick={() => handleModeToggle(true)}
-                    className={`flex-1 flex items-center justify-center space-x-2 px-4 py-3 rounded-lg transition-all duration-300 font-medium relative overflow-hidden ${
-                      isFromProduct
-                        ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg"
-                        : "text-white/70 hover:text-white hover:bg-white/10"
-                    }`}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    {isFromProduct && (
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20"
-                        initial={{ x: "-100%" }}
-                        animate={{ x: "100%" }}
-                        transition={{
-                          duration: 1.5,
-                          repeat: Infinity,
-                          ease: "linear",
-                        }}
-                      />
-                    )}
-                    <Package className="w-4 h-4 relative z-10" />
-                    <span className="relative z-10">From Product</span>
-                  </motion.button>
-                </div>
-
+                }}
+              />
+              <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
+                {/* Mode Toggle */}
                 <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.5, duration: 0.3 }}
-                  className="text-center mt-3"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4, duration: 0.3 }}
+                  className="relative"
                 >
-                  <p className="text-sm text-gray-400">
-                    {isFromProduct
-                      ? "Select a product to auto-fill amount and details"
-                      : "Manually enter transaction details"}
-                  </p>
-                </motion.div>
-              </motion.div>
-
-              {/* Product Selection */}
-              <AnimatePresence>
-                {isFromProduct && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0, y: -20 }}
-                    animate={{ opacity: 1, height: "auto", y: 0 }}
-                    exit={{ opacity: 0, height: 0, y: -20 }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                    className="space-y-3"
-                    ref={productDropdownRef}
-                  >
-                    <Label
-                      htmlFor="product"
-                      className="text-white/90 font-medium"
+                  <div className="flex space-x-1 bg-black/20 rounded-xl p-1 border border-white/10 backdrop-blur-sm">
+                    <motion.button
+                      type="button"
+                      onClick={() => handleModeToggle(false)}
+                      className={`flex-1 flex items-center justify-center space-x-2 px-4 py-3 rounded-lg transition-all duration-300 font-medium relative overflow-hidden ${
+                        !isFromProduct
+                          ? "bg-gradient-to-r from-gray-600 to-gray-700 text-white shadow-lg"
+                          : "text-white/70 hover:text-white hover:bg-white/10"
+                      }`}
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
                     >
-                      Select Product *
-                    </Label>
-                    <div className="relative">
-                      <motion.div
-                        whileFocus={{ scale: 1.02 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <Input
-                          ref={productInputRef}
-                          id="product"
-                          type="text"
-                          placeholder="Search for a product..."
-                          value={productSearch}
-                          onChange={(e) =>
-                            handleProductSearchChange(e.target.value)
-                          }
-                          onKeyDown={handleKeyDown}
-                          onFocus={() => setIsProductDropdownOpen(true)}
-                          className={`bg-black/20 border-white/20 text-white pr-10 placeholder-gray-400 focus:border-purple-500/50 transition-all duration-300 ${
-                            errors.product_id ? "border-red-500" : ""
-                          }`}
+                      {!isFromProduct && (
+                        <motion.div
+                          className="absolute inset-0 bg-gradient-to-r from-gray-500/20 to-gray-600/20"
+                          initial={{ x: "-100%" }}
+                          animate={{ x: "100%" }}
+                          transition={{
+                            duration: 1.5,
+                            repeat: Infinity,
+                            ease: "linear",
+                          }}
                         />
-                      </motion.div>
-                      <ChevronDownIcon className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                      )}
+                      <Edit3 className="w-4 h-4 relative z-10" />
+                      <span className="relative z-10">Manual Entry</span>
+                    </motion.button>
+                    <motion.button
+                      type="button"
+                      onClick={() => handleModeToggle(true)}
+                      className={`flex-1 flex items-center justify-center space-x-2 px-4 py-3 rounded-lg transition-all duration-300 font-medium relative overflow-hidden ${
+                        isFromProduct
+                          ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg"
+                          : "text-white/70 hover:text-white hover:bg-white/10"
+                      }`}
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      {isFromProduct && (
+                        <motion.div
+                          className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20"
+                          initial={{ x: "-100%" }}
+                          animate={{ x: "100%" }}
+                          transition={{
+                            duration: 1.5,
+                            repeat: Infinity,
+                            ease: "linear",
+                          }}
+                        />
+                      )}
+                      <Package className="w-4 h-4 relative z-10" />
+                      <span className="relative z-10">From Product</span>
+                    </motion.button>
+                  </div>
 
-                      <AnimatePresence>
-                        {isProductDropdownOpen &&
-                          filteredProducts.length > 0 && (
-                            <motion.div
-                              initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                              animate={{ opacity: 1, y: 0, scale: 1 }}
-                              exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                              transition={{ duration: 0.2 }}
-                              className="absolute z-50 w-full mt-2 bg-gray-800/95 backdrop-blur-xl border border-white/20 rounded-xl shadow-2xl max-h-48 overflow-y-auto"
-                            >
-                              {filteredProducts.map((product, index) => (
-                                <motion.div
-                                  key={product.id}
-                                  initial={{ opacity: 0, x: -20 }}
-                                  animate={{ opacity: 1, x: 0 }}
-                                  transition={{
-                                    delay: index * 0.05,
-                                    duration: 0.2,
-                                  }}
-                                  className={`px-4 py-3 cursor-pointer transition-all duration-200 ${
-                                    index === highlightedIndex
-                                      ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white"
-                                      : "hover:bg-white/10 text-gray-200"
-                                  } ${index === 0 ? "rounded-t-xl" : ""} ${
-                                    index === filteredProducts.length - 1
-                                      ? "rounded-b-xl"
-                                      : ""
-                                  }`}
-                                  onClick={() => handleProductSelect(product)}
-                                  whileHover={{ x: 4 }}
-                                >
-                                  <div className="flex items-center justify-between">
-                                    <div>
-                                      <p className="font-medium">
-                                        {product.name}
-                                      </p>
-                                      <p className="text-sm opacity-70">
-                                        {activeTab === "income"
-                                          ? "Price"
-                                          : "Cost"}
-                                        : Rp{" "}
-                                        {(activeTab === "income"
-                                          ? product.price
-                                          : product.cost
-                                        )?.toLocaleString("id-ID") || "0"}
-                                      </p>
-                                    </div>
-                                    {selectedProduct?.id === product.id && (
-                                      <motion.div
-                                        initial={{ scale: 0 }}
-                                        animate={{ scale: 1 }}
-                                        transition={{ duration: 0.2 }}
-                                      >
-                                        <CheckIcon className="w-4 h-4 text-green-400" />
-                                      </motion.div>
-                                    )}
-                                  </div>
-                                </motion.div>
-                              ))}
-                            </motion.div>
-                          )}
-                      </AnimatePresence>
-                    </div>
-                    {errors.product_id && (
-                      <motion.p
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="text-red-400 text-sm"
-                      >
-                        {errors.product_id}
-                      </motion.p>
-                    )}
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.5, duration: 0.3 }}
+                    className="text-center mt-3"
+                  >
+                    <p className="text-sm text-gray-400">
+                      {isFromProduct
+                        ? "Select a product to auto-fill amount and details"
+                        : "Manually enter transaction details"}
+                    </p>
                   </motion.div>
-                )}
-              </AnimatePresence>
-
-              {/* Form Fields */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.3 }}
-                className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-              >
-                {/* Name */}
-                <motion.div
-                  className="space-y-2"
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Label htmlFor="name" className="text-white/90 font-medium">
-                    {activeTab === "income" ? "Income" : "Expense"} Name *
-                  </Label>
-                  <Input
-                    id="name"
-                    value={formData.name}
-                    onChange={(e) => handleInputChange("name", e.target.value)}
-                    placeholder={`Enter ${activeTab} name`}
-                    className={`bg-black/20 border-white/20 text-white placeholder-gray-400 focus:border-purple-500/50 transition-all duration-300 ${
-                      errors.name ? "border-red-500" : ""
-                    }`}
-                  />
-                  <AnimatePresence>
-                    {errors.name && (
-                      <motion.p
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        className="text-red-400 text-sm"
-                      >
-                        {errors.name}
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
                 </motion.div>
 
-                {/* Amount */}
-                <motion.div
-                  className="space-y-2"
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Label
-                    htmlFor="amount"
-                    className="text-white/90 font-medium flex items-center"
-                  >
-                    Amount (IDR) *
-                    <AnimatePresence>
-                      {isAmountAutoFilled && (
+                {/* Product Selection */}
+                <AnimatePresence>
+                  {isFromProduct && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0, y: -20 }}
+                      animate={{ opacity: 1, height: "auto", y: 0 }}
+                      exit={{ opacity: 0, height: 0, y: -20 }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                      className="space-y-3"
+                      ref={productDropdownRef}
+                    >
+                      <Label
+                        htmlFor="product"
+                        className="text-white/90 font-medium"
+                      >
+                        Select Product *
+                      </Label>
+                      <div className="relative">
                         <motion.div
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.8 }}
-                          className="ml-2"
+                          whileFocus={{ scale: 1.02 }}
+                          transition={{ duration: 0.2 }}
                         >
-                          <Badge
-                            variant="secondary"
-                            className="text-xs bg-blue-500/20 text-blue-300 border-blue-500/30"
-                          >
-                            <Sparkles className="w-3 h-3 mr-1" />
-                            Auto-filled
-                          </Badge>
+                          <Input
+                            ref={productInputRef}
+                            id="product"
+                            type="text"
+                            placeholder="Search for a product..."
+                            value={productSearch}
+                            onChange={(e) =>
+                              handleProductSearchChange(e.target.value)
+                            }
+                            onKeyDown={handleKeyDown}
+                            onFocus={() => setIsProductDropdownOpen(true)}
+                            className={`bg-black/20 border-white/20 text-white pr-10 placeholder-gray-400 focus:border-purple-500/50 transition-all duration-300 ${
+                              errors.product_id ? "border-red-500" : ""
+                            }`}
+                          />
                         </motion.div>
+                        <ChevronDownIcon className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+
+                        <AnimatePresence>
+                          {isProductDropdownOpen &&
+                            filteredProducts.length > 0 && (
+                              <motion.div
+                                initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                                transition={{ duration: 0.2 }}
+                                className="absolute z-50 w-full mt-2 bg-gray-800/95 backdrop-blur-xl border border-white/20 rounded-xl shadow-2xl max-h-48 overflow-y-auto"
+                              >
+                                {filteredProducts.map((product, index) => (
+                                  <motion.div
+                                    key={product.id}
+                                    initial={{ opacity: 0, x: -20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{
+                                      delay: index * 0.05,
+                                      duration: 0.2,
+                                    }}
+                                    className={`px-4 py-3 cursor-pointer transition-all duration-200 ${
+                                      index === highlightedIndex
+                                        ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white"
+                                        : "hover:bg-white/10 text-gray-200"
+                                    } ${index === 0 ? "rounded-t-xl" : ""} ${
+                                      index === filteredProducts.length - 1
+                                        ? "rounded-b-xl"
+                                        : ""
+                                    }`}
+                                    onClick={() => handleProductSelect(product)}
+                                    whileHover={{ x: 4 }}
+                                  >
+                                    <div className="flex items-center justify-between">
+                                      <div>
+                                        <p className="font-medium">
+                                          {product.name}
+                                        </p>
+                                        <p className="text-sm opacity-70">
+                                          {activeTab === "income"
+                                            ? "Price"
+                                            : "Cost"}
+                                          : Rp{" "}
+                                          {(activeTab === "income"
+                                            ? product.price
+                                            : product.cost
+                                          )?.toLocaleString("id-ID") || "0"}
+                                        </p>
+                                      </div>
+                                      {selectedProduct?.id === product.id && (
+                                        <motion.div
+                                          initial={{ scale: 0 }}
+                                          animate={{ scale: 1 }}
+                                          transition={{ duration: 0.2 }}
+                                        >
+                                          <CheckIcon className="w-4 h-4 text-green-400" />
+                                        </motion.div>
+                                      )}
+                                    </div>
+                                  </motion.div>
+                                ))}
+                              </motion.div>
+                            )}
+                        </AnimatePresence>
+                      </div>
+                      {errors.product_id && (
+                        <motion.p
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="text-red-400 text-sm"
+                        >
+                          {errors.product_id}
+                        </motion.p>
+                      )}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Form Fields */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6, duration: 0.3 }}
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+                >
+                  {/* Name */}
+                  <motion.div
+                    className="space-y-2"
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Label htmlFor="name" className="text-white/90 font-medium">
+                      {activeTab === "income" ? "Income" : "Expense"} Name *
+                    </Label>
+                    <Input
+                      id="name"
+                      value={formData.name}
+                      onChange={(e) =>
+                        handleInputChange("name", e.target.value)
+                      }
+                      placeholder={`Enter ${activeTab} name`}
+                      className={`bg-black/20 border-white/20 text-white placeholder-gray-400 focus:border-purple-500/50 transition-all duration-300 ${
+                        errors.name ? "border-red-500" : ""
+                      }`}
+                    />
+                    <AnimatePresence>
+                      {errors.name && (
+                        <motion.p
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          className="text-red-400 text-sm"
+                        >
+                          {errors.name}
+                        </motion.p>
                       )}
                     </AnimatePresence>
-                  </Label>
-                  <Input
-                    id="amount"
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={formData.amount}
-                    onChange={(e) => handleAmountChange(e.target.value)}
-                    placeholder="0"
-                    className={`bg-black/20 border-white/20 text-white placeholder-gray-400 focus:border-purple-500/50 transition-all duration-300 ${
-                      errors.amount ? "border-red-500" : ""
-                    }`}
-                  />
-                  <AnimatePresence>
-                    {errors.amount && (
-                      <motion.p
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        className="text-red-400 text-sm"
-                      >
-                        {errors.amount}
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
+                  </motion.div>
+
+                  {/* Amount */}
+                  <motion.div
+                    className="space-y-2"
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Label
+                      htmlFor="amount"
+                      className="text-white/90 font-medium flex items-center"
+                    >
+                      Amount (IDR) *
+                      <AnimatePresence>
+                        {isAmountAutoFilled && (
+                          <motion.div
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.8 }}
+                            className="ml-2"
+                          >
+                            <Badge
+                              variant="secondary"
+                              className="text-xs bg-blue-500/20 text-blue-300 border-blue-500/30"
+                            >
+                              <Sparkles className="w-3 h-3 mr-1" />
+                              Auto-filled
+                            </Badge>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </Label>
+                    <Input
+                      id="amount"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      value={formData.amount}
+                      onChange={(e) => handleAmountChange(e.target.value)}
+                      placeholder="0"
+                      className={`bg-black/20 border-white/20 text-white placeholder-gray-400 focus:border-purple-500/50 transition-all duration-300 ${
+                        errors.amount ? "border-red-500" : ""
+                      }`}
+                    />
+                    <AnimatePresence>
+                      {errors.amount && (
+                        <motion.p
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          className="text-red-400 text-sm"
+                        >
+                          {errors.amount}
+                        </motion.p>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
                 </motion.div>
-              </motion.div>
 
-              {/* Description */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7, duration: 0.3 }}
-                className="space-y-2"
-                whileHover={{ scale: 1.01 }}
-              >
-                <Label
-                  htmlFor="description"
-                  className="text-white/90 font-medium"
-                >
-                  Description
-                </Label>
-                <Textarea
-                  id="description"
-                  value={formData.description}
-                  onChange={(e) =>
-                    setFormData({ ...formData, description: e.target.value })
-                  }
-                  placeholder="Add description (optional)"
-                  className="bg-black/20 border-white/20 text-white placeholder-gray-400 focus:border-purple-500/50 resize-none transition-all duration-300"
-                  rows={3}
-                />
-              </motion.div>
-
-              {/* Category and Date */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8, duration: 0.3 }}
-                className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-              >
-                {/* Category */}
+                {/* Description */}
                 <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.7, duration: 0.3 }}
                   className="space-y-2"
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.2 }}
+                  whileHover={{ scale: 1.01 }}
                 >
                   <Label
-                    htmlFor="category"
+                    htmlFor="description"
                     className="text-white/90 font-medium"
                   >
-                    Category *
+                    Description
                   </Label>
-                  <Select
+                  <Textarea
+                    id="description"
+                    value={formData.description}
+                    onChange={(e) =>
+                      setFormData({ ...formData, description: e.target.value })
+                    }
+                    placeholder="Add description (optional)"
+                    className="bg-black/20 border-white/20 text-white placeholder-gray-400 focus:border-purple-500/50 resize-none transition-all duration-300"
+                    rows={3}
+                  />
+                </motion.div>
+
+                {/* Category and Date */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.8, duration: 0.3 }}
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+                >
+                  {/* Category */}
+                  <motion.div
+                    className="space-y-2"
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Label
+                      htmlFor="category"
+                      className="text-white/90 font-medium"
+                    >
+                      Category *
+                    </Label>
+                    <CategoryCombobox
+                      categories={categories}
+                      onRefresh={fetchAll}
+                      activeTab={activeTab}
+                      value={formData.category_id}
+                      onChange={(val) => handleInputChange("category_id", val)}
+                    />
+                    {/* <Select
                     value={formData.category_id}
                     onValueChange={(value) =>
                       handleInputChange("category_id", value)
@@ -782,160 +795,165 @@ export default function AddEditDialog({
                           {category.name}
                         </SelectItem>
                       ))}
+                      
                     </SelectContent>
-                  </Select>
-                  <AnimatePresence>
-                    {errors.category_id && (
-                      <motion.p
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        className="text-red-400 text-sm"
-                      >
-                        {errors.category_id}
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-
-                {/* Date */}
-                <motion.div
-                  className="space-y-2"
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Label htmlFor="date" className="text-white/90 font-medium">
-                    Date *
-                  </Label>
-                  <Input
-                    id="date"
-                    type="date"
-                    value={formData.date}
-                    onChange={(e) => handleInputChange("date", e.target.value)}
-                    className={`bg-black/20 border-white/20 text-white focus:border-purple-500/50 transition-all duration-300 ${
-                      errors.date ? "border-red-500" : ""
-                    }`}
-                  />
-                  <AnimatePresence>
-                    {errors.date && (
-                      <motion.p
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        className="text-red-400 text-sm"
-                      >
-                        {errors.date}
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.9, duration: 0.3 }}
-              >
-                <Card className="bg-black/20 border-white/10 backdrop-blur-sm">
-                  <CardContent className="p-4">
-                    <div className="flex items-start space-x-3">
-                      <motion.div
-                        animate={{ rotate: [0, 10, -10, 0] }}
-                        transition={{
-                          duration: 2,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                      >
-                        <Info className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
-                      </motion.div>
-                      <div className="text-sm text-gray-300">
-                        <p className="font-medium text-white mb-1">Tips:</p>
-                        <ul className="space-y-1 list-disc list-inside">
-                          <li>
-                            Use &quot;From Product&quot; mode to automatically
-                            fill amount and details
-                          </li>
-                          <li>
-                            Manual entry gives you full control over all fields
-                          </li>
-                          <li>
-                            Product-based entries help track product
-                            profitability
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.0, duration: 0.3 }}
-                className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-white/10"
-              >
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="flex-1"
-                >
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={handleClose}
-                    className="w-full bg-white/10 border-white/30 text-white hover:bg-white/20 transition-all duration-300"
-                    disabled={loading}
-                  >
-                    <X className="w-4 h-4 mr-2" />
-                    Cancel
-                  </Button>
-                </motion.div>
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="flex-1"
-                >
-                  <Button
-                    type="submit"
-                    className={`w-full ${
-                      activeTab === "income"
-                        ? "bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
-                        : "bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700"
-                    } text-white font-semibold shadow-lg transition-all duration-300`}
-                    disabled={loading}
-                  >
-                    <AnimatePresence mode="wait">
-                      {loading ? (
-                        <motion.div
-                          key="loading"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          className="flex items-center"
+                  </Select> */}
+                    <AnimatePresence>
+                      {errors.category_id && (
+                        <motion.p
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          className="text-red-400 text-sm"
                         >
-                          <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
-                          Saving...
-                        </motion.div>
-                      ) : (
-                        <motion.div
-                          key="text"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          className="flex items-center"
-                        >
-                          <Save className="w-4 h-4 mr-2" />
-                          {editingItem ? "Update" : "Save"}{" "}
-                          {activeTab === "income" ? "Income" : "Expense"}
-                        </motion.div>
+                          {errors.category_id}
+                        </motion.p>
                       )}
                     </AnimatePresence>
-                  </Button>
+                  </motion.div>
+
+                  {/* Date */}
+                  <motion.div
+                    className="space-y-2"
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Label htmlFor="date" className="text-white/90 font-medium">
+                      Date *
+                    </Label>
+                    <Input
+                      id="date"
+                      type="date"
+                      value={formData.date}
+                      onChange={(e) =>
+                        handleInputChange("date", e.target.value)
+                      }
+                      className={`bg-black/20 border-white/20 text-white focus:border-purple-500/50 transition-all duration-300 ${
+                        errors.date ? "border-red-500" : ""
+                      }`}
+                    />
+                    <AnimatePresence>
+                      {errors.date && (
+                        <motion.p
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          className="text-red-400 text-sm"
+                        >
+                          {errors.date}
+                        </motion.p>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
                 </motion.div>
-              </motion.div>
-            </form>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.9, duration: 0.3 }}
+                >
+                  <Card className="bg-black/20 border-white/10 backdrop-blur-sm">
+                    <CardContent className="p-4">
+                      <div className="flex items-start space-x-3">
+                        <motion.div
+                          animate={{ rotate: [0, 10, -10, 0] }}
+                          transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                          }}
+                        >
+                          <Info className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
+                        </motion.div>
+                        <div className="text-sm text-gray-300">
+                          <p className="font-medium text-white mb-1">Tips:</p>
+                          <ul className="space-y-1 list-disc list-inside">
+                            <li>
+                              Use &quot;From Product&quot; mode to automatically
+                              fill amount and details
+                            </li>
+                            <li>
+                              Manual entry gives you full control over all
+                              fields
+                            </li>
+                            <li>
+                              Product-based entries help track product
+                              profitability
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.0, duration: 0.3 }}
+                  className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-white/10"
+                >
+                  <motion.div
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="flex-1"
+                  >
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={handleClose}
+                      className="w-full bg-white/10 border-white/30 text-white hover:bg-white/20 transition-all duration-300"
+                      disabled={loading}
+                    >
+                      <X className="w-4 h-4 mr-2" />
+                      Cancel
+                    </Button>
+                  </motion.div>
+                  <motion.div
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="flex-1"
+                  >
+                    <Button
+                      type="submit"
+                      className={`w-full ${
+                        activeTab === "income"
+                          ? "bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
+                          : "bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700"
+                      } text-white font-semibold shadow-lg transition-all duration-300`}
+                      disabled={loading}
+                    >
+                      <AnimatePresence mode="wait">
+                        {loading ? (
+                          <motion.div
+                            key="loading"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="flex items-center"
+                          >
+                            <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
+                            Saving...
+                          </motion.div>
+                        ) : (
+                          <motion.div
+                            key="text"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="flex items-center"
+                          >
+                            <Save className="w-4 h-4 mr-2" />
+                            {editingItem ? "Update" : "Save"}{" "}
+                            {activeTab === "income" ? "Income" : "Expense"}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </Button>
+                  </motion.div>
+                </motion.div>
+              </form>
+            </div>
           </div>
         </motion.div>
       </DialogContent>
