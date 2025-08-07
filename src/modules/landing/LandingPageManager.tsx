@@ -11,7 +11,7 @@ import FooterSection from "./components/FooterSection";
 
 const LandingPage: React.FC = () => {
   return (
-    <div className="relative min-h-screen overflow-auto cosmic-scrollbar">
+    <div className="relative min-h-screen overflow-hidden cosmic-scrollbar">
       <CosmicBackground />
 
       <div className="relative z-20">

@@ -221,7 +221,7 @@ const ProblemSolutionSection: React.FC = () => {
   return (
     <section
       id="solusi"
-      className="relative py-20 bg-gradient-to-b from-[#1E003E] via-[#08010D]/80 to-transparent overflow-hidden"
+      className="relative py-10 bg-gradient-to-b from-[#1E003E] via-[#08010D]/80 to-transparent overflow-hidden"
     >
       {/* Background Effects selaras dengan hero dan about - optimized for mobile */}
       <div className="absolute inset-0">

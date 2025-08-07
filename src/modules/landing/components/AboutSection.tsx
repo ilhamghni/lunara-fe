@@ -98,7 +98,7 @@ const AboutSection: React.FC = () => {
               viewport={{ once: true }}
               className="relative"
             >
-              {/* Moon gradient - proper circular shape - 50% larger */}
+              {/* Moon gradient - proper circular shaper */}
               <div className="w-[576px] h-[576px] sm:w-[750px] sm:h-[750px] lg:w-[900px] lg:h-[900px] bg-gradient-to-b from-[#FF4FD8]/30 via-[#2E4A9E]/40 to-[#1E003E]/60 rounded-full blur-sm"></div>
               <div className="absolute top-2 left-2 right-2 bottom-2 bg-gradient-to-b from-[#FF4FD8]/40 via-[#2E4A9E]/50 to-[#1E003E]/70 rounded-full"></div>
 
