@@ -9,7 +9,7 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Bell, Target, Zap, MoveUp } from "lucide-react";
+import { Bell, Target, Zap, MoveUp, TrendingUp, CheckCircle, Plus, Lightbulb, Circle } from "lucide-react";
 import { toast } from "sonner";
 
 // Components
@@ -105,6 +105,56 @@ export default function DashboardManager() {
   const { transactionData, financialSummary, unreadProfits, loading, error } =
     dashboardState;
 
+  // Monthly income target progress
+  const monthlyTarget = 15000000; // Rp 15,000,000
+  const currentIncome = financialSummary.totalIncome || 8500000; // Current or fallback Rp 8,500,000
+  const progressPercentage = Math.min(
+    (currentIncome / monthlyTarget) * 100,
+    100
+  );
+  const remainingAmount = monthlyTarget - currentIncome;
+  const daysLeft =
+    new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate() -
+    new Date().getDate();
+
+  // Activities state management
+  const [activities, setActivities] = useState([
+    { id: 1, title: "Tambah stok Rinse 50 unit", completed: true, category: "inventory" },
+    { id: 2, title: "Kurangi stok Mie Enak 30 unit", completed: false, category: "inventory" },
+    { id: 3, title: "Update harga jual Kopi Susu naik 5%", completed: false, category: "pricing" },
+    { id: 4, title: "Bayar supplier Rinse Rp2.500.000", completed: true, category: "payment" },
+    { id: 5, title: "Restock produk Teh Botol 100 unit", completed: false, category: "inventory" },
+    { id: 6, title: "Analisis penjualan Mie Enak bulan ini", completed: false, category: "analytics" }
+  ]);
+
+  const [suggestions, setSuggestions] = useState([
+    { id: 7, title: "Naikkan stok Rinse jadi 200 unit", category: "inventory", priority: "tinggi", reason: "Penjualan Rinse naik 35% bulan ini, stok sering habis" },
+    { id: 8, title: "Turunkan order Mie Enak jadi 50 unit", category: "inventory", priority: "tinggi", reason: "Mie Enak slow moving, masih ada 120 unit di gudang" },
+    { id: 9, title: "Promo bundling Rinse + Kopi Susu", category: "promotion", priority: "sedang", reason: "Dua produk ini laris, bisa cross-sell" },
+    { id: 10, title: "Cari supplier Mie Enak yang lebih murah", category: "procurement", priority: "sedang", reason: "Margin Mie Enak tipis, perlu supplier alternatif" },
+    { id: 11, title: "Discontinue varian Mie Enak pedas", category: "inventory", priority: "rendah", reason: "Varian pedas hanya terjual 5 unit/bulan" },
+    { id: 12, title: "Tambah display Rinse di area kasir", category: "merchandising", priority: "sedang", reason: "Impulse buying bisa naik dengan display yang baik" }
+  ]);
+
+  const toggleActivity = (id: number) => {
+    setActivities(prev => prev.map(activity => 
+      activity.id === id ? { ...activity, completed: !activity.completed } : activity
+    ));
+    toast.success("Aktivitas diupdate!");
+  };
+
+  const addActivityFromSuggestion = (suggestion: typeof suggestions[0]) => {
+    const newActivity = {
+      id: Date.now(),
+      title: suggestion.title,
+      completed: false,
+      category: suggestion.category
+    };
+    setActivities(prev => [...prev, newActivity]);
+    setSuggestions(prev => prev.filter(s => s.id !== suggestion.id));
+    toast.success("Aktivitas ditambahkan ke daftar!");
+  };
+
   return (
     <div className="pl-10">
       <div className="p-4 flex flex-col space-y-4 w-full">
@@ -149,6 +199,242 @@ export default function DashboardManager() {
             </DropdownMenuContent>
           </DropdownMenu>
         </motion.div>
+
+        {/* Monthly Target Progress */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="bg-gradient-to-r from-slate-800/50 to-slate-700/50 backdrop-blur-xl border border-slate-600/30 rounded-xl p-6"
+        >
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center space-x-3">
+              <div className="p-2 bg-blue-500/20 rounded-lg">
+                <TrendingUp className="w-5 h-5 text-blue-400" />
+              </div>
+              <div>
+                <h3 className="text-white font-semibold text-lg">
+                  Target Bulanan
+                </h3>
+                <p className="text-gray-400 text-sm">
+                  Progress pendapatan bulan ini
+                </p>
+              </div>
+            </div>
+            <div className="text-right">
+              <p className="text-2xl font-bold text-white">
+                {formatCurrency(currentIncome)}
+              </p>
+              <p className="text-gray-400 text-sm">
+                dari {formatCurrency(monthlyTarget)}
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            {/* Progress Bar */}
+            <div className="relative">
+              <div className="w-full bg-slate-700/50 rounded-full h-3 overflow-hidden">
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: `${progressPercentage}%` }}
+                  transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
+                  className={`h-full rounded-full bg-gradient-to-r ${
+                    progressPercentage >= 100
+                      ? "from-green-500 to-emerald-500"
+                      : progressPercentage >= 75
+                      ? "from-blue-500 to-cyan-500"
+                      : progressPercentage >= 50
+                      ? "from-yellow-500 to-orange-500"
+                      : "from-red-500 to-rose-500"
+                  } shadow-lg`}
+                >
+                  <div className="h-full bg-gradient-to-r from-white/20 to-transparent rounded-full"></div>
+                </motion.div>
+              </div>
+            </div>
+
+            {/* Statistics Row */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-4">
+                <div className="text-center">
+                  <p
+                    className={`text-lg font-bold ${
+                      progressPercentage >= 100
+                        ? "text-green-400"
+                        : progressPercentage >= 75
+                        ? "text-blue-400"
+                        : progressPercentage >= 50
+                        ? "text-yellow-400"
+                        : "text-red-400"
+                    }`}
+                  >
+                    {progressPercentage.toFixed(1)}%
+                  </p>
+                  <p className="text-xs text-gray-400">Tercapai</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-lg font-bold text-gray-300">
+                    {remainingAmount > 0
+                      ? formatCurrency(remainingAmount)
+                      : "Selesai!"}
+                  </p>
+                  <p className="text-xs text-gray-400">
+                    {remainingAmount > 0 ? "Tersisa" : "Target tercapai"}
+                  </p>
+                </div>
+                <div className="text-center">
+                  <p className="text-lg font-bold text-gray-300">{daysLeft}</p>
+                  <p className="text-xs text-gray-400">Hari lagi</p>
+                </div>
+              </div>
+
+              {/* Motivational Badge */}
+              <div
+                className={`px-3 py-1 rounded-full text-xs font-medium ${
+                  progressPercentage >= 100
+                    ? "bg-green-500/20 text-green-400"
+                    : progressPercentage >= 75
+                    ? "bg-blue-500/20 text-blue-400"
+                    : progressPercentage >= 50
+                    ? "bg-yellow-500/20 text-yellow-400"
+                    : "bg-red-500/20 text-red-400"
+                }`}
+              >
+                {progressPercentage >= 100
+                  ? "🎉 Target Tercapai!"
+                  : progressPercentage >= 75
+                  ? "💪 Hampir Sampai!"
+                  : progressPercentage >= 50
+                  ? "🚀 Setengah Jalan!"
+                  : "⚡ Semangat Terus!"}
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Activities Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* Activities Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="bg-gradient-to-r from-slate-800/50 to-slate-700/50 backdrop-blur-xl border border-slate-600/30 rounded-lg p-4"
+          >
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center space-x-2">
+                <div className="p-1.5 bg-green-500/20 rounded-md">
+                  <CheckCircle className="w-4 h-4 text-green-400" />
+                </div>
+                <div>
+                  <h3 className="text-white font-medium text-base">Aktivitas Keuangan</h3>
+                  <p className="text-gray-400 text-xs">Daftar aktivitas dan progress kamu</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <p className="text-sm text-gray-400">
+                  {activities.filter(a => a.completed).length}/{activities.length}
+                </p>
+                <p className="text-xs text-gray-500">Selesai</p>
+              </div>
+            </div>
+
+            <div className="space-y-2 max-h-40 overflow-y-auto">
+              {activities.map((activity, index) => (
+                <motion.div
+                  key={activity.id}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 + (index * 0.05) }}
+                  className="flex items-center space-x-2 p-2 rounded-md bg-slate-700/30 hover:bg-slate-600/30 transition-colors cursor-pointer"
+                  onClick={() => toggleActivity(activity.id)}
+                >
+                  <button className="flex-shrink-0">
+                    {activity.completed ? (
+                      <CheckCircle className="w-4 h-4 text-green-400" />
+                    ) : (
+                      <Circle className="w-4 h-4 text-gray-400 hover:text-green-400 transition-colors" />
+                    )}
+                  </button>
+                  <div className="flex-1 min-w-0">
+                    <p className={`text-xs font-medium transition-colors ${
+                      activity.completed ? 'text-gray-400 line-through' : 'text-white'
+                    }`}>
+                      {activity.title}
+                    </p>
+                    <p className="text-xs text-gray-500 capitalize">{activity.category}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Activity Suggestions Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="bg-gradient-to-r from-slate-800/50 to-slate-700/50 backdrop-blur-xl border border-slate-600/30 rounded-lg p-4"
+          >
+            <div className="flex items-center space-x-2 mb-2">
+              <div className="p-1.5 bg-yellow-500/20 rounded-md">
+                <Lightbulb className="w-4 h-4 text-yellow-400" />
+              </div>
+              <div>
+                <h3 className="text-white font-medium text-base">Saran Aktivitas</h3>
+              </div>
+            </div>
+            <p className="text-gray-400 text-xs mb-3">
+              Aktivitas diperbarui berdasarkan kondisi keuangan terbaru
+            </p>
+
+            <div className="space-y-2 max-h-48 overflow-y-auto">
+              {suggestions.slice(0, 3).map((suggestion, index) => (
+                <motion.div
+                  key={suggestion.id}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.4 + (index * 0.05) }}
+                  className="p-3 rounded-md bg-slate-700/30 hover:bg-slate-600/30 transition-colors"
+                >
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center space-x-2 mb-1">
+                        <p className="text-white font-medium text-xs truncate">{suggestion.title}</p>
+                        <span className={`px-1.5 py-0.5 rounded-full text-xs font-medium flex-shrink-0 ${
+                          suggestion.priority === 'tinggi' 
+                            ? 'bg-red-500/20 text-red-400' 
+                            : suggestion.priority === 'sedang'
+                            ? 'bg-yellow-500/20 text-yellow-400'
+                            : 'bg-green-500/20 text-green-400'
+                        }`}>
+                          {suggestion.priority}
+                        </span>
+                      </div>
+                      <p className="text-xs text-gray-400 mb-1 line-clamp-1">{suggestion.reason}</p>
+                      <p className="text-xs text-gray-500 capitalize">{suggestion.category}</p>
+                    </div>
+                    <button
+                      onClick={() => addActivityFromSuggestion(suggestion)}
+                      className="flex-shrink-0 p-1.5 ml-2 rounded-md bg-blue-500/20 hover:bg-blue-500/30 transition-colors group"
+                      title="Tambah ke aktivitas"
+                    >
+                      <Plus className="w-3 h-3 text-blue-400 group-hover:text-blue-300" />
+                    </button>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {suggestions.length === 0 && (
+              <div className="text-center py-4">
+                <Lightbulb className="w-6 h-6 text-gray-400 mx-auto mb-1 opacity-50" />
+                <p className="text-gray-400 text-xs">Tidak ada saran aktivitas saat ini</p>
+              </div>
+            )}
+          </motion.div>
+        </div>
 
         {/* Search Bar */}
         <motion.div

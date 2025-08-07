@@ -5,13 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import {
-  Search,
-  Filter,
-  TrendingUp,
-  Eye,
-  Banknote,
-} from "lucide-react";
+import { Search, Filter, TrendingUp, Eye, Banknote } from "lucide-react";
 import { useState, useMemo } from "react";
 import { Profit } from "../types";
 import ProfitCard from "./ProfitCard";
@@ -29,6 +23,8 @@ export default function ProfitList({
   onMarkAsSeen,
   loading,
 }: ProfitListProps) {
+  // Original implementation commented out - replaced with check-in cards
+  /*
   const [searchQuery, setSearchQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const [showUnseenOnly, setShowUnseenOnly] = useState(false);
@@ -53,6 +49,7 @@ export default function ProfitList({
     .filter((p) => p.amount < 0)
     .reduce((sum, p) => sum + Math.abs(p.amount), 0);
   const unseenCount = profits.filter((p) => !p.is_seen).length;
+  */
 
   if (loading) {
     return (
@@ -63,15 +60,126 @@ export default function ProfitList({
           className="text-center py-12"
         >
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
-          <p className="text-white/60">Loading profit data...</p>
+          <p className="text-white/60">Loading check-in data...</p>
         </motion.div>
       </div>
     );
   }
 
+  // New check-in cards implementation
+  const checkInData = [
+    {
+      id: 1,
+      type: "harian",
+      title: "Notifikasi harian",
+      description:
+        "Waduh hari ini minus Rp75.000. besok lebih hati-hati ya biar tabunganmu tetap aman.",
+      amount: -75000,
+      date: "Hari ini",
+      bgGradient: "from-red-500/10 to-rose-500/10",
+      borderColor: "border-red-500/20",
+      iconColor: "text-red-400",
+    },
+    {
+      id: 2,
+      type: "mingguan",
+      title: "Notifikasi mingguan",
+      description:
+        "Keren! Net worth kamu naik Rp500.000 minggu ini, 5% lebih dekat ke target. Kamu cuma keluar Rp89.000 buat kebutuhan pokok, mantap banget!",
+      amount: 500000,
+      date: "29 Des - 4 Jan",
+      bgGradient: "from-green-500/10 to-emerald-500/10",
+      borderColor: "border-green-500/20",
+      iconColor: "text-green-400",
+    },
+    {
+      id: 3,
+      type: "bulanan",
+      title: "Notifikasi bulanan",
+      description:
+        "Waduh, bulan ini agak berat ya. Net worth turun Rp300.000 karena ada pengeluaran mendadak. Tapi tenang, bulan depan pasti bisa bounce back!",
+      amount: -300000,
+      date: "Januari 2025",
+      bgGradient: "from-orange-500/10 to-red-500/10",
+      borderColor: "border-orange-500/20",
+      iconColor: "text-orange-400",
+    },
+  ];
+
   return (
     <div className="space-y-6">
-      {/* Summary Stats */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-6"
+      >
+        <h2 className="text-2xl font-bold text-white mb-2">
+          Pahami kebiasaan kamu!
+        </h2>
+        <p className="text-gray-400">
+          Pantau progress keuangan kamu dengan melihat notifikasi
+        </p>
+      </motion.div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {checkInData.map((checkIn, index) => (
+          <motion.div
+            key={checkIn.id}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1 }}
+          >
+            <Card
+              className={`bg-gradient-to-br ${checkIn.bgGradient} ${checkIn.borderColor} hover:scale-105 transition-transform duration-200 cursor-pointer h-full`}
+            >
+              <CardContent className="p-6">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-2">
+                      <TrendingUp className={`w-5 h-5 ${checkIn.iconColor}`} />
+                      <span className="text-sm text-gray-400 font-medium">
+                        {checkIn.date}
+                      </span>
+                    </div>
+                    <h3 className="text-white font-semibold text-lg mb-3">
+                      {checkIn.title}
+                    </h3>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-xs text-gray-400 uppercase tracking-wide">
+                      Progress
+                    </span>
+                  </div>
+                </div>
+
+                <p className="text-gray-300 text-sm leading-relaxed mb-4">
+                  {checkIn.description}
+                </p>
+
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div
+                      className={`w-2 h-2 rounded-full ${checkIn.iconColor.replace(
+                        "text-",
+                        "bg-"
+                      )}`}
+                    ></div>
+                    <span className="text-xs text-gray-400">Progress</span>
+                  </div>
+                  <div className={`text-lg font-bold ${checkIn.iconColor}`}>
+                    {checkIn.amount >= 0 ? "+" : ""}Rp
+                    {Math.abs(checkIn.amount).toLocaleString()}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+
+    /* Original implementation commented out:
+    <div className="space-y-6">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -138,7 +246,6 @@ export default function ProfitList({
         </Card>
       </motion.div>
 
-      {/* Filters */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -203,7 +310,6 @@ export default function ProfitList({
         </div>
       </motion.div>
 
-      {/* Profit List */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -246,5 +352,6 @@ export default function ProfitList({
         )}
       </motion.div>
     </div>
+    */
   );
 }
