@@ -1,5 +1,5 @@
-import AskAtosManager from "@/modules/ask-nara/AskNaraManager";
+import AskNaraManager from "@/modules/ask-nara/AskNaraManager";
 
 export default function ProductPage() {
-  return <AskAtosManager />;
+  return <AskNaraManager />;
 }

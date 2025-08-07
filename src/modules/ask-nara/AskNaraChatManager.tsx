@@ -210,7 +210,7 @@ const ErrorMessage = ({
   </motion.div>
 );
 
-export default function AskAtosChatManager() {
+export default function AskNaraChatManager() {
   const params = useParams();
   const router = useRouter();
   const chatId = parseInt(params.id as string);

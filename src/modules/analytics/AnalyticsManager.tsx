@@ -176,7 +176,7 @@ const SalesAnalytics = () => {
 
           <p className="text-white mt-3 text-sm md:text-base">
             Tanyakan tentang performa produk atau tren penjualan, semua
-            dijelaskan oleh Atos AI.
+            dijelaskan oleh AI.
           </p>
           <form onSubmit={handleSubmit} className="relative mt-2">
             <Sparkles className="absolute left-3 top-1/2 -translate-y-1/2 text-white w-4 h-4 md:w-5 md:h-5 z-10" />

@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from "react";
 import {
   Bot,
-  TrendingUp,
   Wallet,
   BarChart3,
   Package,
@@ -25,11 +24,11 @@ const items = [
     url: "/analytics",
     icon: BarChart3,
   },
-  {
-    title: "Strategi Finansial",
-    url: "/strategic-finance",
-    icon: TrendingUp,
-  },
+  // {
+  //   title: "Strategi Finansial",
+  //   url: "/strategic-finance",
+  //   icon: TrendingUp,
+  // },
   {
     title: "Laporan Finansial",
     url: "/financial-report",

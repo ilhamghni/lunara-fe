@@ -1,5 +1,5 @@
-import AskAtosChatManager from "@/modules/ask-nara/AskNaraChatManager";
+import AskNaraChatManager from "@/modules/ask-nara/AskNaraChatManager";
 
 export default function ChatDetailPage() {
-  return <AskAtosChatManager />;
+  return <AskNaraChatManager />;
 }

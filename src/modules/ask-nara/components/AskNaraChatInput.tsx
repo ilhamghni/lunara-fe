@@ -8,11 +8,7 @@ import { Sparkles, Send, CheckCircle } from "lucide-react";
 import { createChat } from "../api/ask-nara.api";
 import { ChatHistoryItem } from "../types";
 
-interface AskAtosChatInputProps {
-  onNewChat?: () => void;
-}
-
-export default function AskAtosChatInput({ onNewChat }: AskAtosChatInputProps) {
+export default function AskNaraChatInput() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -43,12 +39,11 @@ Nara:`;
 
       setSuccess(true);
       setInput("");
-      onNewChat?.();
 
-      // Small delay to show success animation before navigation
+      console.log("Chat created successfully with ID:", chat.id);
       setTimeout(() => {
         router.push(`/ask-nara/chat/${chat.id}`);
-      }, 500);
+      }, 200);
     } catch (err) {
       console.error("Gagal mengirim pesan:", err);
       alert("Gagal mengirim pesan");
@@ -79,6 +74,16 @@ Nara:`;
           <span className="text-white/80 font-medium text-sm sm:text-base">
             Tanya Nara tentang keuangan apa saja
           </span>
+        </motion.div>
+
+        <motion.div className="absolute top-0 right-4 sm:right-0">
+          <Button
+            variant="ghost"
+            className="bg-white/10 backdrop-blur-xl border border-white/20 text-white/75 hover:bg-white/20 transition-all duration-200 text-sm py-0"
+            onClick={() => router.push("/ask-nara/history")}
+          >
+            Riwayat Chat
+          </Button>
         </motion.div>
 
         <motion.div

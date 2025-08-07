@@ -27,7 +27,7 @@ import {
 import { toast } from "sonner";
 import { Chat } from "./types";
 
-export default function AskAtosHistoryManager() {
+export default function AskNaraHistoryManager() {
   const [chats, setChats] = useState<Chat[]>([]);
   const [filteredChats, setFilteredChats] = useState<Chat[]>([]);
   const [loading, setLoading] = useState(true);
@@ -226,7 +226,7 @@ export default function AskAtosHistoryManager() {
             </motion.button>
             <div>
               <h1 className="text-3xl font-bold text-white">Chat History</h1>
-              <p className="text-white/70">All your conversations with Atos</p>
+              <p className="text-white/70">All your conversations with Nara</p>
             </div>
           </div>
         </motion.div>
