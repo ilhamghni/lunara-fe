@@ -27,12 +27,12 @@ const HeroSection: React.FC = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-20 pb-0 overflow-hidden">
       {/* Content - Very high z-index to be above moon */}
-      <div className="relative z-[100] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-[100] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="space-y-8 relative z-[101]"
+          className="space-y-8 relative z-[101] w-full"
         >
           {/* Badge */}
           <motion.div
@@ -419,12 +419,12 @@ const HeroSection: React.FC = () => {
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-[#FF4FD8]/10 rounded-full"
+              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[min(600px,90vw)] h-[min(600px,90vw)] border border-[#FF4FD8]/10 rounded-full"
             />
             <motion.div
               animate={{ rotate: -360 }}
               transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-[#2E4A9E]/10 rounded-full"
+              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[min(800px,95vw)] h-[min(800px,95vw)] border border-[#2E4A9E]/10 rounded-full"
             />
           </>
         )}

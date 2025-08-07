@@ -79,9 +79,9 @@ const AboutSection: React.FC = () => {
   return (
     <section
       id="tentang"
-      className="relative py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent via-[#08010D]/50 to-[#1E003E]"
+      className="relative py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent via-[#08010D]/50 to-[#1E003E] overflow-x-hidden w-full max-w-full"
     >
-      <div className="relative z-20 max-w-7xl mx-auto pt-1">
+      <div className="relative z-20 max-w-7xl mx-auto pt-1 w-full overflow-x-hidden">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -90,16 +90,20 @@ const AboutSection: React.FC = () => {
           className="text-center space-y-16"
         >
           {/* Moon Transition - Behind the text */}
-          <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-64 z-0">
+          <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-64 z-0 overflow-hidden w-full max-w-screen">
             <motion.div
               initial={{ y: 50, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 1.2, ease: "easeOut" }}
               viewport={{ once: true }}
-              className="relative"
+              className="relative mx-auto"
+              style={{
+                width: `min(576px, 80vw)`,
+                height: `min(576px, 80vw)`,
+              }}
             >
-              {/* Moon gradient - proper circular shape - 50% larger */}
-              <div className="w-[576px] h-[576px] sm:w-[750px] sm:h-[750px] lg:w-[900px] lg:h-[900px] bg-gradient-to-b from-[#FF4FD8]/30 via-[#2E4A9E]/40 to-[#1E003E]/60 rounded-full blur-sm"></div>
+              {/* Moon gradient - responsive size */}
+              <div className="w-[min(576px,80vw)] h-[min(576px,80vw)] sm:w-[min(750px,75vw)] sm:h-[min(750px,75vw)] lg:w-[min(900px,70vw)] lg:h-[min(900px,70vw)] bg-gradient-to-b from-[#FF4FD8]/30 via-[#2E4A9E]/40 to-[#1E003E]/60 rounded-full blur-sm"></div>
               <div className="absolute top-2 left-2 right-2 bottom-2 bg-gradient-to-b from-[#FF4FD8]/40 via-[#2E4A9E]/50 to-[#1E003E]/70 rounded-full"></div>
 
               {/* Moon surface details */}
@@ -145,19 +149,31 @@ const AboutSection: React.FC = () => {
               ))}
 
               {/* Floating stardust around the moon */}
-              {[...Array(30)].map((_, i) => (
+              {[...Array(isMobile ? 15 : 30)].map((_, i) => (
                 <motion.div
                   key={`stardust-${i}`}
                   className="absolute w-1 h-1 bg-[#EDEDF5] rounded-full"
                   style={{
-                    left: `${Math.random() * 100}%`,
-                    top: `${Math.random() * 100}%`,
+                    left: `${Math.max(
+                      10,
+                      Math.min(90, Math.random() * 80 + 10)
+                    )}%`,
+                    top: `${Math.max(
+                      10,
+                      Math.min(90, Math.random() * 80 + 10)
+                    )}%`,
                   }}
-                  animate={{
-                    y: [0, -20, 0],
-                    opacity: [0, 1, 0],
-                    scale: [0, 1, 0],
-                  }}
+                  animate={
+                    isMobile
+                      ? {
+                          opacity: [0, 0.5, 0],
+                        }
+                      : {
+                          y: [0, -20, 0],
+                          opacity: [0, 1, 0],
+                          scale: [0, 1, 0],
+                        }
+                  }
                   transition={{
                     duration: Math.random() * 3 + 2,
                     repeat: Infinity,
@@ -259,14 +275,14 @@ const AboutSection: React.FC = () => {
       </div>
 
       {/* Background decorative elements - reduced animations on mobile */}
-      <div className="absolute inset-0 overflow-hidden z-0">
+      <div className="absolute inset-0 overflow-hidden z-0 w-full max-w-full">
         <motion.div
           animate={
             isMobile
               ? {}
               : {
-                  x: [0, 100, 0],
-                  y: [0, -50, 0],
+                  x: [0, 50, 0],
+                  y: [0, -25, 0],
                 }
           }
           transition={{
@@ -281,8 +297,8 @@ const AboutSection: React.FC = () => {
             isMobile
               ? {}
               : {
-                  x: [0, -80, 0],
-                  y: [0, 60, 0],
+                  x: [0, -40, 0],
+                  y: [0, 30, 0],
                 }
           }
           transition={{

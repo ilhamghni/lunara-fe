@@ -132,24 +132,24 @@ const TargetAudienceSection: React.FC = () => {
   return (
     <section
       id="target-audiens"
-      className="relative py-20 bg-gradient-to-b from-transparent via-[#08010D]/50 to-[#1E003E] overflow-hidden"
+      className="relative py-20 bg-gradient-to-b from-transparent via-[#08010D]/50 to-[#1E003E] overflow-x-hidden"
     >
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 overflow-hidden">
         <motion.div
           className="absolute top-20 right-20 w-96 h-96 bg-gradient-to-r from-[#2E4A9E]/20 to-[#FF4FD8]/20 rounded-full blur-3xl"
           animate={
             isMobile
               ? {}
               : {
-                  x: [0, 50, 0],
-                  y: [0, -30, 0],
-                  scale: [1, 1.2, 1],
+                  x: [0, 25, 0],
+                  y: [0, -15, 0],
+                  scale: [1, 1.1, 1],
                 }
           }
           transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
+            duration: isMobile ? 12 : 8,
+            repeat: isMobile ? 2 : Infinity,
+            ease: "easeOut",
           }}
         />
         <motion.div
@@ -158,36 +158,40 @@ const TargetAudienceSection: React.FC = () => {
             isMobile
               ? {}
               : {
-                  x: [0, -40, 0],
-                  y: [0, 20, 0],
-                  scale: [1, 0.8, 1],
+                  x: [0, -20, 0],
+                  y: [0, 10, 0],
+                  scale: [1, 0.9, 1],
                 }
           }
           transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
+            duration: isMobile ? 15 : 10,
+            repeat: isMobile ? 2 : Infinity,
+            ease: "easeOut",
           }}
         />
 
-        {/* Floating stars - reduced count on mobile */}
-        {[...Array(isMobile ? 7 : 20)].map((_, i) => (
+        {/* Floating stars - reduced count and optimized animation for mobile */}
+        {[...Array(isMobile ? 3 : 12)].map((_, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 bg-[#EDEDF5] rounded-full"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${Math.max(5, Math.min(95, Math.random() * 90 + 5))}%`,
+              top: `${Math.max(5, Math.min(95, Math.random() * 90 + 5))}%`,
             }}
-            animate={{
-              opacity: [0.3, 1, 0.3],
-              scale: [0.5, 1, 0.5],
-            }}
+            animate={
+              isMobile
+                ? {
+                    opacity: [0.2, 0.5, 0.2],
+                  }
+                : {
+                    opacity: [0.3, 1, 0.3],
+                    scale: [0.5, 1, 0.5],
+                  }
+            }
             transition={{
-              duration: isMobile
-                ? Math.random() * 2 + 3
-                : Math.random() * 3 + 2,
-              repeat: Infinity,
+              duration: isMobile ? 4 : Math.random() * 3 + 2,
+              repeat: isMobile ? 2 : Infinity,
               delay: Math.random() * 2,
             }}
           />
@@ -197,16 +201,22 @@ const TargetAudienceSection: React.FC = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: isMobile ? 15 : 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{
+            duration: isMobile ? 0.5 : 0.8,
+            ease: "easeOut",
+          }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
+            transition={{
+              duration: isMobile ? 0.4 : 0.6,
+              ease: "easeOut",
+            }}
             viewport={{ once: true }}
             className="inline-flex items-center space-x-2 bg-gradient-to-r from-[#1E003E]/50 to-[#2E4A9E]/50 backdrop-blur-xl border border-[#FF4FD8]/30 rounded-full px-6 py-3 mb-6"
           >
@@ -234,11 +244,17 @@ const TargetAudienceSection: React.FC = () => {
           {targetSegments.map((segment, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: isMobile ? 10 : 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
+              transition={{
+                duration: isMobile ? 0.4 : 0.6,
+                delay: isMobile ? index * 0.05 : index * 0.2,
+                ease: "easeOut",
+              }}
               viewport={{ once: true }}
-              className="group bg-gradient-to-r from-[#08010D]/80 to-[#0f0816]/80 backdrop-blur-sm border border-[#FF4FD8]/20 rounded-2xl p-8 hover:border-[#FF4FD8]/40 hover:bg-gradient-to-r hover:from-[#1E003E]/20 hover:to-[#2E4A9E]/20 transition-all duration-300 hover:scale-105"
+              className={`group bg-gradient-to-r from-[#08010D]/80 to-[#0f0816]/80 backdrop-blur-sm border border-[#FF4FD8]/20 rounded-2xl p-8 hover:border-[#FF4FD8]/40 hover:bg-gradient-to-r hover:from-[#1E003E]/20 hover:to-[#2E4A9E]/20 transition-all duration-300 ${
+                isMobile ? "" : "hover:scale-105"
+              }`}
             >
               {/* Header with Icon and Stats */}
               {/* <div className="flex items-center justify-between mb-6">

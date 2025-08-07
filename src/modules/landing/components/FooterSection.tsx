@@ -112,7 +112,7 @@ const FooterSection: React.FC = () => {
   return (
     <footer
       id="kontak"
-      className="relative bg-gradient-to-b from-[#1E003E] via-[#08010D] to-[#000000] overflow-hidden"
+      className="relative bg-gradient-to-b from-[#1E003E] via-[#08010D] to-[#000000] overflow-x-hidden"
     >
       {/* Background Decorative Elements - reduced animations on mobile */}
       <div className="absolute inset-0 overflow-hidden">
