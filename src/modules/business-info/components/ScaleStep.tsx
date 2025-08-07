@@ -33,9 +33,9 @@ export default function ScaleStep({
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -100 }}
       transition={{ duration: 0.5 }}
-      className="min-h-screen flex items-center justify-center p-6"
+      className="w-full max-w-5xl mx-auto"
     >
-      <Card className="w-full max-w-2xl bg-gradient-to-br from-slate-900/90 to-blue-900/90 border-blue-500/20">
+      <Card className="bg-gradient-to-br from-slate-900/90 to-blue-900/90 border-blue-500/20">
         <CardHeader className="text-center pb-6">
           <motion.div
             initial={{ opacity: 0, y: -20 }}

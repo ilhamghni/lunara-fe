@@ -61,21 +61,21 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
           email: form.email,
           password: form.password,
         });
-        toast.success("Welcome back!", {
-          description: "You have successfully signed in.",
+        toast.success("Selamat datang kembali!", {
+          description: "Anda berhasil masuk.",
         });
       } else {
         await register(form);
-        toast.success("Account created successfully!", {
-          description: "You can now sign in with your credentials.",
+        toast.success("Akun berhasil dibuat!", {
+          description: "Sekarang Anda dapat masuk dengan kredensial Anda.",
         });
         setForm({ email: "", password: "", name: "" });
       }
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : "An error occurred";
+        err instanceof Error ? err.message : "Terjadi kesalahan";
       setError(errorMessage);
-      toast.error("Authentication failed", {
+      toast.error("Autentikasi gagal", {
         description: errorMessage,
       });
     } finally {
@@ -125,12 +125,12 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
             transition={{ delay: 0.3 }}
           >
             <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-              {mode === "login" ? "Welcome Back" : "Create Account"}
+              {mode === "login" ? "Selamat Datang Kembali" : "Selamat Datang"}
             </h1>
             <p className="text-white/60 text-lg">
               {mode === "login"
-                ? "Sign in to access your financial dashboard"
-                : "Join us and take control of your finances"}
+                ? "Masuk untuk mengakses dashboard keuangan Anda"
+                : "Bergabunglah dengan kami dan kelola keuangan dengan cerdas"}
             </p>
           </motion.div>
         </div>
@@ -139,12 +139,12 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
         <Card className="bg-black/20 backdrop-blur-2xl border-white/10 shadow-2xl">
           <CardHeader className="space-y-1 pb-6">
             <CardTitle className="text-2xl text-white text-center">
-              {mode === "login" ? "Sign In" : "Create Account"}
+              {mode === "login" ? "Masuk" : "Buat Akun"}
             </CardTitle>
             <CardDescription className="text-white/60 text-center">
               {mode === "login"
-                ? "Enter your credentials to continue"
-                : "Fill in your information to get started"}
+                ? "Masukkan kredensial Anda untuk melanjutkan"
+                : "Isi informasi Anda untuk memulai"}
             </CardDescription>
           </CardHeader>
 
@@ -156,14 +156,14 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
                   htmlFor="email"
                   className="text-white/80 text-sm font-medium"
                 >
-                  Email Address
+                  Alamat Email
                 </Label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50 w-4 h-4" />
                   <Input
                     id="email"
                     type="email"
-                    placeholder="Enter your email"
+                    placeholder="Masukkan email Anda"
                     value={form.email}
                     onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
@@ -182,14 +182,14 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
                     htmlFor="name"
                     className="text-white/80 text-sm font-medium"
                   >
-                    Full Name
+                    Nama Lengkap
                   </Label>
                   <div className="relative">
                     <User className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50 w-4 h-4" />
                     <Input
                       id="name"
                       type="text"
-                      placeholder="Enter your full name"
+                      placeholder="Masukkan nama lengkap Anda"
                       value={form.name}
                       onChange={(e) =>
                         setForm({ ...form, name: e.target.value })
@@ -208,14 +208,14 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
                   htmlFor="password"
                   className="text-white/80 text-sm font-medium"
                 >
-                  Password
+                  Kata Sandi
                 </Label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50 w-4 h-4" />
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
-                    placeholder="Enter your password"
+                    placeholder="Masukkan kata sandi Anda"
                     value={form.password}
                     onChange={(e) =>
                       setForm({ ...form, password: e.target.value })
@@ -260,11 +260,11 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
                 {isSubmitLoading ? (
                   <div className="flex items-center space-x-2">
                     <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                    <span>Processing...</span>
+                    <span>Memproses...</span>
                   </div>
                 ) : (
                   <div className="flex items-center space-x-2">
-                    <span>Get Started</span>
+                    <span>{mode === "login" ? "Masuk" : "Mulai Sekarang"}</span>
                     <Sparkles className="w-4 h-4" />
                   </div>
                 )}
@@ -280,21 +280,14 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
                       disabled={isSubmitLoading}
                       className="text-white/60 hover:text-white text-sm p-0 h-auto"
                     >
-                      Forgot your password?
+                      Lupa kata sandi Anda?
                     </Button>
                   </div>
                 )}
 
-                <div className="relative">
+                <div className="relative py-2">
                   <div className="absolute inset-0 flex items-center">
                     <span className="w-full border-t border-white/10" />
-                  </div>
-                  <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-black/20 px-2 text-white/40">
-                      {mode === "login"
-                        ? "New to our platform?"
-                        : "Already have an account?"}
-                    </span>
                   </div>
                 </div>
 
@@ -302,22 +295,22 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
                   <p className="text-white/60 text-sm">
                     {mode === "login" ? (
                       <>
-                        Don&apos;t have an account?{" "}
+                        Belum punya akun?{" "}
                         <Link
                           href={getAuthLink("register")}
                           className="text-blue-400 hover:text-blue-300 font-medium underline"
                         >
-                          Sign up here
+                          Daftar di sini
                         </Link>
                       </>
                     ) : (
                       <>
-                        Already have an account?{" "}
+                        Sudah punya akun?{" "}
                         <Link
                           href={getAuthLink("login")}
                           className="text-blue-400 hover:text-blue-300 font-medium underline"
                         >
-                          Sign in here
+                          Masuk di sini
                         </Link>
                       </>
                     )}
@@ -331,20 +324,21 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
         {/* Footer */}
         <div className="text-center mt-6">
           <p className="text-white/40 text-xs">
-            By continuing, you agree to our{" "}
+            Dengan melanjutkan, Anda menyetujui{" "}
             <Button
               variant="link"
               className="text-white/60 hover:text-white p-0 h-auto text-xs underline"
             >
-              Terms of Service
+              Syarat Layanan
             </Button>{" "}
-            and{" "}
+            dan{" "}
             <Button
               variant="link"
               className="text-white/60 hover:text-white p-0 h-auto text-xs underline"
             >
-              Privacy Policy
-            </Button>
+              Kebijakan Privasi
+            </Button>{" "}
+            kami
           </p>
         </div>
       </motion.div>

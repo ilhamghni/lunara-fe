@@ -1,19 +1,44 @@
 "use client";
 
+import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Search, Filter, TrendingUp, Eye, Banknote } from "lucide-react";
-import { useState, useMemo } from "react";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  DollarSign,
+  Eye,
+  MoreHorizontal,
+  TrendingUp,
+  TrendingDown,
+  Calendar,
+  Search,
+  Target,
+  Zap,
+  Clock,
+  CheckCircle,
+  AlertCircle,
+} from "lucide-react";
 import { Profit } from "../types";
-import ProfitCard from "./ProfitCard";
 
 interface ProfitListProps {
   profits: Profit[];
   formatCurrency: (amount: number) => string;
-  onMarkAsSeen: (id: number) => void;
+  onMarkAsSeen: (profitId: number) => void;
   loading: boolean;
 }
 
@@ -27,17 +52,23 @@ export default function ProfitList({
   /*
   const [searchQuery, setSearchQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<string>("all");
-  const [showUnseenOnly, setShowUnseenOnly] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
+  // Filter and paginate profits
   const filteredProfits = useMemo(() => {
     return profits.filter((profit) => {
       const matchesSearch = profit.description
         .toLowerCase()
         .includes(searchQuery.toLowerCase());
       const matchesType = typeFilter === "all" || profit.type === typeFilter;
-      const matchesUnseen = !showUnseenOnly || !profit.is_seen;
+      const matchesStatus =
+        statusFilter === "all" ||
+        (statusFilter === "seen" && profit.is_seen) ||
+        (statusFilter === "new" && !profit.is_seen);
 
-      return matchesSearch && matchesType && matchesUnseen;
+      return matchesSearch && matchesType && matchesStatus;
     });
   }, [profits, searchQuery, typeFilter, showUnseenOnly]);
 
@@ -231,20 +262,25 @@ export default function ProfitList({
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-orange-500/10 to-yellow-500/10 border-orange-500/20">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-400 text-sm">Unseen</p>
-                <p className="text-xl font-bold text-orange-400">
-                  {unseenCount}
-                </p>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+        >
+          <Card className="bg-gradient-to-br from-orange-500/10 to-yellow-500/10 border-orange-500/20">
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-gray-400 text-xs sm:text-sm">Baru</p>
+                  <p className="text-lg sm:text-2xl font-bold text-orange-400">
+                    {profitSummary.unseenCount}
+                  </p>
+                </div>
+                <AlertCircle className="w-6 h-6 sm:w-8 sm:h-8 text-orange-400 flex-shrink-0" />
               </div>
-              <Eye className="w-8 h-8 text-orange-400" />
-            </div>
-          </CardContent>
-        </Card>
-      </motion.div>
+            </CardContent>
+          </Card>
+        </motion.div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -262,53 +298,80 @@ export default function ProfitList({
           />
         </div>
 
-        <div className="flex items-center gap-2">
-          <Filter className="text-gray-400 w-4 h-4" />
-          <select
-            value={typeFilter}
-            onChange={(e) => setTypeFilter(e.target.value)}
-            className="bg-white/5 border border-white/20 rounded-md px-3 py-2 text-white text-sm"
-          >
-            <option value="all" className="bg-slate-800">
-              All Types
-            </option>
-            <option value="manual" className="bg-slate-800">
-              Manual
-            </option>
-            <option value="auto" className="bg-slate-800">
-              Auto
-            </option>
-            <option value="monthly" className="bg-slate-800">
-              Monthly
-            </option>
-            <option value="daily" className="bg-slate-800">
-              Daily
-            </option>
-          </select>
+              <Select value={typeFilter} onValueChange={setTypeFilter}>
+                <SelectTrigger className="bg-white/5 border-white/20 text-white w-full sm:w-40 text-sm">
+                  <SelectValue placeholder="Tipe" />
+                </SelectTrigger>
+                <SelectContent className="bg-gray-800 border-white/20">
+                  <SelectItem
+                    value="all"
+                    className="text-white hover:bg-white/10 text-sm"
+                  >
+                    Semua Tipe
+                  </SelectItem>
+                  <SelectItem
+                    value="auto"
+                    className="text-white hover:bg-white/10 text-sm"
+                  >
+                    Otomatis
+                  </SelectItem>
+                  <SelectItem
+                    value="manual"
+                    className="text-white hover:bg-white/10 text-sm"
+                  >
+                    Manual
+                  </SelectItem>
+                  <SelectItem
+                    value="monthly"
+                    className="text-white hover:bg-white/10 text-sm"
+                  >
+                    Bulanan
+                  </SelectItem>
+                  <SelectItem
+                    value="daily"
+                    className="text-white hover:bg-white/10 text-sm"
+                  >
+                    Harian
+                  </SelectItem>
+                </SelectContent>
+              </Select>
 
-          <Button
-            variant={showUnseenOnly ? "default" : "outline"}
-            size="sm"
-            onClick={() => setShowUnseenOnly(!showUnseenOnly)}
-            className={
-              showUnseenOnly
-                ? "bg-blue-600 hover:bg-blue-700 text-white"
-                : "border-white/20 text-white hover:bg-white/10 bg-transparent"
-            }
-          >
-            <Eye className="w-4 h-4 mr-2" />
-            Unseen Only
-            {unseenCount > 0 && (
-              <Badge
-                variant="secondary"
-                className="ml-2 bg-orange-500/20 text-orange-300"
-              >
-                {unseenCount}
-              </Badge>
-            )}
-          </Button>
-        </div>
-      </motion.div>
+              <Select value={statusFilter} onValueChange={setStatusFilter}>
+                <SelectTrigger className="bg-white/5 border-white/20 text-white w-full sm:w-40 text-sm">
+                  <SelectValue placeholder="Status" />
+                </SelectTrigger>
+                <SelectContent className="bg-gray-800 border-white/20">
+                  <SelectItem
+                    value="all"
+                    className="text-white hover:bg-white/10 text-sm"
+                  >
+                    Semua Status
+                  </SelectItem>
+                  <SelectItem
+                    value="seen"
+                    className="text-white hover:bg-white/10 text-sm"
+                  >
+                    Sudah Dilihat
+                  </SelectItem>
+                  <SelectItem
+                    value="new"
+                    className="text-white hover:bg-white/10 text-sm"
+                  >
+                    Baru
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <Badge
+              variant="outline"
+              className="border-white/20 text-white w-fit text-xs"
+            >
+              {filteredProfits.length} catatan ditemukan
+            </Badge>
+          </div>
+        </CardContent>
+      </Card>
 
       <motion.div
         initial={{ opacity: 0 }}
@@ -349,8 +412,54 @@ export default function ProfitList({
               ))}
             </AnimatePresence>
           </div>
-        )}
-      </motion.div>
+
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <div className="flex items-center justify-between mt-6 pt-4 border-t border-white/10">
+              <div className="text-white/60 text-sm">
+                Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
+                {Math.min(currentPage * itemsPerPage, filteredProfits.length)}{" "}
+                of {filteredProfits.length} entries
+              </div>
+              <div className="flex space-x-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setCurrentPage(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  className="border-white/20 text-white hover:bg-white/10"
+                >
+                  Previous
+                </Button>
+                {[...Array(totalPages)].map((_, i) => (
+                  <Button
+                    key={i}
+                    variant={currentPage === i + 1 ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setCurrentPage(i + 1)}
+                    className={
+                      currentPage === i + 1
+                        ? "bg-blue-600 hover:bg-blue-700"
+                        : "border-white/20 text-white hover:bg-white/10"
+                    }
+                  >
+                    {i + 1}
+                  </Button>
+                ))}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setCurrentPage(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  className="border-white/20 text-white hover:bg-white/10"
+                >
+                  Next
+                </Button>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
     </div>
     */
   );

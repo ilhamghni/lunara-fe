@@ -37,6 +37,16 @@ export default function RootLayout({
 
   return (
     <html lang="en">
+      <head>
+        <title>Lunara - AI Financial Assistant untuk UMKM</title>
+        <meta
+          name="description"
+          content="Platform keuangan cerdas berbasis AI untuk membantu UMKM mengelola keuangan, analisis data, dan pengambilan keputusan strategis."
+        />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="alternate icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased text-white`}
       >
@@ -71,7 +81,9 @@ function MainContent({
   return (
     <main
       className={`flex-1 transition-all duration-300 ease-in-out ${
-        isProtectedRoute ? (isExpanded ? "ml-64" : "ml-16") : "ml-0"
+        isProtectedRoute
+          ? `md:${isExpanded ? "ml-64" : "ml-16"} ml-0 pt-16 md:pl-12 md:pt-0`
+          : "ml-0"
       }`}
     >
       {children}

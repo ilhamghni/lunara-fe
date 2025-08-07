@@ -9,7 +9,7 @@ const PROTECTED_ROUTES = [
   "/strategic-finance",
   "/financial-report",
   "/transactions-input",
-  "/ask-atos",
+  "/ask-nara",
 ];
 
 const STATIC_FILES = [
@@ -118,11 +118,11 @@ export class AuthGuard {
       }
 
       if (token && !this.validateToken(token)) {
-        return this.handleAuthRedirect(request, "Session expired");
+        return this.handleAuthRedirect(request, "Sesi telah berakhir");
       }
 
       if (sessionId && !token) {
-        return this.handleAuthRedirect(request, "Please login again");
+        return this.handleAuthRedirect(request, "Silakan masuk kembali");
       }
     }
 

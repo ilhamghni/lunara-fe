@@ -39,14 +39,14 @@ export default function NotificationPanel({
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center text-white text-sm">
             <Bell className="w-4 h-4 mr-2" />
-            Profit Notifications
+            Notifikasi Keuntungan
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-6">
             <Bell className="w-8 h-8 text-gray-400 mx-auto mb-2 opacity-50" />
             <p className="text-gray-400 text-sm">
-              No unread profit notifications
+              Tidak ada notifikasi keuntungan yang belum dibaca
             </p>
           </div>
         </CardContent>
@@ -212,7 +212,7 @@ export default function NotificationPanel({
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center text-white text-sm">
             <Bell className="w-4 h-4 mr-2" />
-            Profit Notifications
+            Notifikasi Keuntungan
           </CardTitle>
           <Badge variant="secondary" className="bg-blue-500/20 text-blue-300">
             {profits.length}
@@ -268,7 +268,7 @@ export default function NotificationPanel({
                       <button
                         onClick={() => onMarkAsSeen(profit.id)}
                         className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded hover:bg-white/10"
-                        title="Mark as seen"
+                        title="Tandai sudah dilihat"
                       >
                         <Eye className="w-3 h-3 text-gray-400" />
                       </button>
@@ -314,7 +314,7 @@ export default function NotificationPanel({
             className="w-full text-blue-400 hover:text-blue-300 hover:bg-blue-400/10"
           >
             <ExternalLink className="w-4 h-4 mr-2" />
-            View All Profits
+            Lihat Semua Keuntungan
           </Button>
         </div>
       </CardContent>

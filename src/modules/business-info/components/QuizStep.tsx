@@ -47,7 +47,6 @@ export default function QuizStep({ onComplete, onBack }: QuizStepProps) {
       setSelectedAnswer(null);
       setShowExplanation(false);
     } else {
-
       const correctAnswers = newAnswers.reduce((count, answer, index) => {
         return answer === QUIZ_QUESTIONS[index].correctAnswer
           ? count + 1
@@ -96,9 +95,9 @@ export default function QuizStep({ onComplete, onBack }: QuizStepProps) {
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5 }}
-        className="min-h-screen flex items-center justify-center p-6"
+        className="w-full max-w-2xl mx-auto"
       >
-        <Card className="w-full max-w-2xl bg-gradient-to-br from-green-900/90 to-blue-900/90 border-green-500/20">
+        <Card className="bg-gradient-to-br from-green-900/90 to-blue-900/90 border-green-500/20">
           <CardHeader className="text-center pb-6">
             <motion.div
               initial={{ opacity: 0, y: -20 }}
@@ -187,9 +186,9 @@ export default function QuizStep({ onComplete, onBack }: QuizStepProps) {
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -100 }}
       transition={{ duration: 0.5 }}
-      className="min-h-screen flex items-center justify-center p-6"
+      className="w-full max-w-2xl mx-auto"
     >
-      <Card className="w-full max-w-2xl bg-gradient-to-br from-slate-900/90 to-purple-900/90 border-purple-500/20">
+      <Card className="bg-gradient-to-br from-slate-900/90 to-purple-900/90 border-purple-500/20">
         <CardHeader className="pb-6">
           <motion.div
             initial={{ opacity: 0, y: -20 }}

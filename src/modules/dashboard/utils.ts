@@ -16,9 +16,11 @@ export const formatCurrency = (amount: number): string =>
 
 export const getDashboardSuggestions = () => [
   "Bagaimana penjualan hari ini?",
-  "Analisis trend penjualan bulan ini",
-  "Berapa total revenue minggu lalu?",
+  "Analisis tren penjualan bulan ini",
+  "Berapa total pendapatan minggu lalu?",
   "Produk mana yang paling laris?",
   "Bandingkan penjualan Q1 vs Q2",
   "Prediksi penjualan bulan depan",
+  "Bagaimana performa keuangan bulan ini?",
+  "Analisis pengeluaran terbesar",
 ];

@@ -21,16 +21,16 @@ interface CategoryFormDialogProps {
 export default function CategoryFormDialog(props: CategoryFormDialogProps) {
   return (
     <Dialog open={props.open} onOpenChange={props.onClose}>
-      <DialogContent className="bg-gray-900 border-white/20 text-white sm:max-w-[425px]">
+      <DialogContent className="bg-gray-900 border-white/20 text-white sm:max-w-[425px] mx-4 sm:mx-auto max-w-[calc(100vw-2rem)]">
         <DialogHeader>
-          <DialogTitle>
-            {props.isEdit ? "Edit" : "Add"}{" "}
-            {props.type === "income" ? "Income" : "Expense"} Category
+          <DialogTitle className="text-sm sm:text-base">
+            {props.isEdit ? "Edit" : "Tambah"} Kategori{" "}
+            {props.type === "income" ? "Pemasukan" : "Pengeluaran"}
           </DialogTitle>
-          <DialogDescription className="text-white/60">
+          <DialogDescription className="text-white/60 text-xs sm:text-sm">
             {props.isEdit
-              ? "Update category information"
-              : "Create a new category"}
+              ? "Perbarui informasi kategori"
+              : "Buat kategori baru"}
           </DialogDescription>
         </DialogHeader>
         <CategoryForm

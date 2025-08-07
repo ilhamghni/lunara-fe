@@ -31,7 +31,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error("useAuth must be used within an AuthProvider");
+    throw new Error("useAuth harus digunakan dalam AuthProvider");
   }
   return context;
 };
@@ -70,8 +70,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
           // Clear expired token
           document.cookie =
             "auth-token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
-          toast.error("Session expired", {
-            description: "Please sign in again to continue.",
+          toast.error("Sesi telah berakhir", {
+            description: "Silakan masuk kembali untuk melanjutkan.",
           });
           return false;
         }
@@ -88,8 +88,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         // Clear invalid token
         document.cookie =
           "auth-token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
-        toast.error("Invalid session", {
-          description: "Please sign in again.",
+        toast.error("Sesi tidak valid", {
+          description: "Silakan masuk kembali.",
         });
         return false;
       }
@@ -107,8 +107,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       "session-id=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
 
     setUser(null);
-    toast.success("Signed out successfully", {
-      description: "You have been logged out of your account.",
+    toast.success("Berhasil keluar", {
+      description: "Anda telah keluar dari akun Anda.",
     });
     router.push("/");
   }, [router]);

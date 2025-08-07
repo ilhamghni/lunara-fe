@@ -4,7 +4,6 @@ import { Input } from "@/components/ui/input";
 import {
   Sparkles,
   TrendingUp,
-  TrendingDown,
   AlertCircle,
   DollarSign,
   PieChart,

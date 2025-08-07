@@ -8,26 +8,26 @@ export default function TabNavigation({
   setActiveTab,
 }: TabNavigationProps) {
   return (
-    <div className="flex space-x-1 bg-white/10 rounded-lg p-1 mb-6 w-fit">
+    <div className="flex space-x-1 bg-white/10 rounded-lg p-1 mb-4 sm:mb-6 w-full sm:w-fit">
       <button
         onClick={() => setActiveTab("expenses")}
-        className={`px-6 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
+        className={`flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-md text-xs sm:text-sm font-medium transition-all duration-200 ${
           activeTab === "expenses"
             ? "bg-white text-gray-900"
             : "text-white hover:bg-white/10"
         }`}
       >
-        Expenses
+        Pengeluaran
       </button>
       <button
         onClick={() => setActiveTab("income")}
-        className={`px-6 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
+        className={`flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-md text-xs sm:text-sm font-medium transition-all duration-200 ${
           activeTab === "income"
             ? "bg-white text-gray-900"
             : "text-white hover:bg-white/10"
         }`}
       >
-        Income
+        Pemasukan
       </button>
     </div>
   );
