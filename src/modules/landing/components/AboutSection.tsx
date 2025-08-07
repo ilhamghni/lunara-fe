@@ -3,8 +3,11 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Zap, Brain, Shield, TrendingUp, Users, Clock } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const AboutSection: React.FC = () => {
+  const isMobile = useIsMobile();
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -255,13 +258,17 @@ const AboutSection: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* Background decorative elements */}
+      {/* Background decorative elements - reduced animations on mobile */}
       <div className="absolute inset-0 overflow-hidden z-0">
         <motion.div
-          animate={{
-            x: [0, 100, 0],
-            y: [0, -50, 0],
-          }}
+          animate={
+            isMobile
+              ? {}
+              : {
+                  x: [0, 100, 0],
+                  y: [0, -50, 0],
+                }
+          }
           transition={{
             duration: 20,
             repeat: Infinity,
@@ -270,10 +277,14 @@ const AboutSection: React.FC = () => {
           className="absolute top-20 right-10 w-64 h-64 bg-gradient-to-r from-[#2E4A9E]/10 to-[#FF4FD8]/10 rounded-full blur-3xl"
         />
         <motion.div
-          animate={{
-            x: [0, -80, 0],
-            y: [0, 60, 0],
-          }}
+          animate={
+            isMobile
+              ? {}
+              : {
+                  x: [0, -80, 0],
+                  y: [0, 60, 0],
+                }
+          }
           transition={{
             duration: 25,
             repeat: Infinity,

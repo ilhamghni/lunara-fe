@@ -14,10 +14,11 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const ProblemSolutionSection: React.FC = () => {
   const router = useRouter();
+  const isMobile = useIsMobile();
 
   const problems = [
     {
@@ -222,16 +223,20 @@ const ProblemSolutionSection: React.FC = () => {
       id="solusi"
       className="relative py-20 bg-gradient-to-b from-[#1E003E] via-[#08010D]/80 to-transparent overflow-hidden"
     >
-      {/* Background Effects selaras dengan hero dan about */}
+      {/* Background Effects selaras dengan hero dan about - optimized for mobile */}
       <div className="absolute inset-0">
-        {/* Nebula effects */}
+        {/* Nebula effects - reduced animations on mobile */}
         <motion.div
           className="absolute top-40 left-10 w-80 h-80 bg-gradient-to-r from-[#FF4FD8]/15 to-[#2E4A9E]/15 rounded-full blur-3xl"
-          animate={{
-            x: [0, -40, 0],
-            y: [0, 20, 0],
-            scale: [1, 0.8, 1],
-          }}
+          animate={
+            isMobile
+              ? {}
+              : {
+                  x: [0, -40, 0],
+                  y: [0, 20, 0],
+                  scale: [1, 0.8, 1],
+                }
+          }
           transition={{
             duration: 10,
             repeat: Infinity,
@@ -240,11 +245,15 @@ const ProblemSolutionSection: React.FC = () => {
         />
         <motion.div
           className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-r from-[#2E4A9E]/20 to-[#FF4FD8]/20 rounded-full blur-3xl"
-          animate={{
-            x: [0, 50, 0],
-            y: [0, -30, 0],
-            scale: [1, 1.2, 1],
-          }}
+          animate={
+            isMobile
+              ? {}
+              : {
+                  x: [0, 50, 0],
+                  y: [0, -30, 0],
+                  scale: [1, 1.2, 1],
+                }
+          }
           transition={{
             duration: 8,
             repeat: Infinity,
@@ -252,8 +261,8 @@ const ProblemSolutionSection: React.FC = () => {
           }}
         />
 
-        {/* Floating stars */}
-        {[...Array(15)].map((_, i) => (
+        {/* Floating stars - reduced count on mobile */}
+        {[...Array(isMobile ? 5 : 15)].map((_, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 bg-[#EDEDF5] rounded-full"
@@ -266,7 +275,9 @@ const ProblemSolutionSection: React.FC = () => {
               scale: [0.5, 1, 0.5],
             }}
             transition={{
-              duration: Math.random() * 3 + 2,
+              duration: isMobile
+                ? Math.random() * 2 + 3
+                : Math.random() * 3 + 2,
               repeat: Infinity,
               delay: Math.random() * 2,
             }}

@@ -15,8 +15,11 @@ import {
   ArrowRight,
   Heart,
 } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const FooterSection: React.FC = () => {
+  const isMobile = useIsMobile();
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -111,13 +114,17 @@ const FooterSection: React.FC = () => {
       id="kontak"
       className="relative bg-gradient-to-b from-[#1E003E] via-[#08010D] to-[#000000] overflow-hidden"
     >
-      {/* Background Decorative Elements */}
+      {/* Background Decorative Elements - reduced animations on mobile */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
-          animate={{
-            x: [0, 100, 0],
-            y: [0, -50, 0],
-          }}
+          animate={
+            isMobile
+              ? {}
+              : {
+                  x: [0, 100, 0],
+                  y: [0, -50, 0],
+                }
+          }
           transition={{
             duration: 25,
             repeat: Infinity,
@@ -126,10 +133,14 @@ const FooterSection: React.FC = () => {
           className="absolute top-20 right-10 w-96 h-96 bg-gradient-to-r from-[#2E4A9E]/5 to-[#FF4FD8]/5 rounded-full blur-3xl"
         />
         <motion.div
-          animate={{
-            x: [0, -80, 0],
-            y: [0, 60, 0],
-          }}
+          animate={
+            isMobile
+              ? {}
+              : {
+                  x: [0, -80, 0],
+                  y: [0, 60, 0],
+                }
+          }
           transition={{
             duration: 30,
             repeat: Infinity,
@@ -138,8 +149,8 @@ const FooterSection: React.FC = () => {
           className="absolute bottom-20 left-10 w-80 h-80 bg-gradient-to-r from-[#FF4FD8]/5 to-[#1E003E]/5 rounded-full blur-3xl"
         />
 
-        {/* Floating financial elements in footer */}
-        {[...Array(8)].map((_, i) => (
+        {/* Floating financial elements in footer - reduced count on mobile */}
+        {[...Array(isMobile ? 3 : 8)].map((_, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 bg-[#FF4FD8]/40 rounded-full"
@@ -153,7 +164,9 @@ const FooterSection: React.FC = () => {
               scale: [0.5, 1.2, 0.5],
             }}
             transition={{
-              duration: Math.random() * 4 + 3,
+              duration: isMobile
+                ? Math.random() * 3 + 4
+                : Math.random() * 4 + 3,
               repeat: Infinity,
               delay: Math.random() * 2,
             }}

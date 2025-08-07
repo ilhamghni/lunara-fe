@@ -12,12 +12,11 @@ import {
 } from "lucide-react";
 
 import Image, { StaticImageData } from "next/image";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 import kelontong from "@/modules/ui/assets/image/kelontong.jpg";
 import cafe from "@/modules/ui/assets/image/cafe.jpg";
 import pameran from "@/modules/ui/assets/image/pameran.jpg";
-
-
 
 interface ImageWithFallbackProps {
   src: StaticImageData | string;
@@ -70,6 +69,8 @@ const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
 };
 
 const TargetAudienceSection: React.FC = () => {
+  const isMobile = useIsMobile();
+
   const targetSegments = [
     {
       icon: BookOpen,
@@ -136,11 +137,15 @@ const TargetAudienceSection: React.FC = () => {
       <div className="absolute inset-0">
         <motion.div
           className="absolute top-20 right-20 w-96 h-96 bg-gradient-to-r from-[#2E4A9E]/20 to-[#FF4FD8]/20 rounded-full blur-3xl"
-          animate={{
-            x: [0, 50, 0],
-            y: [0, -30, 0],
-            scale: [1, 1.2, 1],
-          }}
+          animate={
+            isMobile
+              ? {}
+              : {
+                  x: [0, 50, 0],
+                  y: [0, -30, 0],
+                  scale: [1, 1.2, 1],
+                }
+          }
           transition={{
             duration: 8,
             repeat: Infinity,
@@ -149,11 +154,15 @@ const TargetAudienceSection: React.FC = () => {
         />
         <motion.div
           className="absolute bottom-40 left-20 w-80 h-80 bg-gradient-to-r from-[#FF4FD8]/15 to-[#2E4A9E]/15 rounded-full blur-3xl"
-          animate={{
-            x: [0, -40, 0],
-            y: [0, 20, 0],
-            scale: [1, 0.8, 1],
-          }}
+          animate={
+            isMobile
+              ? {}
+              : {
+                  x: [0, -40, 0],
+                  y: [0, 20, 0],
+                  scale: [1, 0.8, 1],
+                }
+          }
           transition={{
             duration: 10,
             repeat: Infinity,
@@ -161,8 +170,8 @@ const TargetAudienceSection: React.FC = () => {
           }}
         />
 
-        {/* Floating stars */}
-        {[...Array(20)].map((_, i) => (
+        {/* Floating stars - reduced count on mobile */}
+        {[...Array(isMobile ? 7 : 20)].map((_, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 bg-[#EDEDF5] rounded-full"
@@ -175,7 +184,9 @@ const TargetAudienceSection: React.FC = () => {
               scale: [0.5, 1, 0.5],
             }}
             transition={{
-              duration: Math.random() * 3 + 2,
+              duration: isMobile
+                ? Math.random() * 2 + 3
+                : Math.random() * 3 + 2,
               repeat: Infinity,
               delay: Math.random() * 2,
             }}
