@@ -13,6 +13,7 @@ import {
   Briefcase,
   Loader2,
   RefreshCw,
+  TrendingDown,
 } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import {
@@ -256,9 +257,10 @@ const StrategicFinance = () => {
     return (
       <div className="relative z-10 p-6 pl-10">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white">Strategic Finance</h1>
+          <h1 className="text-4xl font-bold text-white">Konsultan Keuangan</h1>
           <p className="text-white/60 text-sm mt-2">
-            Your AI-Powered Fractional CFO for Strategic Financial Decisions.
+            Penasihat Keuangan Virtual Berbasis AI untuk Keputusan Finansial
+            Strategis Anda.
           </p>
         </div>
         <LoadingSpinner message="Loading strategic finance analysis..." />
@@ -270,9 +272,10 @@ const StrategicFinance = () => {
     return (
       <div className="relative z-10 p-6 pl-10">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white">Strategic Finance</h1>
+          <h1 className="text-4xl font-bold text-white">Konsultan Keuangan</h1>
           <p className="text-white/60 text-sm mt-2">
-            Your AI-Powered Fractional CFO for Strategic Financial Decisions.
+            Penasihat Keuangan Virtual Berbasis AI untuk Keputusan Finansial
+            Strategis Anda.
           </p>
         </div>
         <ErrorMessage message={error} onRetry={handleRefresh} />
@@ -286,13 +289,17 @@ const StrategicFinance = () => {
       <div className="mb-6">
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-4xl font-bold text-white">Strategic Finance</h1>
+            <h1 className="text-4xl font-bold text-white">
+              Konsultan Keuangan
+            </h1>
             <p className="text-white/60 text-sm mt-2">
-              Your AI-Powered Fractional CFO for Strategic Financial Decisions.
+              Penasihat Keuangan Virtual Berbasis AI untuk Keputusan Finansial
+              Strategis Anda.
             </p>
             <p className="text-white mt-3">
-              Get executive-level financial analysis, predictive forecasting,
-              and actionable recommendations powered by Atos AI.
+              Dapatkan analisis keuangan tingkat eksekutif, peramalan prediktif,
+              dan rekomendasi yang dapat ditindaklanjuti yang didukung oleh Nara
+              AI.
             </p>
           </div>
 

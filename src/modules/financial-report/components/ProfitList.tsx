@@ -413,54 +413,56 @@ export default function ProfitList({
             </AnimatePresence>
           </div>
 
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <div className="flex items-center justify-between mt-6 pt-4 border-t border-white/10">
-              <div className="text-white/60 text-sm">
-                Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
-                {Math.min(currentPage * itemsPerPage, filteredProfits.length)}{" "}
-                of {filteredProfits.length} entries
-              </div>
-              <div className="flex space-x-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setCurrentPage(currentPage - 1)}
-                  disabled={currentPage === 1}
-                  className="border-white/20 text-white hover:bg-white/10"
-                >
-                  Previous
-                </Button>
-                {[...Array(totalPages)].map((_, i) => (
-                  <Button
-                    key={i}
-                    variant={currentPage === i + 1 ? "default" : "outline"}
-                    size="sm"
-                    onClick={() => setCurrentPage(i + 1)}
-                    className={
-                      currentPage === i + 1
-                        ? "bg-blue-600 hover:bg-blue-700"
-                        : "border-white/20 text-white hover:bg-white/10"
-                    }
-                  >
-                    {i + 1}
-                  </Button>
-                ))}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setCurrentPage(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                  className="border-white/20 text-white hover:bg-white/10"
-                >
-                  Next
-                </Button>
-              </div>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
-    */
+          {/* Pagination */
   );
 }
+//           {totalPages > 1 && (
+//             <div className="flex items-center justify-between mt-6 pt-4 border-t border-white/10">
+//               <div className="text-white/60 text-sm">
+//                 Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
+//                 {Math.min(currentPage * itemsPerPage, filteredProfits.length)}{" "}
+//                 of {filteredProfits.length} entries
+//               </div>
+//               <div className="flex space-x-2">
+//                 <Button
+//                   variant="outline"
+//                   size="sm"
+//                   onClick={() => setCurrentPage(currentPage - 1)}
+//                   disabled={currentPage === 1}
+//                   className="border-white/20 text-white hover:bg-white/10"
+//                 >
+//                   Previous
+//                 </Button>
+//                 {[...Array(totalPages)].map((_, i) => (
+//                   <Button
+//                     key={i}
+//                     variant={currentPage === i + 1 ? "default" : "outline"}
+//                     size="sm"
+//                     onClick={() => setCurrentPage(i + 1)}
+//                     className={
+//                       currentPage === i + 1
+//                         ? "bg-blue-600 hover:bg-blue-700"
+//                         : "border-white/20 text-white hover:bg-white/10"
+//                     }
+//                   >
+//                     {i + 1}
+//                   </Button>
+//                 ))}
+//                 <Button
+//                   variant="outline"
+//                   size="sm"
+//                   onClick={() => setCurrentPage(currentPage + 1)}
+//                   disabled={currentPage === totalPages}
+//                   className="border-white/20 text-white hover:bg-white/10"
+//                 >
+//                   Next
+//                 </Button>
+//               </div>
+//             </div>
+//           )}
+//         </CardContent>
+//       </Card>
+//     </div>
+//     */
+//   );
+// }
