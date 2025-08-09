@@ -142,6 +142,9 @@ export default function ProductTable({
               <TableHead className="text-gray-700 font-medium">
                 Properti
               </TableHead>
+              <TableHead  className="text-gray-700 font-medium">
+                Stok
+              </TableHead>
               <TableHead className="text-gray-700 font-medium">
                 Status
               </TableHead>
@@ -237,6 +240,12 @@ export default function ProductTable({
                             Diproses
                           </Badge>
                         )}
+                      </div>
+                    </TableCell>
+
+                    <TableCell>
+                      <div className="flex flex-wrap gap-1">
+                        {product.stock}
                       </div>
                     </TableCell>
 

@@ -50,6 +50,7 @@ export default function ProductModal({
     name: "",
     price: "",
     cost: "",
+    stock: "",
     is_service: false,
     is_processed: false,
     type_id: "",
@@ -64,6 +65,7 @@ export default function ProductModal({
         name: editingProduct.name || "",
         price: editingProduct.price?.toString() || "",
         cost: editingProduct.cost?.toString() || "",
+        stock: editingProduct.stock?.toString() || "",
         is_service: editingProduct.is_service || false,
         is_processed: editingProduct.is_processed || false,
         type_id: editingProduct.type_id?.toString() || "",
@@ -74,6 +76,7 @@ export default function ProductModal({
         name: "",
         price: "",
         cost: "",
+        stock:"",
         is_service: false,
         is_processed: false,
         type_id: "",
@@ -111,6 +114,7 @@ export default function ProductModal({
       name: formData.name,
       price: formData.price ? parseFloat(formData.price) : 0,
       cost: formData.cost ? parseFloat(formData.cost) : 0,
+      stock: formData.stock ? parseInt(formData.stock) : 0,
       is_service: formData.is_service,
       is_processed: formData.is_processed,
       type_id: formData.type_id ? parseInt(formData.type_id) : 0,
@@ -293,6 +297,41 @@ export default function ProductModal({
                     </div>
                   </div>
                 </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="grid grid-cols-2 gap-4"
+                >
+                  <div className="space-y-2">
+                    <Label
+                      htmlFor="price"
+                      className="text-gray-800 font-medium"
+                    >
+                      Stock 
+                    </Label>
+                    
+                      <Input
+                        id="price"
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        value={formData.stock}
+                        onChange={(e) =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            stock: e.target.value,
+                          }))
+                        }
+                        placeholder="0"
+                        className="pl-4 bg-white border-purple-200 text-gray-800 placeholder:text-gray-400 focus:border-purple-400 focus:ring-purple-400/20"
+                        required
+                        disabled={isLoading}
+                      />
+                    
+                  </div>
+                  </motion.div>
 
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -540,7 +579,7 @@ export default function ProductModal({
                     disabled={
                       !formData.name.trim() ||
                       !formData.price ||
-                      !formData.cost ||
+                      !formData.cost || !formData.stock ||
                       isLoading
                     }
                     className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg shadow-blue-500/20"
@@ -551,9 +590,11 @@ export default function ProductModal({
                       <Save className="w-4 h-4 mr-2" />
                     )}
                     {editingProduct ? "Perbarui" : "Simpan"}
+                    
                   </Button>
                 </motion.div>
               </form>
+
             </motion.div>
           </DialogContent>
         </Dialog>

@@ -3,6 +3,7 @@ export interface Product {
   name: string;
   price: number;
   cost: number;
+  stock: number,
   is_service: boolean;
   is_processed: boolean;
   is_active: boolean;
@@ -17,6 +18,7 @@ export interface ProductCreateInput {
   name: string;
   price: number;
   cost: number;
+  stock: number;
   is_service: boolean;
   is_processed: boolean;
   type_id: number;
