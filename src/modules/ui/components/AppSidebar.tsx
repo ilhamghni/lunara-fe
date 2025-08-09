@@ -168,13 +168,7 @@ const AppSidebar = () => {
                         <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
                           <item.icon className="w-5 h-5" />
                         </div>
-                        <span
-                          className={`font-medium transition-all duration-300 whitespace-nowrap ${
-                            isExpanded
-                              ? "opacity-100 translate-x-0"
-                              : "opacity-0 -translate-x-4"
-                          }`}
-                        >
+                        <span className="font-medium transition-all duration-300 whitespace-nowrap text-white">
                           {item.title}
                         </span>
                         {isActive && (

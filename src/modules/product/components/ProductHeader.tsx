@@ -80,17 +80,17 @@ export default function ProductHeader({
         </motion.div>
         <div>
           <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-purple-800 to-indigo-900 bg-clip-text text-transparent">
-            Laporan Keuangan
+            Manajemen Produk
           </h2>
           <p className="text-gray-600 text-sm mt-1">
-            Halaman untuk mengelola laporan keuangan kamu
+            Halaman untuk mengelola produk dan layanan kamu
           </p>
         </div>
       </div>
 
       {/* Stats Cards */}
       <motion.div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+        className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
@@ -108,19 +108,21 @@ export default function ProductHeader({
               <Card
                 className={`${colors.bg} backdrop-blur-xl border ${colors.border} hover:bg-white/70 transition-all duration-300 shadow-lg hover:shadow-xl ${colors.glow}`}
               >
-                <CardContent className="p-6">
-                  <div className="flex items-center space-x-4">
+                <CardContent className="p-4 sm:p-5 md:p-6">
+                  <div className="flex items-center space-x-3 sm:space-x-4">
                     <div
-                      className={`w-14 h-14 rounded-2xl ${colors.bg} flex items-center justify-center border ${colors.border} shadow-sm`}
+                      className={`w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl ${colors.bg} flex items-center justify-center border ${colors.border} shadow-sm flex-shrink-0`}
                     >
-                      <stat.icon className={`w-7 h-7 ${colors.text}`} />
+                      <stat.icon
+                        className={`w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 ${colors.text}`}
+                      />
                     </div>
-                    <div>
-                      <p className="text-gray-600 text-sm font-medium">
+                    <div className="flex-1 min-w-0">
+                      <p className="text-gray-600 text-sm sm:text-base font-medium leading-tight">
                         {stat.label}
                       </p>
                       <p
-                        className={`text-3xl font-bold ${colors.text} tracking-tight`}
+                        className={`text-xl sm:text-2xl md:text-3xl font-bold ${colors.text} tracking-tight`}
                       >
                         {stat.value.toLocaleString()}
                       </p>
@@ -135,7 +137,7 @@ export default function ProductHeader({
 
       {/* Quick Actions */}
       <motion.div
-        className="flex flex-wrap gap-4 justify-center"
+        className="flex flex-wrap gap-2 sm:gap-3 md:gap-4 justify-center"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
@@ -153,11 +155,14 @@ export default function ProductHeader({
             >
               <Button
                 onClick={action.action}
-                className={`${colors.bg} ${colors.text} border ${colors.border} hover:bg-white/50 backdrop-blur-xl shadow-md hover:shadow-lg transition-all duration-300 px-6 py-3 rounded-xl font-medium`}
+                className={`${colors.bg} ${colors.text} border ${colors.border} hover:bg-white/50 backdrop-blur-xl shadow-md hover:shadow-lg transition-all duration-300 px-3 py-2 sm:px-4 sm:py-2 md:px-6 md:py-3 rounded-lg sm:rounded-xl font-medium text-xs sm:text-sm md:text-base`}
                 variant="ghost"
               >
-                <action.icon className="w-5 h-5 mr-2" />
-                {action.label}
+                <action.icon className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 mr-1 sm:mr-2" />
+                <span className="hidden sm:inline">{action.label}</span>
+                <span className="sm:hidden">
+                  {action.label.split(" ")[1] || action.label}
+                </span>
               </Button>
             </motion.div>
           );

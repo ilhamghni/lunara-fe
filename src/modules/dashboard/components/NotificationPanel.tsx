@@ -104,7 +104,7 @@ export default function NotificationPanel({
   ];
 
   return (
-    <Card className="w-80 bg-slate-900/95 border-slate-700/50 backdrop-blur-xl">
+    <Card className="w-80 bg-gradient-to-r from-[#8255b0] to-[#785bcf] rounded-xl backdrop-blur-xl border border-white/10">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center text-white text-sm">
