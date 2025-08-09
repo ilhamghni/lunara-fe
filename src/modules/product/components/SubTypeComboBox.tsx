@@ -18,7 +18,6 @@ import { Check, Plus, ChevronsUpDown } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
-import { createType } from "../api/type.api";
 import { createSubType } from "../api/sub-type.api";
 
 type Category = {

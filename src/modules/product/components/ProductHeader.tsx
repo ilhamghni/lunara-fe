@@ -90,7 +90,7 @@ export default function ProductHeader({
 
       {/* Stats Cards */}
       <motion.div
-        className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6"
+        className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
@@ -109,7 +109,7 @@ export default function ProductHeader({
                 className={`${colors.bg} backdrop-blur-xl border ${colors.border} hover:bg-white/70 transition-all duration-300 shadow-lg hover:shadow-xl ${colors.glow}`}
               >
                 <CardContent className="p-4 sm:p-5 md:p-6">
-                  <div className="flex items-center space-x-3 sm:space-x-4">
+                  <div className="flex flex-col lg:flex-row items-center lg:items-start space-y-2 lg:space-y-0 lg:space-x-3 text-center lg:text-left">
                     <div
                       className={`w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl ${colors.bg} flex items-center justify-center border ${colors.border} shadow-sm flex-shrink-0`}
                     >
