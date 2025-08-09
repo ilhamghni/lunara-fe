@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { LucideIcon } from "lucide-react";
+import { LucideIcon, PackageSearch } from "lucide-react";
 
 interface StatCard {
   label: string;
@@ -70,21 +70,23 @@ export default function ProductHeader({
   return (
     <div className="space-y-8">
       {/* Header */}
-      <motion.div
-        className="flex items-center justify-between"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
+      <div className="flex items-center space-x-3">
+        <motion.div
+          className="p-2.5 bg-gradient-to-br from-purple-500/20 to-indigo-500/20 backdrop-blur-sm rounded-xl border border-purple-400/20"
+          whileHover={{ scale: 1.05 }}
+          transition={{ duration: 0.2 }}
+        >
+          <PackageSearch color="indigo" />
+        </motion.div>
         <div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-2">
-            Manajemen Produk
-          </h1>
-          <p className="text-gray-600 text-lg">
-            Kelola produk, kategori, dan sub kategori dengan mudah
+          <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-purple-800 to-indigo-900 bg-clip-text text-transparent">
+            Laporan Keuangan
+          </h2>
+          <p className="text-gray-600 text-sm mt-1">
+            Halaman untuk mengelola laporan keuangan kamu
           </p>
         </div>
-      </motion.div>
+      </div>
 
       {/* Stats Cards */}
       <motion.div

@@ -16,6 +16,7 @@ import {
   Filter,
   TrendingUp,
   BarChart3,
+  ChartArea,
 } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import { analyticsChat } from "@/modules/analytics/api/analyticsChat.api";
@@ -181,15 +182,24 @@ const SalesAnalytics = () => {
     <div className="md:pl-10">
       <div className="p-4 flex flex-col space-y-6 w-full">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex flex-row items-center justify-between"
-        >
-          <div className="flex flex-row items-center space-x-4">
-            <h1 className="text-4xl font-bold text-gray-900">Analisis Usaha</h1>
+        <div className="flex items-center space-x-3">
+          <motion.div
+            className="p-2.5 bg-gradient-to-br from-purple-500/20 to-indigo-500/20 backdrop-blur-sm rounded-xl border border-purple-400/20"
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.2 }}
+          >
+            <ChartArea color="indigo" />
+          </motion.div>
+          <div>
+            <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-purple-800 to-indigo-900 bg-clip-text text-transparent">
+              Analisis Usaha
+            </h2>
+            <p className="text-gray-600 text-sm mt-1">
+              Halaman dimana kamu bisa mendapatkan insight mendalam tentang
+              usahamu
+            </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Analytics Input Section */}
         <motion.div

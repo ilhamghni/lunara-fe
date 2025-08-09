@@ -15,6 +15,7 @@ import {
   Filter,
   // RefreshCw,
   Plus,
+  Banknote,
 } from "lucide-react";
 
 // API imports
@@ -341,10 +342,23 @@ const FinancialReportManager: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4"
         >
-          <div>
-            <h1 className="text-2xl sm:text-4xl font-bold text-purple-950">
-              Manajemen Keuangan
-            </h1>
+          {/* Header */}
+          <div className="flex items-center space-x-3">
+            <motion.div
+              className="p-2.5 bg-gradient-to-br from-purple-500/20 to-indigo-500/20 backdrop-blur-sm rounded-xl border border-purple-400/20"
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.2 }}
+            >
+              <Banknote color="indigo" />
+            </motion.div>
+            <div>
+              <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-purple-800 to-indigo-900 bg-clip-text text-transparent">
+                Laporan Keuangan
+              </h2>
+              <p className="text-gray-600 text-sm mt-1">
+                Halaman untuk mengelola laporan keuangan kamu
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">

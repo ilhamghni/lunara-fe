@@ -38,7 +38,7 @@ export default function AskNaraHeader() {
 
         {/* Title */}
         <motion.h2
-          className="text-xl sm:text-2xl font-bold text-gray-800"
+          className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-purple-800 to-indigo-900 bg-clip-text text-transparent"
           variants={itemVariants}
         >
           Tanya Nara tentang apa saja
@@ -49,8 +49,8 @@ export default function AskNaraHeader() {
           className="text-gray-600 text-sm max-w-md mx-auto"
           variants={itemVariants}
         >
-          AI financial advisor yang siap membantu analisis keuangan dan
-          memberikan rekomendasi strategis
+          Nara siap membantu analisis keuangan dan
+          memberikan rekomendasi strategis anda kapanpun dibutuhkan
         </motion.p>
       </motion.div>
     </div>
