@@ -28,6 +28,7 @@ export default function ProductManager() {
     showDeletedTypes,
     showDeletedSubTypes,
     fetchAll,
+    fetchTypesSubTypes,
     toggleShowDeletedProducts,
     toggleShowDeletedTypes,
     toggleShowDeletedSubTypes,
@@ -229,7 +230,7 @@ export default function ProductManager() {
             onSubmit={
               editingProduct ? handleUpdateProduct : handleCreateProduct
             }
-            fecthAll={fetchAll}
+            fecthAll={fetchTypesSubTypes}
             editingProduct={editingProduct}
             types={types}
             subTypes={subTypes}

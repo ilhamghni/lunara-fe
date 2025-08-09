@@ -243,6 +243,9 @@ export default function EnhancedDataTable({
                     <TableHead className="text-gray-600 text-sm">
                       Deskripsi
                     </TableHead>
+                    <TableHead className="text-gray-600 text-sm">
+                      Kuantitas
+                    </TableHead>
                     <TableHead className="text-gray-600 text-right text-sm">
                       Aksi
                     </TableHead>
@@ -300,6 +303,9 @@ export default function EnhancedDataTable({
                       </TableCell>
                       <TableCell className="text-gray-700 max-w-[200px] truncate text-sm">
                         {item.description}
+                      </TableCell>
+                       <TableCell className="text-gray-700 text-sm">
+                        {item.stock ? item.stock : 0} 
                       </TableCell>
                       <TableCell className="text-right">
                         <DropdownMenu>

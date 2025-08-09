@@ -4,7 +4,7 @@ import { Zap } from "lucide-react";
 export default function AIInsightsRecommendations() {
   return (
     <div className="bg-gradient-to-br from-white to-gray-50 border border-gray-200 rounded-xl p-4 shadow-sm">
-      <h4 className="text-gray-800 text-lg font-semibold mb-4 flex items-center">
+      <h4 className="text-gray-800 text-md font-semibold mb-4 flex items-center">
         <Zap className="w-5 h-5 text-yellow-500 mr-2" />
         Rekomendasi Strategis AI
       </h4>

@@ -180,6 +180,24 @@ const FinancialReportManager: React.FC = () => {
     }
   }, []);
 
+    const fetchIncomeCategoriesAndExpensesCategories = useCallback(async () => {
+    setLoading(false);
+    try {
+      const [incCat, expCat] = await Promise.all([
+        getAllIncomeCategories(),
+        getAllExpensesCategories(),
+      ]);
+
+      setIncomeCategories(incCat);
+      setExpensesCategories(expCat);
+    } catch (error) {
+      toast.error("Gagal mengambil data");
+      console.error("Error fetching data:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   // Refresh data
   // const handleRefresh = async () => {
   //   setRefreshing(true);
@@ -216,6 +234,7 @@ const FinancialReportManager: React.FC = () => {
     amount: number;
     description: string;
     date: string;
+    stock?: number;
     category_id: number;
     product_id?: number;
   }) => {
@@ -615,7 +634,7 @@ const FinancialReportManager: React.FC = () => {
             expensesCategories={expensesCategories}
             products={products.filter((p) => !p.deleted_at)}
             loading={loading}
-            fetchAll={fetchAll}
+            fetchAll={fetchIncomeCategoriesAndExpensesCategories}
           />
         )}
 

@@ -244,7 +244,7 @@ export default function ProfitList({
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="grid grid-cols-1 md:grid-cols-4 gap-4"
+        className="grid grid-cols-1 md:grid-cols-3 gap-4"
       >
         <Card className="relative overflow-hidden bg-white/80 backdrop-blur-sm border border-purple-100 shadow-lg hover:shadow-xl transition-all duration-300">
           <WavyPattern />
@@ -274,7 +274,7 @@ export default function ProfitList({
           <CardContent className="relative p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-gray-600 text-sm">Total Keuntungan</p>
+                <p className="text-gray-600 text-sm">Pendapatan</p>
                 <p className="text-xl font-bold text-green-600">
                   {formatCurrency(profitSummary.totalPositive)}
                 </p>
@@ -286,7 +286,7 @@ export default function ProfitList({
           </CardContent>
         </Card>
 
-        <Card className="relative overflow-hidden bg-white/80 backdrop-blur-sm border border-red-100 shadow-lg hover:shadow-xl transition-all duration-300">
+        {/* <Card className="relative overflow-hidden bg-white/80 backdrop-blur-sm border border-red-100 shadow-lg hover:shadow-xl transition-all duration-300">
           <WavyPattern />
           <CardContent className="relative p-4">
             <div className="flex items-center justify-between">
@@ -301,7 +301,7 @@ export default function ProfitList({
               </div>
             </div>
           </CardContent>
-        </Card>
+        </Card> */}
 
         <Card className="relative overflow-hidden bg-white/80 backdrop-blur-sm border border-orange-100 shadow-lg hover:shadow-xl transition-all duration-300">
           <WavyPattern />
@@ -322,7 +322,7 @@ export default function ProfitList({
       </motion.div>
 
       {/* Filters */}
-      <motion.div
+      {/* <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
@@ -414,7 +414,7 @@ export default function ProfitList({
             </Badge>
           </CardContent>
         </Card>
-      </motion.div>
+      </motion.div> */}
 
       {/* Profit Cards Grid */}
       <motion.div

@@ -25,6 +25,7 @@ export async function createIncome(data: {
   name: string;
   amount: number;
   description: string;
+  stock?: number;
   date: string;
   category_id: number;
   product_id?: number;
@@ -36,6 +37,7 @@ export async function createIncome(data: {
       date: formatDateToRFC3339(data.date),
     };
 
+    console.log(data)
     console.log("Creating income with data:", formattedData);
 
     const res = await fetch(`${apiUrl}/api/income`, {
@@ -64,6 +66,7 @@ export async function updateIncome(
     amount?: number;
     description?: string;
     date?: string;
+    stock?: number
     category_id?: number;
     product_id?: number;
   }

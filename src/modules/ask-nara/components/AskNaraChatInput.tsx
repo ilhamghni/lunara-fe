@@ -76,7 +76,7 @@ Nara:`;
       transition={{ duration: 0.3 }}
     >
       {/* Compact Background Pattern */}
-      <div className="absolute top-0 right-0 w-16 h-16 opacity-5">
+      <div className="absolute top-0 right-0 w-18 h-18 opacity-5">
         <svg viewBox="0 0 100 100" className="w-full h-full">
           <path
             d="M0,30 Q30,10 60,30 T120,30 L120,100 L0,100 Z"
@@ -161,11 +161,11 @@ Nara:`;
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3, staggerChildren: 0.05 }}
         >
-          {[
+          {[ 
+            "Rekomendasi Bisnis",
+             "Evaluasi Risiko",
             "Analisis Portfolio",
-            "Anggaran Bulanan",
-            "Tips Investasi",
-            "Evaluasi Risiko",
+            "Alokasi Anggaran",
             "Situasi Ekonomi",
             "Perencanaan Pajak",
           ].map((prompt, index) => (

@@ -46,13 +46,13 @@ const AboutSection: React.FC = () => {
         "Wawasan keuangan mendalam dengan analitik prediktif yang disesuaikan untuk UKM Indonesia.",
       gradient: "from-[#2E4A9E] to-[#FF4FD8]",
     },
-    {
-      icon: <Shield className="w-8 h-8" />,
-      title: "Aman & Terpercaya",
-      description:
-        "Keamanan setara perbankan dengan kepatuhan penuh terhadap regulasi keuangan Indonesia.",
-      gradient: "from-[#FF4FD8] to-[#1E003E]",
-    },
+    // {
+    //   icon: <Shield className="w-8 h-8" />,
+    //   title: "Aman & Terpercaya",
+    //   description:
+    //     "Keamanan setara perbankan dengan kepatuhan penuh terhadap regulasi keuangan Indonesia.",
+    //   gradient: "from-[#FF4FD8] to-[#1E003E]",
+    // },
     {
       icon: <TrendingUp className="w-8 h-8" />,
       title: "Wawasan Pertumbuhan",
@@ -60,18 +60,18 @@ const AboutSection: React.FC = () => {
         "Rekomendasi strategis dan peluang pertumbuhan yang didukung algoritma pembelajaran mesin.",
       gradient: "from-[#2E4A9E] to-[#1E003E]",
     },
-    {
-      icon: <Users className="w-8 h-8" />,
-      title: "Kolaborasi Tim",
-      description:
-        "Akses multi-pengguna dengan kontrol peran untuk manajemen keuangan tim yang seamless.",
-      gradient: "from-[#1E003E] to-[#FF4FD8]",
-    },
+    // {
+    //   icon: <Users className="w-8 h-8" />,
+    //   title: "Kolaborasi Tim",
+    //   description:
+    //     "Akses multi-pengguna dengan kontrol peran untuk manajemen keuangan tim yang seamless.",
+    //   gradient: "from-[#1E003E] to-[#FF4FD8]",
+    // },
     {
       icon: <Clock className="w-8 h-8" />,
-      title: "Monitoring Real-time",
+      title: "Integrasi dengan WhatsApp Bot",
       description:
-        "Dashboard langsung dengan notifikasi instan untuk semua kejadian keuangan penting usaha Anda.",
+        "Tanyakan langsung kondisi keuangan Anda melalui WhatsApp secara cepat dan mudah.",
       gradient: "from-[#1E003E] to-[#2E4A9E]",
     },
   ];
@@ -199,7 +199,7 @@ const AboutSection: React.FC = () => {
           {/* Features Grid */}
           <motion.div
             variants={containerVariants}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+            className="grid md:grid-cols-2 lg:grid-cols-4 gap-8"
           >
             {features.map((feature, index) => (
               <motion.div

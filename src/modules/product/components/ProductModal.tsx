@@ -309,7 +309,7 @@ export default function ProductModal({
                       htmlFor="price"
                       className="text-gray-800 font-medium"
                     >
-                      Stock 
+                      Stok 
                     </Label>
                     
                       <Input
