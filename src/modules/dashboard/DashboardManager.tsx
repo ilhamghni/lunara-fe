@@ -18,16 +18,12 @@ import {
   Lightbulb,
   Circle,
   Zap,
-  ChevronRight,
-  BarChart3,
-  MessageCircle,
-  Building2,
-  Package,
 } from "lucide-react";
 import { toast } from "sonner";
 
 // Components
 import DashboardCard from "./components/DashboardCard";
+import BackgroundPattern from "./components/BackgroundPattern";
 // import SearchBar from "./components/SearchBar";
 import NotificationPanel from "./components/NotificationPanel";
 import { DashboardTransactionChart } from "@/modules/dashboard/components/DashboardTransactionChart";
@@ -266,35 +262,54 @@ export default function DashboardManager() {
   };
 
   return (
-    <div className="md:pl-10">
-      <div className="p-4 flex flex-col space-y-4 w-full">
-        {/* Header */}
+    <div className="md:pl-10 min-h-screen bg-gradient-to-br from-slate-50 via-purple-50/30 to-indigo-50/20 relative">
+      <BackgroundPattern />
+      <div className="p-6 flex flex-col space-y-8 w-full relative z-10">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-20 right-20 w-96 h-96 bg-gradient-to-br from-purple-200/20 to-indigo-200/20 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-32 left-16 w-80 h-80 bg-gradient-to-tr from-pink-200/15 to-purple-200/15 rounded-full blur-3xl"></div>
+        </div>
+        {/* Enhanced Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-row items-center justify-between"
+          className="flex flex-row items-center justify-between relative z-10"
         >
           <div className="flex flex-row items-center space-x-4">
-            <h1 className="text-4xl font-bold text-gray-900">Dashboard</h1>
+            <div className="relative">
+              <h1 className="text-5xl font-bold bg-gradient-to-r from-gray-900 via-purple-900 to-indigo-900 bg-clip-text text-transparent">
+                Dashboard
+              </h1>
+              <div className="absolute -bottom-1 left-0 w-24 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full"></div>
+            </div>
           </div>
 
-          {/* Notification Bell */}
+          {/* Enhanced Notification Bell */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative cursor-pointer">
-                <Bell className="cursor-pointer" />
-                {unreadProfits.length > 0 && (
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center"
-                  >
-                    <span className="text-white text-xs font-bold">
-                      {unreadProfits.length > 9 ? "9+" : unreadProfits.length}
-                    </span>
-                  </motion.div>
-                )}
-              </Button>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button
+                  variant="ghost"
+                  className="relative cursor-pointer bg-white/80 backdrop-blur-sm border border-purple-200/30 rounded-xl shadow-lg hover:bg-white/90 hover:shadow-xl transition-all duration-300 p-3"
+                >
+                  <Bell className="cursor-pointer w-5 h-5 text-purple-700" />
+                  {unreadProfits.length > 0 && (
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-red-500 to-pink-500 rounded-full flex items-center justify-center shadow-lg"
+                    >
+                      <span className="text-white text-xs font-bold">
+                        {unreadProfits.length > 9 ? "9+" : unreadProfits.length}
+                      </span>
+                    </motion.div>
+                  )}
+                </Button>
+              </motion.div>
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
@@ -447,12 +462,12 @@ export default function DashboardManager() {
 
           {/* Right Column - Target & Activities */}
           <div className="lg:col-span-12 space-y-4">
-            {/* Monthly Target Progress */}
+            {/* Enhanced Monthly Target Progress */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-gradient-to-r from-[#b077ea] to-[#8f71e8] backdrop-blur-xl border border-purple-200/30 rounded-xl p-4 relative overflow-hidden"
+              className="bg-gradient-to-br from-[#a855f7] via-[#8b5cf6] to-[#7c3aed] backdrop-blur-xl border border-white/20 rounded-3xl p-6 relative overflow-hidden shadow-[0_8px_32px_rgba(168,85,247,0.3)]"
             >
               {/* Wavy Line Effects for Target Bulanan */}
               <div className="absolute inset-0 pointer-events-none">
@@ -621,12 +636,12 @@ export default function DashboardManager() {
 
             {/* Activities and Suggestions Row */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
-              {/* Activities Card */}
+              {/* Enhanced Activities Card */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="bg-white/90 backdrop-blur-xl border-2 border-purple-200 rounded-xl p-4 shadow-[0_2px_10px_rgba(0,0,0,0.1)]"
+                className="bg-white/95 backdrop-blur-xl border border-purple-200/40 rounded-2xl p-6 shadow-[0_8px_32px_rgba(0,0,0,0.08)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)] transition-all duration-300"
               >
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center space-x-2">
@@ -682,12 +697,12 @@ export default function DashboardManager() {
                 </div>
               </motion.div>
 
-              {/* Activity Suggestions Card */}
+              {/* Enhanced Activity Suggestions Card */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="bg-white/90 backdrop-blur-xl border-2 border-purple-200 rounded-xl p-4 shadow-[0_2px_10px_rgba(0,0,0,0.1)]"
+                className="bg-white/95 backdrop-blur-xl border border-purple-200/40 rounded-2xl p-6 shadow-[0_8px_32px_rgba(0,0,0,0.08)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)] transition-all duration-300"
               >
                 <div className="flex items-center space-x-2 mb-3">
                   <div className="p-1.5 bg-yellow-500/20 rounded-md">
@@ -759,323 +774,346 @@ export default function DashboardManager() {
           </div>
         </div>
 
-        {/* Main Dashboard Cards - 4 in a row */}
-        <div className="flex items-center space-x-2 mb-4">
-          <div className="p-1.5 bg-purple-500/20 rounded-md">
-            <Zap className="w-4 h-4 text-purple-600" />
-          </div>
-          <div className="text-2xl font-bold text-gray-900/90">Akses cepat</div>
-        </div>
+        {/* Enhanced Main Dashboard Cards Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch"
+          transition={{ delay: 0.1 }}
+          className="space-y-6"
         >
-          {/* Analytics Card */}
-          <DashboardCard
-            title="Analitik"
-            description="Tren pendapatan dalam 30 hari terakhir"
-            href="/analytics"
-          >
-            {loading ? (
-              <div className="h-40 flex items-center justify-center">
-                <p className="text-white/60 text-sm">Memuat data grafik...</p>
-              </div>
-            ) : error ? (
-              <div className="h-40 flex items-center justify-center">
-                <p className="text-red-400 text-sm">Error: {error}</p>
-              </div>
-            ) : (
-              <DashboardTransactionChart data={transactionData} />
-            )}
-          </DashboardCard>
+          {/* Section Header with Improved Styling */}
+          <div className="flex items-center space-x-3 mb-6">
+            <motion.div
+              className="p-2.5 bg-gradient-to-br from-purple-500/20 to-indigo-500/20 backdrop-blur-sm rounded-xl border border-purple-400/20"
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.2 }}
+            >
+              <Zap className="w-5 h-5 text-purple-600" />
+            </motion.div>
+            <div>
+              <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-purple-800 to-indigo-900 bg-clip-text text-transparent">
+                Akses Cepat
+              </h2>
+              <p className="text-gray-600 text-sm mt-1">
+                Navigasi cepat ke fitur utama dashboard
+              </p>
+            </div>
+          </div>
 
-          {/* Financial Report Card */}
-          <DashboardCard
-            title="Pendapatan dan Pengeluaran"
-            description="Ringkasan keuangan real-time dari data transaksi Anda"
-            href="/financial-report"
+          {/* Enhanced Cards Grid */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch"
           >
-            {loading ? (
-              <div className="h-40 flex items-center justify-center">
-                <p className="text-white/60 text-sm">Memuat data keuangan...</p>
-              </div>
-            ) : error ? (
-              <div className="h-40 flex items-center justify-center">
-                <p className="text-red-400 text-sm">Error: {error}</p>
-              </div>
-            ) : (
-              <div className="flex flex-col space-y-4">
-                <div className="flex flex-col space-y-1">
-                  <p className="text-white/60 text-sm">Net Profit</p>
-                  <div className="flex flex-row items-center">
-                    <MoveUp
-                      className={
-                        financialSummary.netProfit >= 0
-                          ? "text-green-500"
-                          : "text-red-500"
-                      }
-                    />
-                    <p
-                      className={`text-3xl ${
-                        financialSummary.netProfit >= 0
-                          ? "text-green-500"
-                          : "text-red-500"
-                      }`}
-                    >
-                      {formatCurrency(financialSummary.netProfit)}
-                    </p>
-                  </div>
+            {/* Analytics Card */}
+            <DashboardCard
+              title="Analitik"
+              description="Tren pendapatan dalam 30 hari terakhir"
+              href="/analytics"
+            >
+              {loading ? (
+                <div className="h-40 flex items-center justify-center">
+                  <p className="text-white/60 text-sm">Memuat data grafik...</p>
                 </div>
+              ) : error ? (
+                <div className="h-40 flex items-center justify-center">
+                  <p className="text-red-400 text-sm">Error: {error}</p>
+                </div>
+              ) : (
+                <DashboardTransactionChart data={transactionData} />
+              )}
+            </DashboardCard>
 
-                <div className="flex flex-row space-x-4">
+            {/* Financial Report Card */}
+            <DashboardCard
+              title="Pendapatan dan Pengeluaran"
+              description="Ringkasan keuangan real-time dari data transaksi Anda"
+              href="/financial-report"
+            >
+              {loading ? (
+                <div className="h-40 flex items-center justify-center">
+                  <p className="text-white/60 text-sm">
+                    Memuat data keuangan...
+                  </p>
+                </div>
+              ) : error ? (
+                <div className="h-40 flex items-center justify-center">
+                  <p className="text-red-400 text-sm">Error: {error}</p>
+                </div>
+              ) : (
+                <div className="flex flex-col space-y-4">
                   <div className="flex flex-col space-y-1">
-                    <p className="text-white/60 text-sm">Total Pendapatan</p>
-                    <p className="text-2xl text-green-400">
-                      {formatCurrency(financialSummary.totalIncome)}
-                    </p>
+                    <p className="text-white/60 text-sm">Net Profit</p>
+                    <div className="flex flex-row items-center">
+                      <MoveUp
+                        className={
+                          financialSummary.netProfit >= 0
+                            ? "text-green-500"
+                            : "text-red-500"
+                        }
+                      />
+                      <p
+                        className={`text-3xl ${
+                          financialSummary.netProfit >= 0
+                            ? "text-green-500"
+                            : "text-red-500"
+                        }`}
+                      >
+                        {formatCurrency(financialSummary.netProfit)}
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex flex-col space-y-1">
-                    <p className="text-white/60 text-sm">Total Pengeluaran</p>
-                    <p className="text-2xl text-red-400">
-                      {formatCurrency(financialSummary.totalExpenses)}
-                    </p>
+
+                  <div className="flex flex-row space-x-4">
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-white/60 text-sm">Total Pendapatan</p>
+                      <p className="text-2xl text-green-400">
+                        {formatCurrency(financialSummary.totalIncome)}
+                      </p>
+                    </div>
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-white/60 text-sm">Total Pengeluaran</p>
+                      <p className="text-2xl text-red-400">
+                        {formatCurrency(financialSummary.totalExpenses)}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Additional insights */}
+                  <div className="pt-2 border-t border-slate-600/30">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-gray-400">Rasio Profit:</span>
+                      <span
+                        className={`font-medium ${
+                          financialSummary.netProfit >= 0
+                            ? "text-green-400"
+                            : "text-red-400"
+                        }`}
+                      >
+                        {financialSummary.totalIncome > 0
+                          ? `${(
+                              (financialSummary.netProfit /
+                                financialSummary.totalIncome) *
+                              100
+                            ).toFixed(1)}%`
+                          : "0%"}
+                      </span>
+                    </div>
                   </div>
                 </div>
+              )}
+            </DashboardCard>
 
-                {/* Additional insights */}
-                <div className="pt-2 border-t border-slate-600/30">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-gray-400">Rasio Profit:</span>
-                    <span
-                      className={`font-medium ${
-                        financialSummary.netProfit >= 0
-                          ? "text-green-400"
-                          : "text-red-400"
-                      }`}
+            {/* Product Card */}
+            <DashboardCard
+              title="Produk Saya"
+              description="Lihat Produk dan Layanan Anda"
+              href="/product"
+            >
+              {loading ? (
+                <div className="h-40 flex items-center justify-center">
+                  <p className="text-white/60 text-sm">Memuat produk...</p>
+                </div>
+              ) : error ? (
+                <div className="h-40 flex items-center justify-center">
+                  <p className="text-red-400 text-sm">Error: {error}</p>
+                </div>
+              ) : recentProducts.length > 0 ? (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-white font-medium text-sm">
+                      Produk Terbaru
+                    </h4>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => router.push("/product")}
+                      className="text-blue-400 hover:text-blue-300 text-xs"
                     >
-                      {financialSummary.totalIncome > 0
-                        ? `${(
-                            (financialSummary.netProfit /
-                              financialSummary.totalIncome) *
-                            100
-                          ).toFixed(1)}%`
-                        : "0%"}
-                    </span>
+                      Lihat Semua
+                    </Button>
+                  </div>
+                  <div className="grid grid-cols-1 gap-2 max-h-48 overflow-y-auto">
+                    {recentProducts.map((product, index) => (
+                      <motion.div
+                        key={product.id}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.1 }}
+                        className="p-3 rounded-lg bg-slate-700/50 hover:bg-slate-600/50 transition-colors"
+                      >
+                        <div className="flex items-center justify-between">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center space-x-2">
+                              <p className="text-white font-medium text-sm truncate">
+                                {product.name}
+                              </p>
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-xs font-medium flex-shrink-0 ${
+                                  product.is_service
+                                    ? "bg-blue-500/20 text-blue-400"
+                                    : "bg-green-500/20 text-green-400"
+                                }`}
+                              >
+                                {product.is_service ? "Layanan" : "Produk"}
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between mt-1">
+                              <p className="text-white/70 text-xs">
+                                Harga: {formatCurrency(product.price)}
+                              </p>
+                              <p className="text-white/50 text-xs">
+                                Margin:{" "}
+                                {formatCurrency(product.price - product.cost)}
+                              </p>
+                            </div>
+                            <p className="text-gray-400 text-xs mt-1">
+                              Dibuat:{" "}
+                              {new Date(product.created_at).toLocaleDateString(
+                                "id-ID"
+                              )}
+                            </p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    ))}
                   </div>
                 </div>
-              </div>
-            )}
-          </DashboardCard>
-
-          {/* Product Card */}
-          <DashboardCard
-            title="Produk Saya"
-            description="Lihat Produk dan Layanan Anda"
-            href="/product"
-          >
-            {loading ? (
-              <div className="h-40 flex items-center justify-center">
-                <p className="text-white/60 text-sm">Memuat produk...</p>
-              </div>
-            ) : error ? (
-              <div className="h-40 flex items-center justify-center">
-                <p className="text-red-400 text-sm">Error: {error}</p>
-              </div>
-            ) : recentProducts.length > 0 ? (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-white font-medium text-sm">
-                    Produk Terbaru
-                  </h4>
+              ) : (
+                <div className="h-40 flex flex-col items-center justify-center space-y-2">
+                  <div className="p-3 bg-slate-700/50 rounded-lg">
+                    <Plus className="w-6 h-6 text-gray-400" />
+                  </div>
+                  <p className="text-gray-400 text-sm text-center">
+                    Belum ada produk
+                  </p>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => router.push("/product")}
                     className="text-blue-400 hover:text-blue-300 text-xs"
                   >
-                    Lihat Semua
+                    Tambah Produk Pertama
                   </Button>
                 </div>
-                <div className="grid grid-cols-1 gap-2 max-h-48 overflow-y-auto">
-                  {recentProducts.map((product, index) => (
-                    <motion.div
-                      key={product.id}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                      className="p-3 rounded-lg bg-slate-700/50 hover:bg-slate-600/50 transition-colors"
+              )}
+            </DashboardCard>
+
+            {/* Tanya Nara Chat Card */}
+            <DashboardCard
+              title="Tanya Nara"
+              description="Percakapan terbaru dengan asisten AI Anda"
+              href="/ask-nara"
+            >
+              {loading ? (
+                <div className="h-40 flex items-center justify-center">
+                  <p className="text-white/60 text-sm">Memuat percakapan...</p>
+                </div>
+              ) : error ? (
+                <div className="h-40 flex items-center justify-center">
+                  <p className="text-red-400 text-sm">Error: {error}</p>
+                </div>
+              ) : recentConversations.length > 0 ? (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-white font-medium text-sm">
+                      Percakapan Terbaru
+                    </h4>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => router.push("/ask-nara")}
+                      className="text-blue-400 hover:text-blue-300 text-xs"
                     >
-                      <div className="flex items-center justify-between">
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center space-x-2">
-                            <p className="text-white font-medium text-sm truncate">
-                              {product.name}
-                            </p>
-                            <span
-                              className={`px-2 py-0.5 rounded-full text-xs font-medium flex-shrink-0 ${
-                                product.is_service
-                                  ? "bg-blue-500/20 text-blue-400"
-                                  : "bg-green-500/20 text-green-400"
-                              }`}
-                            >
-                              {product.is_service ? "Layanan" : "Produk"}
-                            </span>
-                          </div>
-                          <div className="flex items-center justify-between mt-1">
-                            <p className="text-white/70 text-xs">
-                              Harga: {formatCurrency(product.price)}
-                            </p>
-                            <p className="text-white/50 text-xs">
-                              Margin:{" "}
-                              {formatCurrency(product.price - product.cost)}
-                            </p>
-                          </div>
-                          <p className="text-gray-400 text-xs mt-1">
-                            Dibuat:{" "}
-                            {new Date(product.created_at).toLocaleDateString(
-                              "id-ID"
-                            )}
-                          </p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <div className="h-40 flex flex-col items-center justify-center space-y-2">
-                <div className="p-3 bg-slate-700/50 rounded-lg">
-                  <Plus className="w-6 h-6 text-gray-400" />
-                </div>
-                <p className="text-gray-400 text-sm text-center">
-                  Belum ada produk
-                </p>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => router.push("/product")}
-                  className="text-blue-400 hover:text-blue-300 text-xs"
-                >
-                  Tambah Produk Pertama
-                </Button>
-              </div>
-            )}
-          </DashboardCard>
+                      Lihat Semua
+                    </Button>
+                  </div>
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    {recentConversations.map((conversation, index) => {
+                      const lastMessage =
+                        conversation.chat_history[
+                          conversation.chat_history.length - 1
+                        ];
+                      const firstUserMessage = conversation.chat_history.find(
+                        (msg) => msg.sender === "user"
+                      );
 
-          {/* Tanya Nara Chat Card */}
-          <DashboardCard
-            title="Tanya Nara"
-            description="Percakapan terbaru dengan asisten AI Anda"
-            href="/ask-nara"
-          >
-            {loading ? (
-              <div className="h-40 flex items-center justify-center">
-                <p className="text-white/60 text-sm">Memuat percakapan...</p>
-              </div>
-            ) : error ? (
-              <div className="h-40 flex items-center justify-center">
-                <p className="text-red-400 text-sm">Error: {error}</p>
-              </div>
-            ) : recentConversations.length > 0 ? (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-white font-medium text-sm">
-                    Percakapan Terbaru
-                  </h4>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => router.push("/ask-nara")}
-                    className="text-blue-400 hover:text-blue-300 text-xs"
-                  >
-                    Lihat Semua
-                  </Button>
-                </div>
-                <div className="space-y-2 max-h-48 overflow-y-auto">
-                  {recentConversations.map((conversation, index) => {
-                    const lastMessage =
-                      conversation.chat_history[
-                        conversation.chat_history.length - 1
-                      ];
-                    const firstUserMessage = conversation.chat_history.find(
-                      (msg) => msg.sender === "user"
-                    );
-
-                    return (
-                      <motion.div
-                        key={conversation.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.1 }}
-                        onClick={() =>
-                          router.push(`/ask-nara/chat?id=${conversation.id}`)
-                        }
-                        className="p-3 rounded-lg bg-slate-700/50 hover:bg-slate-600/50 transition-colors cursor-pointer"
-                      >
-                        <div className="space-y-2">
-                          <div className="flex items-start justify-between">
-                            <div className="flex-1 min-w-0">
-                              <p className="text-white font-medium text-sm truncate">
-                                {conversation.title ||
-                                  (firstUserMessage
-                                    ? firstUserMessage.text
-                                    : "Percakapan Baru")}
-                              </p>
-                              <p className="text-gray-400 text-xs truncate mt-1">
-                                {lastMessage.sender === "user"
-                                  ? "Anda: "
-                                  : "Nara: "}
-                                {lastMessage.text}
-                              </p>
-                            </div>
-                            <div className="flex flex-col items-end ml-2">
-                              <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-500/20 text-blue-400">
-                                {conversation.chat_history.length} pesan
-                              </span>
-                              {lastMessage.timestamp && (
-                                <p className="text-gray-500 text-xs mt-1">
-                                  {new Date(
-                                    lastMessage.timestamp
-                                  ).toLocaleDateString("id-ID", {
-                                    day: "2-digit",
-                                    month: "short",
-                                  })}
+                      return (
+                        <motion.div
+                          key={conversation.id}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: index * 0.1 }}
+                          onClick={() =>
+                            router.push(`/ask-nara/chat?id=${conversation.id}`)
+                          }
+                          className="p-3 rounded-lg bg-slate-700/50 hover:bg-slate-600/50 transition-colors cursor-pointer"
+                        >
+                          <div className="space-y-2">
+                            <div className="flex items-start justify-between">
+                              <div className="flex-1 min-w-0">
+                                <p className="text-white font-medium text-sm truncate">
+                                  {conversation.title ||
+                                    (firstUserMessage
+                                      ? firstUserMessage.text
+                                      : "Percakapan Baru")}
                                 </p>
-                              )}
+                                <p className="text-gray-400 text-xs truncate mt-1">
+                                  {lastMessage.sender === "user"
+                                    ? "Anda: "
+                                    : "Nara: "}
+                                  {lastMessage.text}
+                                </p>
+                              </div>
+                              <div className="flex flex-col items-end ml-2">
+                                <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-500/20 text-blue-400">
+                                  {conversation.chat_history.length} pesan
+                                </span>
+                                {lastMessage.timestamp && (
+                                  <p className="text-gray-500 text-xs mt-1">
+                                    {new Date(
+                                      lastMessage.timestamp
+                                    ).toLocaleDateString("id-ID", {
+                                      day: "2-digit",
+                                      month: "short",
+                                    })}
+                                  </p>
+                                )}
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </motion.div>
-                    );
-                  })}
+                        </motion.div>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl shadow-2xl p-6 hover:from-blue-400 hover:to-blue-500 transition-all duration-300">
-                  <p className="text-white">
-                    Hai, saya Nara 👋 Saya siap membantu Anda dengan insight
-                    keuangan yang mudah dan keputusan tanpa stress.
-                  </p>
+              ) : (
+                <div className="space-y-3">
+                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl shadow-2xl p-6 hover:from-blue-400 hover:to-blue-500 transition-all duration-300">
+                    <p className="text-white">
+                      Hai, saya Nara 👋 Saya siap membantu Anda dengan insight
+                      keuangan yang mudah dan keputusan tanpa stress.
+                    </p>
+                  </div>
+                  <div className="flex flex-col items-center space-y-2">
+                    <p className="text-gray-400 text-sm text-center">
+                      Belum ada percakapan
+                    </p>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => router.push("/ask-nara")}
+                      className="text-blue-400 hover:text-blue-300 text-xs"
+                    >
+                      Mulai Chat dengan Nara
+                    </Button>
+                  </div>
                 </div>
-                <div className="flex flex-col items-center space-y-2">
-                  <p className="text-gray-400 text-sm text-center">
-                    Belum ada percakapan
-                  </p>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => router.push("/ask-nara")}
-                    className="text-blue-400 hover:text-blue-300 text-xs"
-                  >
-                    Mulai Chat dengan Nara
-                  </Button>
-                </div>
-              </div>
-            )}
-          </DashboardCard>
+              )}
+            </DashboardCard>
+          </motion.div>
         </motion.div>
       </div>
     </div>

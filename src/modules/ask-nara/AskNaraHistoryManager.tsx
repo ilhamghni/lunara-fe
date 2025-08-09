@@ -320,7 +320,7 @@ export default function AskNaraHistoryManager() {
             >
               <MessageSquare className="w-16 h-16 mx-auto mb-4 text-white/20" />
               <p className="text-lg mb-2">
-                {searchQuery ? "No chats found" : "No conversations yet"}
+                {searchQuery ? "Belum Ada Percakapan" : "Belum ada percakapan"}
               </p>
               <p className="text-sm">
                 {searchQuery
@@ -360,7 +360,7 @@ export default function AskNaraHistoryManager() {
                             ? chat.chat_history[
                                 chat.chat_history.length - 1
                               ].text.slice(0, 100) + "..."
-                            : "No messages yet"}
+                            : "Belum ada Pesan"}
                         </p>
                         <div className="flex items-center space-x-4 text-xs text-white/40">
                           <span className="flex items-center">

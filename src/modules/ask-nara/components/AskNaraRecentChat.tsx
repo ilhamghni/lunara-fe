@@ -149,9 +149,9 @@ export default function AskNaraRecentChats() {
             animate={{ opacity: 1 }}
           >
             <MessageSquare className="w-8 h-8 mx-auto mb-3 opacity-50 text-purple-400" />
-            <p className="text-sm">No chats yet</p>
+            <p className="text-sm">Belum Ada Percakapan</p>
             <p className="text-xs mt-1 text-gray-500">
-              Start a conversation to see your history
+              Tanya nara untuk memulai percakapan
             </p>
           </motion.div>
         ) : (
