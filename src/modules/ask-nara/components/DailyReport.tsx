@@ -13,6 +13,7 @@ import FlipCard from "./FlipCard";
 
 import Image from "next/image";
 import avatarImage from "@/modules/ui/assets/image/lunara.png";
+import AIInsightsRecommendations from "./AIInsightsRecommendations";
 
 interface DailyReportProps {
   financialData?: FinancialData;
@@ -248,6 +249,14 @@ export default function DailyReport({
                 className="h-48"
               />
             </div>
+
+            {reportMode == "report" && (
+              <div>
+                <AIInsightsRecommendations/>
+              </div>
+            )
+
+            }
 
             {/* Health Summary Section - Only in report mode */}
             {reportMode === "report" && (

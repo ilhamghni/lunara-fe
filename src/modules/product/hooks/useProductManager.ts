@@ -62,6 +62,26 @@ export const useProductManager = () => {
     }
   }, [handleError]);
 
+  const fetchTypesSubTypes = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const [typesRes, subTypesRes] = await Promise.all([
+        getAllTypes(),
+        getAllSubTypes(),
+      ]);
+
+      setTypes(typesRes.types || []);
+      setSubTypes(subTypesRes.sub_types || []);
+    } catch (err: unknown) {
+      const errorMessage = handleError(err);
+      setError(errorMessage);
+      toast.error(errorMessage);
+    } finally {
+      setLoading(false);
+    }
+  }, [handleError])
+
   // Auto-fetch data pada mount
   useEffect(() => {
     fetchAll();
@@ -299,6 +319,7 @@ export const useProductManager = () => {
 
     // Actions
     fetchAll,
+    fetchTypesSubTypes,
     toggleShowDeletedProducts,
     toggleShowDeletedTypes,
     toggleShowDeletedSubTypes,

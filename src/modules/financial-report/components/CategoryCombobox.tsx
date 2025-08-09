@@ -41,7 +41,7 @@ export function CategoryCombobox({
 }) {
   const [open, setOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   const selectedCategory = categories.find((c) => c.id.toString() === value);
 

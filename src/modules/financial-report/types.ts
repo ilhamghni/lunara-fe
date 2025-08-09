@@ -4,6 +4,7 @@ export interface Income {
   amount: number;
   description: string;
   date: string;
+  stock?: number;
   category_id: number;
   product_id?: number;
   category?: IncomeCategory;
@@ -20,6 +21,7 @@ export interface Expenses {
   amount: number;
   description: string;
   date: string;
+  stock?: number;
   category_id: number;
   product_id?: number;
   category?: ExpensesCategory;

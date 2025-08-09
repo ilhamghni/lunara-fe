@@ -45,6 +45,7 @@ interface AddEditDialogProps {
     description: string;
     date: string;
     category_id: number;
+    stock?: number;
     product_id?: number;
   }) => Promise<void>;
   activeTab: "income" | "expenses";
@@ -72,6 +73,7 @@ export default function AddEditDialog({
     name: "",
     amount: "",
     description: "",
+    stock: "",
     date: new Date().toISOString().split("T")[0],
     category_id: "",
     product_id: "",
@@ -99,6 +101,7 @@ export default function AddEditDialog({
         name: editingItem.name || "",
         amount: editingItem.amount?.toString() || "",
         description: editingItem.description || "",
+        stock: editingItem.stock?.toString() || "",
         date:
           editingItem.date?.split("T")[0] ||
           new Date().toISOString().split("T")[0],
@@ -114,6 +117,7 @@ export default function AddEditDialog({
         name: "",
         amount: "",
         description: "",
+        stock: "",
         date: new Date().toISOString().split("T")[0],
         category_id: "",
         product_id: "",
@@ -273,11 +277,13 @@ export default function AddEditDialog({
         amount: number;
         description: string;
         date: string;
+        stock: number;
         category_id: number;
         product_id?: number;
       } = {
         name: formData.name.trim(),
         amount: parseFloat(formData.amount),
+        stock: parseInt(formData.stock),
         description: formData.description.trim(),
         date: formData.date || new Date().toISOString(),
         category_id: parseInt(formData.category_id),
@@ -285,6 +291,8 @@ export default function AddEditDialog({
 
       if (formData.product_id && formData.product_id.trim()) {
         submitData.product_id = parseInt(formData.product_id);
+        submitData.amount =
+          parseInt(formData.stock) * parseFloat(formData.amount);
       }
 
       await onSave(submitData);
@@ -305,6 +313,7 @@ export default function AddEditDialog({
       name: "",
       amount: "",
       description: "",
+      stock: "",
       date: "",
       category_id: "",
       product_id: "",
@@ -676,7 +685,7 @@ export default function AddEditDialog({
                       htmlFor="amount"
                       className="text-white/90 font-medium flex items-center"
                     >
-                      Jumlah (IDR) *
+                      {isAmountAutoFilled ? "Jumlah satuan (IDR) *" : "Jumlah"}
                       <AnimatePresence>
                         {isAmountAutoFilled && (
                           <motion.div
@@ -747,6 +756,38 @@ export default function AddEditDialog({
                     className="bg-black/20 border-white/20 text-white placeholder-gray-400 focus:border-purple-500/50 resize-none transition-all duration-300"
                     rows={3}
                   />
+                </motion.div>
+
+                {/* Stock */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.7, duration: 0.3 }}
+                  className="space-y-2"
+                  whileHover={{ scale: 1.01 }}
+                >
+                  {isFromProduct && (
+                    <>
+                      <Label
+                        htmlFor="stock"
+                        className="text-white/90 font-medium"
+                      >
+                        Kuantitas
+                      </Label>
+                      <Input
+                        id="stock"
+                        type="number"
+                        min="0"
+                        step="1"
+                        value={formData.stock}
+                        onChange={(e) =>
+                          setFormData({ ...formData, stock: e.target.value })
+                        }
+                        placeholder="0"
+                        className="bg-black/20 border-white/20 text-white placeholder-gray-400 focus:border-purple-500/50 resize-none transition-all duration-300"
+                      />
+                    </>
+                  )}
                 </motion.div>
 
                 {/* Category and Date */}

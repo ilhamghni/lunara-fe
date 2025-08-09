@@ -168,7 +168,7 @@ export default function NotificationPanel({
                         <span
                           className={`font-semibold text-sm ${notification.textColor}`}
                         >
-                          {notification.amount >= 0 ? "+" : ""}Rp
+                          {notification.amount >= 0 ? "+" : "-"}Rp
                           {Math.abs(notification.amount).toLocaleString()}
                         </span>
                       </div>

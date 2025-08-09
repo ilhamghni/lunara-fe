@@ -108,7 +108,7 @@ export default function AskNaraManager() {
               layout
             >
               {/* Suggestions Cards */}
-              <motion.div
+              {/* <motion.div
                 variants={itemVariants}
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
               >
@@ -129,7 +129,7 @@ export default function AskNaraManager() {
                     </p>
                   </motion.div>
                 ))}
-              </motion.div>
+              </motion.div> */}
 
               {/* Laporan Nara Hari Ini */}
               <motion.div variants={itemVariants}>
