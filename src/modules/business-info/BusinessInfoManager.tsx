@@ -150,7 +150,7 @@ export default function BusinessInfoManager() {
   }
 
   return (
-    <div className="fixed inset-0 overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900">
+    <div className="fixed inset-0 overflow-hidden bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900">
       <div className="h-full overflow-y-auto">
         <div className="min-h-full flex items-center justify-center p-4 md:pl-20 lg:pl-24">
           <AnimatePresence mode="wait">

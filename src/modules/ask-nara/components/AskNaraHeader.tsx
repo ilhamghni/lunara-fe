@@ -3,36 +3,54 @@
 import { useIsMobile } from "@/hooks/use-mobile";
 import { motion } from "framer-motion";
 
+import lunara_icon_color from "@/modules/ui/assets/svg/lunara_icon_color.svg";
+import Image from "next/image";
+
 export default function AskNaraHeader() {
   const isMobile = useIsMobile();
 
-    const itemVariants = {
-      hidden: { opacity: 0, y: isMobile ? 10 : 20 },
-      visible: {
-        opacity: 1,
-        y: 0,
-        transition: {
-          duration: isMobile ? 0.3 : 0.5,
-        },
+  const itemVariants = {
+    hidden: { opacity: 0, y: isMobile ? 10 : 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: isMobile ? 0.3 : 0.5,
       },
-    };
+    },
+  };
 
   return (
-    <div className="relative mb-6 sm:mb-8">
-      
-      {/* Centered text content */}
-      <motion.div className="text-center" variants={itemVariants}>
+    <div className="relative">
+      {/* Centered content */}
+      <motion.div className="text-center space-y-4" variants={itemVariants}>
+        {/* Large Icon */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="flex justify-center"
+        >
+          <div className="w-12 h-12 rounded-xl">
+            <Image src={lunara_icon_color} alt="Lunara Icon" />
+          </div>
+        </motion.div>
+
+        {/* Title */}
         <motion.h2
-          className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 px-4 sm:px-0"
+          className="text-xl sm:text-2xl font-bold text-gray-800"
           variants={itemVariants}
         >
-          {`Hai, Nara Disini`}{" "}
+          Tanya Nara tentang apa saja
         </motion.h2>
+
+        {/* Subtitle */}
         <motion.p
-          className="text-lg sm:text-xl text-white/70 max-w-2xl mx-auto px-4 sm:px-0"
+          className="text-gray-600 text-sm max-w-md mx-auto"
           variants={itemVariants}
         >
-          Apa ada yang ingin kamu tanyakan?.
+          AI financial advisor yang siap membantu analisis keuangan dan
+          memberikan rekomendasi strategis
         </motion.p>
       </motion.div>
     </div>

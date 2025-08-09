@@ -14,13 +14,19 @@ import { useSidebar } from "@/modules/ui/context/SidebarContext";
 import Image from "next/image";
 import logoTextOnly from "@/modules/ui/assets/svg/lunara_text_white.svg";
 import logoIconOnly from "@/modules/ui/assets/svg/lunara_icon_color.svg";
+import logoWideWhite from "@/modules/ui/assets/svg/lunara_wide_white.svg";
 
 import { useAuth } from "@/modules/auth/context/AuthContext";
 import { LogOut, User } from "lucide-react";
 
 const items = [
   {
-    title: "Analisis Bisnis",
+    title: "Dashboard",
+    url: "/dashboard",
+    icon: Building2,
+  },
+  {
+    title: "Analisis Usaha",
     url: "/analytics",
     icon: BarChart3,
   },
@@ -30,7 +36,7 @@ const items = [
   //   icon: TrendingUp,
   // },
   {
-    title: "Laporan Finansial",
+    title: "Laporan Keuangan",
     url: "/financial-report",
     icon: Wallet,
   },
@@ -88,9 +94,15 @@ const AppSidebar = () => {
   return (
     <>
       {/* Mobile Header */}
-      <div className="fixed top-0 left-0 right-0 h-16 bg-gradient-to-r from-slate-900 to-slate-800 border-b border-slate-700/50 backdrop-blur-xl shadow-lg z-50 flex items-center justify-between px-4 md:hidden">
+      <div className="fixed top-0 left-0 right-0 h-16 bg-gradient-to-r from-[#280155] to-[#2f085b] border-b border-slate-700/50 backdrop-blur-xl shadow-lg z-50 flex items-center justify-between px-4 md:hidden">
         <Link href="/dashboard" className="flex items-center space-x-2">
-          <Image src={logoTextOnly} alt="Logo" width={120} height={120} />
+          <Image
+            src={logoWideWhite}
+            alt="Logo"
+            width={48}
+            height={48}
+            className="w-full h-8 object-contain pl-2"
+          />
         </Link>
 
         <button
@@ -116,19 +128,19 @@ const AppSidebar = () => {
       {/* Mobile Sidebar */}
       <div
         id="mobile-sidebar"
-        className={`fixed left-0 top-0 h-full w-80 bg-gradient-to-b from-slate-900 to-slate-800 border-r border-slate-700/50 backdrop-blur-xl shadow-2xl transform transition-transform duration-300 ease-in-out z-50 md:hidden ${
+        className={`fixed left-0 top-0 h-full w-80 bg-gradient-to-b from-[#280155] to-[#2f085b] border-r border-slate-700/50 backdrop-blur-xl shadow-2xl transform transition-transform duration-300 ease-in-out z-50 md:hidden ${
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="flex flex-col h-full">
           {/* Mobile Header */}
-          <div className="p-4 border-b border-slate-700/30 flex items-center justify-between">
+          <div className="p-4 border-b border-white/30 flex items-center justify-between">
             <Link
               href="/dashboard"
               className="flex items-center space-x-3"
               onClick={closeMobileMenu}
             >
-              <Image src={logoTextOnly} alt="Logo" width={130} height={130} />
+              <Image src={logoWideWhite} alt="Logo" width={130} height={130} />
             </Link>
           </div>
 
@@ -161,7 +173,7 @@ const AppSidebar = () => {
                   <Building2 className="w-5 h-5" />
                 </div>
                 <span className="font-medium whitespace-nowrap">
-                  Data Bisnisku
+                  Data Usahaku
                 </span>
                 <div className="absolute inset-0 bg-gradient-to-r from-green-500/10 to-blue-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 -z-10"></div>
               </div>
@@ -170,7 +182,7 @@ const AppSidebar = () => {
 
           {/* Mobile User Profile Section */}
           <div className="p-4 border-t border-slate-700/30 mt-auto">
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-3 min-w-0">
               <div className="w-9 h-9 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
                 <User className="text-white w-5 h-5" />
               </div>
@@ -192,7 +204,7 @@ const AppSidebar = () => {
       {/* Desktop sidebar */}
       {!isMobile && (
         <div
-          className={`fixed left-0 top-0 h-full bg-gradient-to-b from-slate-900 to-slate-800 border-r border-slate-700/50 backdrop-blur-xl shadow-2xl transition-all duration-300 ease-in-out z-30 ${
+          className={`fixed left-0 top-0 h-full bg-gradient-to-b from-[#280155] to-[#3f085b] border-r border-slate-700/50 backdrop-blur-xl shadow-2xl transition-all duration-300 ease-in-out z-30 ${
             isExpanded ? "w-64" : "w-20"
           }`}
           onMouseEnter={() => setIsExpanded(true)}
@@ -200,7 +212,7 @@ const AppSidebar = () => {
         >
           <div className="flex flex-col h-full">
             {/* Logo/Brand Section */}
-            <div className="p-4 mt-4 border-b border-slate-700/30">
+            <div className="p-4 mt-4 border-b border-white/30">
               <Link href="/dashboard" className="block">
                 <div className="flex items-center space-x-3">
                   <div
@@ -276,7 +288,7 @@ const AppSidebar = () => {
                         : "opacity-0 -translate-x-4"
                     }`}
                   >
-                    Data Bisnisku
+                    Data Usahaku
                   </span>
                   <div className="absolute inset-0 bg-gradient-to-r from-green-500/10 to-blue-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 -z-10"></div>
                 </div>
@@ -285,12 +297,12 @@ const AppSidebar = () => {
 
             {/* User Profile Section */}
             <div className="p-4 border-t border-slate-700/30 mt-auto">
-              <div className="flex items-center space-x-3">
+              <div className="flex items-center space-x-3 min-w-0">
                 <div className="w-9 h-9 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
                   <User className="text-white w-5 h-5" />
                 </div>
                 <span
-                  className={`text-white font-medium transition-all duration-300 ${
+                  className={`text-white font-medium flex-1 truncate transition-all duration-300 ${
                     isExpanded
                       ? "opacity-100 translate-x-0"
                       : "opacity-0 -translate-x-4"

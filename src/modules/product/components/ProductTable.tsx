@@ -83,21 +83,21 @@ export default function ProductTable({
 
   return (
     <motion.div
-      className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden"
+      className="bg-white/80 backdrop-blur-xl border border-purple-200/50 rounded-2xl overflow-hidden shadow-lg"
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
     >
       {/* Header */}
-      <div className="p-6 border-b border-white/10">
+      <div className="p-6 border-b border-purple-100">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
-              <Package className="w-5 h-5 text-blue-400" />
+            <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
+              <Package className="w-5 h-5 text-purple-600" />
             </div>
             <div>
-              <h3 className="text-xl font-semibold text-white">Produk</h3>
-              <p className="text-white/60 text-sm">
+              <h3 className="text-xl font-semibold text-gray-800">Produk</h3>
+              <p className="text-gray-600 text-sm">
                 {displayProducts.length} produk{" "}
                 {showDeleted ? "dihapus" : "aktif"}
               </p>
@@ -109,7 +109,7 @@ export default function ProductTable({
               variant="ghost"
               size="sm"
               onClick={onToggleShowDeleted}
-              className="text-white/60 hover:text-white hover:bg-white/10"
+              className="text-gray-600 hover:text-purple-600 hover:bg-purple-50"
             >
               {showDeleted ? (
                 <>
@@ -131,21 +131,21 @@ export default function ProductTable({
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
-            <TableRow className="border-white/10 hover:bg-white/5">
-              <TableHead className="text-white/80 font-medium">
+            <TableRow className="border-purple-100 hover:bg-purple-50/30">
+              <TableHead className="text-gray-700 font-medium">
                 Produk
               </TableHead>
-              <TableHead className="text-white/80 font-medium">
+              <TableHead className="text-gray-700 font-medium">
                 Kategori
               </TableHead>
-              <TableHead className="text-white/80 font-medium">Harga</TableHead>
-              <TableHead className="text-white/80 font-medium">
+              <TableHead className="text-gray-700 font-medium">Harga</TableHead>
+              <TableHead className="text-gray-700 font-medium">
                 Properti
               </TableHead>
-              <TableHead className="text-white/80 font-medium">
+              <TableHead className="text-gray-700 font-medium">
                 Status
               </TableHead>
-              <TableHead className="text-white/80 font-medium">Aksi</TableHead>
+              <TableHead className="text-gray-700 font-medium">Aksi</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -164,19 +164,19 @@ export default function ProductTable({
                     animate="visible"
                     exit="exit"
                     layout
-                    className="border-white/10 hover:bg-white/5 transition-colors duration-200"
+                    className="border-purple-100 hover:bg-purple-50/30 transition-colors duration-200"
                     transition={{ delay: index * 0.05 }}
                   >
                     <TableCell>
                       <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center">
-                          <Package className="w-5 h-5 text-blue-400" />
+                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-100 to-blue-100 flex items-center justify-center">
+                          <Package className="w-5 h-5 text-purple-600" />
                         </div>
                         <div>
-                          <p className="font-medium text-white">
+                          <p className="font-medium text-gray-800">
                             {product.name}
                           </p>
-                          <p className="text-xs text-white/60">
+                          <p className="text-xs text-gray-500">
                             ID: {product.id}
                           </p>
                         </div>
@@ -185,11 +185,11 @@ export default function ProductTable({
 
                     <TableCell>
                       <div className="space-y-1">
-                        <Badge className="bg-green-500/20 text-green-300 border-green-500/30">
+                        <Badge className="bg-green-100 text-green-700 border-green-200">
                           {getTypeName(product.type_id)}
                         </Badge>
                         {product.sub_type_id && (
-                          <Badge className="bg-purple-500/20 text-purple-300 border-purple-500/30 text-xs">
+                          <Badge className="bg-purple-100 text-purple-700 border-purple-200 text-xs">
                             {getSubTypeName(product.sub_type_id)}
                           </Badge>
                         )}
@@ -199,21 +199,21 @@ export default function ProductTable({
                     <TableCell>
                       <div className="space-y-1">
                         <div className="flex items-center space-x-2">
-                          <DollarSign className="w-4 h-4 text-green-400" />
-                          <span className="text-white font-medium">
+                          <DollarSign className="w-4 h-4 text-green-600" />
+                          <span className="text-gray-800 font-medium">
                             {formatCurrency(product.price)}
                           </span>
                         </div>
                         <div className="flex items-center space-x-2 text-sm">
-                          <span className="text-white/60">
+                          <span className="text-gray-600">
                             Modal: {formatCurrency(product.cost)}
                           </span>
                         </div>
                         <div className="flex items-center space-x-1">
-                          <TrendingUp className="w-3 h-3 text-green-400" />
+                          <TrendingUp className="w-3 h-3 text-green-600" />
                           <span
                             className={`text-xs ${
-                              profit >= 0 ? "text-green-400" : "text-red-400"
+                              profit >= 0 ? "text-green-600" : "text-red-600"
                             }`}
                           >
                             {formatCurrency(profit)} ({profitMargin.toFixed(1)}
@@ -226,13 +226,13 @@ export default function ProductTable({
                     <TableCell>
                       <div className="flex flex-wrap gap-1">
                         {product.is_service && (
-                          <Badge className="bg-blue-500/20 text-blue-300 border-blue-500/30 text-xs">
+                          <Badge className="bg-blue-100 text-blue-700 border-blue-200 text-xs">
                             <Wrench className="w-3 h-3 mr-1" />
                             Layanan
                           </Badge>
                         )}
                         {product.is_processed && (
-                          <Badge className="bg-orange-500/20 text-orange-300 border-orange-500/30 text-xs">
+                          <Badge className="bg-orange-100 text-orange-700 border-orange-200 text-xs">
                             <Settings className="w-3 h-3 mr-1" />
                             Diproses
                           </Badge>
@@ -252,8 +252,8 @@ export default function ProductTable({
                         <Badge
                           className={
                             isActive
-                              ? "bg-green-500/20 text-green-300 border-green-500/30"
-                              : "bg-red-500/20 text-red-300 border-red-500/30"
+                              ? "bg-green-100 text-green-700 border-green-200"
+                              : "bg-red-100 text-red-700 border-red-200"
                           }
                         >
                           {isActive ? "Aktif" : "Dihapus"}
@@ -269,7 +269,7 @@ export default function ProductTable({
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="text-blue-400 hover:text-blue-300 hover:bg-blue-500/20"
+                          className="text-purple-600 hover:text-purple-700 hover:bg-purple-100"
                           onClick={() => onEditProduct(product)}
                         >
                           <Edit className="w-4 h-4" />
@@ -290,8 +290,8 @@ export default function ProductTable({
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
           >
-            <Package className="w-12 h-12 text-white/20 mx-auto mb-3" />
-            <p className="text-white/40">
+            <Package className="w-12 h-12 text-gray-400 mx-auto mb-3" />
+            <p className="text-gray-500">
               {showDeleted
                 ? "Tidak ada produk yang dihapus"
                 : "Tidak ada produk"}

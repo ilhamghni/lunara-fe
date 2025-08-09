@@ -1,4 +1,13 @@
-import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, CartesianGrid } from "recharts";
+import {
+  ComposedChart,
+  Bar,
+  XAxis,
+  YAxis,
+  ResponsiveContainer,
+  Tooltip,
+  CartesianGrid,
+} from "recharts";
+import { motion } from "framer-motion";
 import { TopProduct } from "@/modules/analytics/types";
 
 interface ProductChartData {
@@ -17,8 +26,13 @@ const getDefaultProductData = () => [
 
 export const ProductsChart = ({ data }: ProductsChartProps) => {
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-      <h3 className="text-white text-lg font-semibold mb-4">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.8 }}
+      className="bg-white/90 backdrop-blur-xl border border-purple-200/50 rounded-2xl p-6 shadow-lg"
+    >
+      <h3 className="text-gray-900 text-lg font-semibold mb-4">
         Produk Terlaris
       </h3>
       <div className="h-64">
@@ -44,16 +58,16 @@ export const ProductsChart = ({ data }: ProductsChartProps) => {
               left: 5,
             }}
           >
-            <CartesianGrid stroke="rgba(255,255,255,0.1)" />
+            <CartesianGrid stroke="rgba(147, 51, 234, 0.1)" />
             <XAxis
               type="number"
-              tick={{ fill: "#9CA3AF", fontSize: 12 }}
+              tick={{ fill: "#6B7280", fontSize: 12 }}
               tickFormatter={(value) => `${value}`}
             />
             <YAxis
               dataKey="name"
               type="category"
-              tick={{ fill: "#9CA3AF", fontSize: 10 }}
+              tick={{ fill: "#6B7280", fontSize: 10 }}
               width={60}
             />
             <Tooltip
@@ -61,11 +75,11 @@ export const ProductsChart = ({ data }: ProductsChartProps) => {
                 if (active && payload && payload.length) {
                   const data = payload[0].payload as ProductChartData;
                   return (
-                    <span className="block bg-black/80 border border-white/20 rounded-lg p-3">
-                      <span className="block text-white text-sm font-medium">
+                    <span className="block bg-white/95 border border-purple-200 rounded-lg p-3 shadow-lg">
+                      <span className="block text-gray-900 text-sm font-medium">
                         {data.fullName}
                       </span>
-                      <span className="block text-green-400 text-sm">
+                      <span className="block text-purple-600 text-sm">
                         {data.count} item terjual
                       </span>
                     </span>
@@ -74,10 +88,10 @@ export const ProductsChart = ({ data }: ProductsChartProps) => {
                 return null;
               }}
             />
-            <Bar dataKey="count" barSize={20} fill="#10B981" />
+            <Bar dataKey="count" barSize={20} fill="#8B5CF6" />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-    </div>
+    </motion.div>
   );
 };

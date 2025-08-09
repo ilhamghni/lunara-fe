@@ -1,7 +1,22 @@
 "use client";
 
 import { Input } from "@/components/ui/input";
-import { Sparkles, Send, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { motion } from "framer-motion";
+import {
+  Sparkles,
+  Send,
+  Loader2,
+  Calendar as CalendarIcon,
+  Filter,
+  TrendingUp,
+  BarChart3,
+} from "lucide-react";
 import React, { useState, useEffect } from "react";
 import { analyticsChat } from "@/modules/analytics/api/analyticsChat.api";
 import {
@@ -27,20 +42,17 @@ import { TransactionChart } from "@/modules/analytics/components/TransactionChar
 import { CategoryChart } from "@/modules/analytics/components/CategoryChart";
 import { ProductsChart } from "@/modules/analytics/components/ProductsChart";
 import { GrowthChart } from "@/modules/analytics/components/GrowthChart";
-import { DatePicker } from "antd";
-import "@ant-design/v5-patch-for-react-19";
-import dayjs from "dayjs";
-
-const { RangePicker } = DatePicker;
 
 const getDefaultDateRange = () => {
-  const endDate = dayjs().format("YYYY-MM-DD");
-  const startDate = dayjs().subtract(7, "day").format("YYYY-MM-DD");
+  const endDate = new Date().toISOString().split("T")[0];
+  const startDate = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .split("T")[0];
   return { start_date: startDate, end_date: endDate };
 };
 
 const getTodayDateRange = () => {
-  const today = dayjs().format("YYYY-MM-DD");
+  const today = new Date().toISOString().split("T")[0];
   return { start_date: today, end_date: today };
 };
 
@@ -49,14 +61,18 @@ const getAllTimeDateRange = () => {
 };
 
 const getLastWeekDateRange = () => {
-  const endDate = dayjs().format("YYYY-MM-DD");
-  const startDate = dayjs().subtract(7, "day").format("YYYY-MM-DD");
+  const endDate = new Date().toISOString().split("T")[0];
+  const startDate = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .split("T")[0];
   return { start_date: startDate, end_date: endDate };
 };
 
 const getLastMonthDateRange = () => {
-  const endDate = dayjs().format("YYYY-MM-DD");
-  const startDate = dayjs().subtract(30, "day").format("YYYY-MM-DD");
+  const endDate = new Date().toISOString().split("T")[0];
+  const startDate = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .split("T")[0];
   return { start_date: startDate, end_date: endDate };
 };
 
@@ -162,225 +178,357 @@ const SalesAnalytics = () => {
   };
 
   return (
-    <div className="md:pl-10 p-4 md:p-6 z-10 relative">
-      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start mb-6 md:mb-8 space-y-6 lg:space-y-0 lg:space-x-8">
-        <div className="flex-1">
-          <h1 className="text-2xl md:text-4xl font-bold text-white">
-            Analytics
-          </h1>
+    <div className="md:pl-10">
+      <div className="p-4 flex flex-col space-y-6 w-full">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-row items-center justify-between"
+        >
+          <div className="flex flex-row items-center space-x-4">
+            <h1 className="text-4xl font-bold text-gray-900">Analisis Usaha</h1>
+          </div>
+        </motion.div>
 
-          <p className="text-white/60 text-sm mt-2">
-            Pantau performa penjualan Anda dan dapatkan insight untuk
-            mengoptimalkan bisnis Anda.
-          </p>
-
-          <p className="text-white mt-3 text-sm md:text-base">
-            Tanyakan tentang performa produk atau tren penjualan, semua
-            dijelaskan oleh AI.
-          </p>
-          <form onSubmit={handleSubmit} className="relative mt-2">
-            <Sparkles className="absolute left-3 top-1/2 -translate-y-1/2 text-white w-4 h-4 md:w-5 md:h-5 z-10" />
-            <Input
-              value={question}
-              onChange={(e) => setQuestion(e.target.value)}
-              onKeyPress={handleKeyPress}
-              placeholder=""
-              className="pl-8 md:pl-10 pr-10 md:pr-12 border rounded-xl bg-gradient-to-r from-gray-800/40 to-gray-700/40 w-full text-sm md:text-base h-10 md:h-12"
-              disabled={isLoading}
-            />
-            {!question && (
-              <div className="absolute left-10 md:left-10 top-1/2 -translate-y-1/2 pointer-events-none overflow-hidden w-full pr-10 md:pr-12">
-                <div className="relative h-5 md:h-6">
-                  <div
-                    className={`absolute top-0 left-0 text-gray-400 text-xs md:text-sm whitespace-nowrap transition-all duration-500 ease-in-out ${
-                      isAnimating
-                        ? "transform -translate-y-6 opacity-0"
-                        : "transform translate-y-0 opacity-100"
-                    }`}
-                  >
-                    {suggestions[currentSuggestion]}
-                  </div>
-                  <div
-                    className={`absolute top-0 left-0 text-gray-400 text-xs md:text-sm whitespace-nowrap transition-all duration-500 ease-in-out ${
-                      isAnimating
-                        ? "transform translate-y-0 opacity-100"
-                        : "transform translate-y-6 opacity-0"
-                    }`}
-                  >
-                    {suggestions[nextSuggestion]}
-                  </div>
+        {/* Analytics Input Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="bg-white/90 backdrop-blur-xl border border-purple-200/50 rounded-xl p-6 shadow-lg"
+        >
+          <div className="flex flex-col space-y-6">
+            {/* Header and Filter in same row */}
+            <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start space-y-4 lg:space-y-0 lg:space-x-8">
+              <div className="flex items-center space-x-2">
+                <div className="p-2 bg-purple-500/10 rounded-lg">
+                  <BarChart3 className="w-5 h-5 text-purple-600" />
+                </div>
+                <div>
+                  <h2 className="text-gray-900 font-semibold text-lg">
+                    AI Analytics Assistant
+                  </h2>
+                  <p className="text-gray-600 text-sm">
+                    Tanyakan tentang performa usaha dan dapatkan insight
+                    mendalam
+                  </p>
                 </div>
               </div>
-            )}
-            <button
-              type="submit"
-              disabled={isLoading || !question.trim()}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors disabled:opacity-50"
-            >
-              {isLoading ? (
-                <Loader2 className="w-4 h-4 md:w-5 md:h-5 animate-spin" />
-              ) : (
-                <Send className="w-4 h-4 md:w-5 md:h-5" />
-              )}
-            </button>
-          </form>
 
-          {error && (
-            <div className="mt-6 bg-red-500/10 backdrop-blur-xl border border-red-500/20 rounded-2xl p-6">
-              <p className="text-red-400">{error}</p>
+              {/* Date Range Filter Popup */}
+              <div className="lg:min-w-[280px]">
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className="w-full justify-start text-left font-normal border-purple-200 hover:border-purple-400 hover:bg-purple-50"
+                    >
+                      <Filter className="mr-2 h-4 w-4 text-purple-500" />
+                      <CalendarIcon className="mr-2 h-4 w-4 text-purple-500" />
+                      {dateRange.start_date && dateRange.end_date
+                        ? `${dateRange.start_date} - ${dateRange.end_date}`
+                        : dateRange.start_date === dateRange.end_date &&
+                          dateRange.start_date
+                        ? "Hari Ini"
+                        : !dateRange.start_date && !dateRange.end_date
+                        ? "Semua Waktu"
+                        : "Pilih Periode"}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-80 p-4" align="end">
+                    <div className="space-y-4">
+                      <div className="flex items-center space-x-2">
+                        <CalendarIcon className="w-4 h-4 text-purple-500" />
+                        <h4 className="text-gray-900 font-medium text-sm">
+                          Filter Periode Data
+                        </h4>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <Button
+                          variant={
+                            dateRange.start_date ===
+                              new Date().toISOString().split("T")[0] &&
+                            dateRange.end_date ===
+                              new Date().toISOString().split("T")[0]
+                              ? "default"
+                              : "outline"
+                          }
+                          onClick={() => setDateRange(getTodayDateRange())}
+                          className="text-xs"
+                          size="sm"
+                        >
+                          Hari Ini
+                        </Button>
+                        <Button
+                          variant={
+                            dateRange.start_date ===
+                              new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+                                .toISOString()
+                                .split("T")[0] &&
+                            dateRange.end_date ===
+                              new Date().toISOString().split("T")[0]
+                              ? "default"
+                              : "outline"
+                          }
+                          onClick={() => setDateRange(getLastWeekDateRange())}
+                          className="text-xs"
+                          size="sm"
+                        >
+                          7 Hari
+                        </Button>
+                        <Button
+                          variant={
+                            dateRange.start_date ===
+                              new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)
+                                .toISOString()
+                                .split("T")[0] &&
+                            dateRange.end_date ===
+                              new Date().toISOString().split("T")[0]
+                              ? "default"
+                              : "outline"
+                          }
+                          onClick={() => setDateRange(getLastMonthDateRange())}
+                          className="text-xs"
+                          size="sm"
+                        >
+                          30 Hari
+                        </Button>
+                        <Button
+                          variant={
+                            !dateRange.start_date && !dateRange.end_date
+                              ? "default"
+                              : "outline"
+                          }
+                          onClick={() => setDateRange(getAllTimeDateRange())}
+                          className="text-xs"
+                          size="sm"
+                        >
+                          Semua
+                        </Button>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium text-gray-700">
+                          Custom Range:
+                        </label>
+                        <div className="flex space-x-2">
+                          <input
+                            type="date"
+                            value={dateRange.start_date || ""}
+                            onChange={(e) =>
+                              setDateRange({
+                                ...dateRange,
+                                start_date: e.target.value,
+                              })
+                            }
+                            className="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                          />
+                          <input
+                            type="date"
+                            value={dateRange.end_date || ""}
+                            onChange={(e) =>
+                              setDateRange({
+                                ...dateRange,
+                                end_date: e.target.value,
+                              })
+                            }
+                            className="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </PopoverContent>
+                </Popover>
+              </div>
             </div>
-          )}
 
-          {analyticsResponse && analyticsResponse.success && (
-            <div className="mt-6 space-y-6">
-              {analyticsResponse.answer && (
-                <ChatAnalyticsAnswer answer={analyticsResponse.answer} />
-              )}
-
-              {analyticsResponse.key_insights &&
-                analyticsResponse.key_insights.length > 0 && (
-                  <ChatKeyInsights insights={analyticsResponse.key_insights} />
-                )}
-
-              {analyticsResponse.requires_chart &&
-                analyticsResponse.chart_data &&
-                analyticsResponse.chart_type && (
-                  <ChatDynamicChart
-                    chartType={analyticsResponse.chart_type}
-                    data={analyticsResponse.chart_data}
-                    title={analyticsResponse.chart_title}
-                  />
-                )}
-
-              {analyticsResponse.message && (
-                <div className="bg-blue-500/10 backdrop-blur-xl border border-blue-500/20 rounded-2xl p-6">
-                  <p className="text-blue-400">{analyticsResponse.message}</p>
+            {/* Input Form - Full Width */}
+            <form onSubmit={handleSubmit} className="relative">
+              <Sparkles className="absolute left-3 top-1/2 -translate-y-1/2 text-purple-500 w-5 h-5 z-10" />
+              <Input
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                onKeyPress={handleKeyPress}
+                placeholder=""
+                className="pl-12 pr-12 border rounded-xl bg-gray-50/50 w-full text-base h-12 border-purple-200/50 focus:border-purple-400 focus:ring-purple-400/20"
+                disabled={isLoading}
+              />
+              {!question && (
+                <div className="absolute left-12 top-1/2 -translate-y-1/2 pointer-events-none overflow-hidden w-full pr-12">
+                  <div className="relative h-6">
+                    <div
+                      className={`absolute top-0 left-0 text-gray-400 text-sm whitespace-nowrap transition-all duration-500 ease-in-out ${
+                        isAnimating
+                          ? "transform -translate-y-6 opacity-0"
+                          : "transform translate-y-0 opacity-100"
+                      }`}
+                    >
+                      {suggestions[currentSuggestion]}
+                    </div>
+                    <div
+                      className={`absolute top-0 left-0 text-gray-400 text-sm whitespace-nowrap transition-all duration-500 ease-in-out ${
+                        isAnimating
+                          ? "transform translate-y-0 opacity-100"
+                          : "transform translate-y-6 opacity-0"
+                      }`}
+                    >
+                      {suggestions[nextSuggestion]}
+                    </div>
+                  </div>
                 </div>
               )}
+              <button
+                type="submit"
+                disabled={isLoading || !question.trim()}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-purple-500 hover:text-purple-700 transition-colors disabled:opacity-50"
+              >
+                {isLoading ? (
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                ) : (
+                  <Send className="w-5 h-5" />
+                )}
+              </button>
+            </form>
+
+            {error && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-red-50 border border-red-200 rounded-xl p-4"
+              >
+                <p className="text-red-600">{error}</p>
+              </motion.div>
+            )}
+
+            {analyticsResponse && analyticsResponse.success && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                className="space-y-4"
+              >
+                {/* Chat Answer and Key Insights - Side by side layout */}
+                {(analyticsResponse.answer ||
+                  (analyticsResponse.key_insights &&
+                    analyticsResponse.key_insights.length > 0)) && (
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    {analyticsResponse.answer && (
+                      <motion.div
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.2, duration: 0.4 }}
+                      >
+                        <ChatAnalyticsAnswer
+                          answer={analyticsResponse.answer}
+                        />
+                      </motion.div>
+                    )}
+
+                    {analyticsResponse.key_insights &&
+                      analyticsResponse.key_insights.length > 0 && (
+                        <motion.div
+                          initial={{ opacity: 0, x: 20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.3, duration: 0.4 }}
+                        >
+                          <ChatKeyInsights
+                            insights={analyticsResponse.key_insights}
+                          />
+                        </motion.div>
+                      )}
+                  </div>
+                )}
+
+                {analyticsResponse.requires_chart &&
+                  analyticsResponse.chart_data &&
+                  analyticsResponse.chart_type && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.4, duration: 0.4 }}
+                    >
+                      <ChatDynamicChart
+                        chartType={analyticsResponse.chart_type}
+                        data={analyticsResponse.chart_data}
+                        title={analyticsResponse.chart_title}
+                      />
+                    </motion.div>
+                  )}
+
+                {analyticsResponse.message && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5, duration: 0.4 }}
+                    className="bg-blue-50 border border-blue-200 rounded-xl p-4"
+                  >
+                    <p className="text-blue-600">{analyticsResponse.message}</p>
+                  </motion.div>
+                )}
+              </motion.div>
+            )}
+          </div>
+        </motion.div>
+
+        {/* Analytics Dashboard */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+        >
+          <div className="flex items-center space-x-2 mb-6">
+            <div className="p-2 bg-blue-500/10 rounded-lg">
+              <TrendingUp className="w-5 h-5 text-blue-600" />
+            </div>
+            <div>
+              <h2 className="text-gray-900 font-semibold text-xl">
+                Dashboard Analisis
+              </h2>
+              <p className="text-gray-600 text-sm">
+                Insight mendalam performa usaha Anda
+              </p>
+            </div>
+          </div>
+
+          {/* Loading and Error States */}
+          {dashboardLoading && (
+            <div className="flex justify-center items-center py-12 bg-white/90 backdrop-blur-xl border border-purple-200/50 rounded-xl">
+              <Loader2 className="w-8 h-8 animate-spin text-purple-500" />
+              <span className="ml-3 text-gray-600">
+                Memuat data analytics...
+              </span>
             </div>
           )}
-        </div>
-        <div className="bg-gradient-to-br from-white/10 via-white/5 to-white/0 backdrop-blur-2xl border border-white/20 rounded-2xl p-4 md:p-6 w-full lg:min-w-[320px] lg:max-w-[360px] shadow-2xl">
-          <div className="flex items-center space-x-2 mb-4">
-            <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
-            <h4 className="text-white font-semibold text-base md:text-lg">
-              Periode Data
-            </h4>
-          </div>
-          <div className="space-y-4">
-            <div className="relative">
-              <RangePicker
-                value={
-                  dateRange.start_date && dateRange.end_date
-                    ? [dayjs(dateRange.start_date), dayjs(dateRange.end_date)]
-                    : null
-                }
-                onChange={(dates) => {
-                  if (dates && dates[0] && dates[1]) {
-                    setDateRange({
-                      start_date: dates[0].format("YYYY-MM-DD"),
-                      end_date: dates[1].format("YYYY-MM-DD"),
-                    });
-                  }
-                }}
-                allowClear
-                defaultValue={[dayjs().subtract(7, "day"), dayjs()]}
-                className="w-full h-9 md:h-10 bg-white/5 border-white/20 rounded-lg text-white hover:bg-white/10 transition-all duration-200"
-                style={{
-                  backgroundColor: "rgba(255, 255, 255, 0.05)",
-                  borderColor: "rgba(255, 255, 255, 0.2)",
-                  color: "white",
-                }}
+
+          {dashboardError && (
+            <div className="mb-6 bg-red-50 border border-red-200 rounded-xl p-6">
+              <p className="text-red-600">{dashboardError}</p>
+            </div>
+          )}
+
+          {!dashboardLoading && !dashboardError && (
+            <div className="space-y-6">
+              {/* Key Metrics Cards */}
+              <MetricsCards metrics={dashboardMetrics} />
+
+              {/* Additional Analytics Summary */}
+              <SummaryCards
+                categoryBreakdown={categoryBreakdown}
+                topProducts={topProducts}
               />
+
+              {/* Charts Grid */}
+              <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                <TransactionChart data={transactionsOverTime} />
+                <CategoryChart data={categoryBreakdown} />
+                <ProductsChart data={topProducts} />
+                <GrowthChart data={transactionsOverTime} />
+              </div>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 mb-3">
-              <button
-                onClick={() => setDateRange(getTodayDateRange())}
-                className={`px-2 md:px-3 py-1.5 md:py-2 rounded-lg font-medium text-xs transition-all duration-300 transform hover:scale-105 ${
-                  dateRange.start_date === dayjs().format("YYYY-MM-DD") &&
-                  dateRange.end_date === dayjs().format("YYYY-MM-DD")
-                    ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-lg shadow-blue-500/25 border border-blue-400/50"
-                    : "bg-white/5 text-white/80 border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20"
-                }`}
-              >
-                Hari Ini
-              </button>
-              <button
-                onClick={() => setDateRange(getLastWeekDateRange())}
-                className={`px-2 md:px-3 py-1.5 md:py-2 rounded-lg font-medium text-xs transition-all duration-300 transform hover:scale-105 ${
-                  dateRange.start_date ===
-                    dayjs().subtract(7, "day").format("YYYY-MM-DD") &&
-                  dateRange.end_date === dayjs().format("YYYY-MM-DD")
-                    ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-lg shadow-blue-500/25 border border-blue-400/50"
-                    : "bg-white/5 text-white/80 border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20"
-                }`}
-              >
-                7 Hari
-              </button>
-              <button
-                onClick={() => setDateRange(getLastMonthDateRange())}
-                className={`px-2 md:px-3 py-1.5 md:py-2 rounded-lg font-medium text-xs transition-all duration-300 transform hover:scale-105 ${
-                  dateRange.start_date ===
-                    dayjs().subtract(30, "day").format("YYYY-MM-DD") &&
-                  dateRange.end_date === dayjs().format("YYYY-MM-DD")
-                    ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-lg shadow-blue-500/25 border border-blue-400/50"
-                    : "bg-white/5 text-white/80 border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20"
-                }`}
-              >
-                30 Hari
-              </button>
-              <button
-                onClick={() => setDateRange(getAllTimeDateRange())}
-                className={`px-2 md:px-3 py-1.5 md:py-2 rounded-lg font-medium text-xs transition-all duration-300 transform hover:scale-105 ${
-                  !dateRange.start_date && !dateRange.end_date
-                    ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-lg shadow-blue-500/25 border border-blue-400/50"
-                    : "bg-white/5 text-white/80 border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20"
-                }`}
-              >
-                Semua
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="flex flex-col pt-6 md:pt-8">
-        <p className="pb-4 text-white text-lg md:text-xl">Dashboard Analitik</p>
-
-        {/* Loading and Error States */}
-        {dashboardLoading && (
-          <div className="flex justify-center items-center py-8">
-            <Loader2 className="w-6 h-6 md:w-8 md:h-8 animate-spin text-white" />
-            <span className="ml-2 text-white text-sm md:text-base">
-              Loading dashboard data...
-            </span>
-          </div>
-        )}
-
-        {dashboardError && (
-          <div className="mb-6 bg-red-500/10 backdrop-blur-xl border border-red-500/20 rounded-2xl p-4 md:p-6">
-            <p className="text-red-400 text-sm md:text-base">
-              {dashboardError}
-            </p>
-          </div>
-        )}
-
-        {/* Key Metrics Cards */}
-        <MetricsCards metrics={dashboardMetrics} />
-
-        {/* Additional Analytics Summary */}
-        <SummaryCards
-          categoryBreakdown={categoryBreakdown}
-          topProducts={topProducts}
-        />
-
-        {/* Charts Grid */}
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 md:gap-6">
-          <TransactionChart data={transactionsOverTime} />
-          <CategoryChart data={categoryBreakdown} />
-          <ProductsChart data={topProducts} />
-          <GrowthChart data={transactionsOverTime} />
-        </div>
+          )}
+        </motion.div>
       </div>
     </div>
   );

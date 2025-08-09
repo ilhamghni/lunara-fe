@@ -53,7 +53,7 @@ export function CategoryCombobox({
           role="combobox"
           aria-expanded={open}
           className={cn(
-            "w-full justify-between bg-white/5 border-white/20 text-white hover:bg-white/10 text-sm sm:text-base",
+            "w-full justify-between bg-white border-purple-200 text-gray-800 hover:bg-purple-50 text-sm sm:text-base",
             className
           )}
         >
@@ -63,15 +63,15 @@ export function CategoryCombobox({
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-full p-0 bg-gray-800 border-white/20">
+      <PopoverContent className="w-full p-0 bg-white border-purple-200 shadow-lg">
         <Command>
           <CommandInput
             placeholder={`Cari kategori ${
               type === "income" ? "pemasukan" : "pengeluaran"
             }...`}
-            className="text-white text-sm"
+            className="text-gray-800 text-sm"
           />
-          <CommandEmpty className="text-gray-400 text-sm py-4 px-2">
+          <CommandEmpty className="text-gray-600 text-sm py-4 px-2">
             Kategori tidak ditemukan.
           </CommandEmpty>
           <CommandGroup>
@@ -87,7 +87,7 @@ export function CategoryCombobox({
                   );
                   setOpen(false);
                 }}
-                className="text-white hover:bg-white/10 cursor-pointer text-sm"
+                className="text-gray-800 hover:bg-purple-50 cursor-pointer text-sm"
               >
                 <Check
                   className={cn(
@@ -102,14 +102,14 @@ export function CategoryCombobox({
             ))}
             {onAddNew && (
               <>
-                <div className="border-t border-white/10 my-1" />
+                <div className="border-t border-purple-200 my-1" />
                 {onRefresh && (
                   <CommandItem
                     onSelect={() => {
                       setOpen(false);
                       onRefresh();
                     }}
-                    className="text-green-400 hover:bg-green-500/10 cursor-pointer text-sm"
+                    className="text-green-600 hover:bg-green-50 cursor-pointer text-sm"
                   >
                     <RefreshCw className="mr-2 h-4 w-4" />
                     Refresh kategori
@@ -120,7 +120,7 @@ export function CategoryCombobox({
                     setOpen(false);
                     onAddNew();
                   }}
-                  className="text-blue-400 hover:bg-blue-500/10 cursor-pointer text-sm"
+                  className="text-purple-600 hover:bg-purple-50 cursor-pointer text-sm"
                 >
                   <Plus className="mr-2 h-4 w-4" />
                   Tambah kategori baru

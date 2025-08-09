@@ -328,26 +328,95 @@ export default function ExportDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl bg-gray-900 border-white/20 text-white mx-4">
-        <DialogHeader>
-          <DialogTitle className="text-lg sm:text-2xl font-bold flex items-center">
-            <Download className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-blue-400" />
-            Ekspor Laporan Keuangan
-            <Badge
-              variant="outline"
-              className="ml-2 border-blue-500/50 text-blue-300 text-xs"
+      <DialogContent className="max-w-2xl bg-gradient-to-br from-gray-900/95 via-purple-900/90 to-gray-900/95 backdrop-blur-xl border border-white/20 text-white mx-4 shadow-2xl">
+        {/* Animated Background */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          {/* Floating Particles */}
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-1 h-1 bg-purple-400/40 rounded-full"
+              animate={{
+                y: [0, -30, 0],
+                x: [0, Math.random() * 40 - 20, 0],
+                opacity: [0.2, 0.8, 0.2],
+              }}
+              transition={{
+                duration: 4 + i * 0.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+              }}
+            />
+          ))}
+
+          {/* Wavy Gradients */}
+          <motion.div
+            className="absolute inset-0 bg-gradient-to-br from-purple-600/20 via-transparent to-blue-600/20"
+            animate={{
+              background: [
+                "linear-gradient(45deg, rgba(139, 92, 246, 0.2), transparent, rgba(59, 130, 246, 0.2))",
+                "linear-gradient(45deg, rgba(59, 130, 246, 0.2), transparent, rgba(139, 92, 246, 0.2))",
+                "linear-gradient(45deg, rgba(139, 92, 246, 0.2), transparent, rgba(59, 130, 246, 0.2))",
+              ],
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+        </div>
+
+        <DialogHeader className="relative z-10">
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.3 }}
+            className="flex items-center justify-center"
+          >
+            <motion.div
+              className="p-3 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 shadow-lg"
+              whileHover={{ scale: 1.05, rotate: 5 }}
+              transition={{ duration: 0.2 }}
             >
-              Opsi Ekspor
-            </Badge>
+              <Download className="w-6 h-6 text-white" />
+            </motion.div>
+          </motion.div>
+
+          <DialogTitle className="text-2xl font-bold text-center">
+            <motion.span
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.3 }}
+            >
+              Ekspor Laporan Keuangan
+            </motion.span>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2, duration: 0.3 }}
+              className="flex justify-center mt-2"
+            >
+              <Badge
+                variant="outline"
+                className="border-blue-400/50 text-blue-300 bg-blue-500/20 text-sm"
+              >
+                Opsi Ekspor
+              </Badge>
+            </motion.div>
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-6">
+        <div className="space-y-6 relative z-10">
           {/* Export Format */}
-          <Card className="bg-black/20 border-white/10">
+          <Card className="bg-black/20 border-white/10 backdrop-blur-sm">
             <CardContent className="p-4 space-y-4">
               <h3 className="text-base sm:text-lg font-semibold text-white flex items-center">
-                <FileText className="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-blue-400" />
+                <FileText className="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-purple-400" />
                 Format Ekspor
               </h3>
 
@@ -380,19 +449,19 @@ export default function ExportDialog({
                     <div
                       className={`p-3 rounded-lg border cursor-pointer transition-all ${
                         exportFormat === format.value
-                          ? "border-blue-500 bg-blue-500/10"
-                          : "border-white/20 hover:border-white/40"
+                          ? "border-purple-500/50 bg-purple-500/20 shadow-lg"
+                          : "border-white/20 hover:border-purple-400/50 hover:bg-white/5"
                       }`}
                       onClick={() =>
                         setExportFormat(format.value as ExportFormat)
                       }
                     >
                       <div className="text-center">
-                        <format.icon className="w-6 h-6 sm:w-8 sm:h-8 mx-auto mb-2 text-white" />
+                        <format.icon className="w-6 h-6 sm:w-8 sm:h-8 mx-auto mb-2 text-purple-400" />
                         <h4 className="font-medium text-white text-sm">
                           {format.label}
                         </h4>
-                        <p className="text-xs text-white/60">{format.desc}</p>
+                        <p className="text-xs text-gray-300">{format.desc}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -402,30 +471,31 @@ export default function ExportDialog({
           </Card>
 
           {/* Export Type */}
-          <Card className="bg-black/20 border-white/10">
-            <CardContent className="p-4 space-y-4">
-              <h3 className="text-lg font-semibold text-white flex items-center">
-                <Filter className="w-5 h-5 mr-2 text-purple-400" />
-                Export Type
+          <Card className="bg-gradient-to-br from-purple-600/20 via-transparent to-blue-600/20 border-purple-200">
+            <CardContent className="p-4 space-y-4 items-center justify-center mx-auto">
+              <h3 className="text-lg font-semibold text-white flex items-center justify-center">
+                <Filter className="w-5 h-5 mr-2 text-white" />
+                Format Download
               </h3>
 
               <Select
                 value={exportType}
                 onValueChange={(value) => setExportType(value as ExportType)}
+                
               >
-                <SelectTrigger className="bg-white/5 border-white/20 text-white">
+                <SelectTrigger className="bg-white border-purple-200 text-gray-800">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-gray-800 border-white/20">
+                <SelectContent className="bg-white border-purple-200">
                   <SelectItem
                     value="summary"
-                    className="text-white hover:bg-white/10"
+                    className="text-gray-800 hover:bg-purple-50"
                   >
                     Summary Only
                   </SelectItem>
                   <SelectItem
                     value="detailed"
-                    className="text-white hover:bg-white/10"
+                    className="text-gray-800 hover:bg-purple-50"
                   >
                     All Data (Combined)
                   </SelectItem>
@@ -450,10 +520,10 @@ export default function ExportDialog({
 
                 <div className="space-y-3">
                   {[
-                    { key: "summary", label: "Financial Summary" },
-                    { key: "income", label: "Income Records" },
-                    { key: "expenses", label: "Expense Records" },
-                    { key: "profit", label: "Profit Records" },
+                    { key: "summary", label: "Ringkasan Keuangan" },
+                    { key: "income", label: "Catatan Pemasukan" },
+                    { key: "expenses", label: "Catatan Pengeluaran" },
+                    { key: "profit", label: "Catatan Laba" },
                   ].map(({ key, label }) => (
                     <label key={key} className="flex items-center space-x-3">
                       <input
@@ -480,24 +550,24 @@ export default function ExportDialog({
               variant="outline"
               onClick={onClose}
               disabled={loading}
-              className="border-white/20 text-white hover:bg-white/10"
+              className="bg-white/10 border-white/30 text-white hover:bg-white/20 transition-all duration-300"
             >
-              Cancel
+              Batal
             </Button>
             <Button
               onClick={handleExport}
               disabled={loading}
-              className="bg-blue-600 hover:bg-blue-700"
+              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold shadow-lg transition-all duration-300"
             >
               {loading ? (
                 <div className="flex items-center">
                   <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                  Exporting...
+                  Mengekspor...
                 </div>
               ) : (
                 <div className="flex items-center">
                   <Download className="w-4 h-4 mr-2" />
-                  Export Report
+                  Ekspor Laporan
                 </div>
               )}
             </Button>

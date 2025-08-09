@@ -83,18 +83,18 @@ export default function AdvancedFilters({
       animate={{ opacity: 1, y: 0 }}
       className="mb-6"
     >
-      <Card className="bg-black/20 border-white/10 backdrop-blur-xl">
+      <Card className="bg-white/90 border-purple-200 backdrop-blur-xl shadow-lg">
         <CardContent className="p-4">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center space-x-2">
-              <Filter className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
-              <h3 className="text-base sm:text-lg font-semibold text-white">
+              <Filter className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600" />
+              <h3 className="text-base sm:text-lg font-semibold text-gray-800">
                 Filter Lanjutan
               </h3>
               {getActiveFiltersCount() > 0 && (
                 <Badge
                   variant="secondary"
-                  className="bg-blue-500/20 text-blue-300 text-xs"
+                  className="bg-purple-100 text-purple-700 text-xs"
                 >
                   {getActiveFiltersCount()} aktif
                 </Badge>
@@ -104,7 +104,7 @@ export default function AdvancedFilters({
               variant="outline"
               size="sm"
               onClick={resetFilters}
-              className="border-white/20 text-white hover:bg-white/10 bg-transparent text-xs sm:text-sm"
+              className="border-purple-200 text-gray-800 hover:bg-purple-50 bg-transparent text-xs sm:text-sm"
             >
               <X className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
               Reset
@@ -114,7 +114,7 @@ export default function AdvancedFilters({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Search */}
             <div className="space-y-2 sm:col-span-2 lg:col-span-1">
-              <Label className="text-white/90 flex items-center text-xs sm:text-sm font-medium">
+              <Label className="text-gray-700 flex items-center text-xs sm:text-sm font-medium">
                 <Search className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
                 Pencarian
               </Label>
@@ -156,48 +156,50 @@ export default function AdvancedFilters({
                       endDate: e.target.value,
                     })
                   }
-                  className="bg-white/5 border-white/20 text-white focus:border-blue-400/50 focus:ring-1 focus:ring-blue-400/20 text-xs sm:text-sm"
+                  className="bg-white border-purple-200 text-gray-800 focus:border-purple-400 focus:ring-1 focus:ring-purple-400/20 text-xs sm:text-sm"
                 />
               </div>
             </div>
 
             {/* Category */}
             <div className="space-y-2">
-              <Label className="text-white/90 flex items-center text-sm font-medium">
+              <Label className="text-gray-700 flex items-center text-sm font-medium">
                 <Tag className="w-4 h-4 mr-2" />
-                Category
+                Kategori
               </Label>
               <Select
                 value={filters.category}
                 onValueChange={(value) => updateFilter("category", value)}
               >
-                <SelectTrigger className="bg-white/5 border-white/20 text-white focus:border-blue-400/50 focus:ring-1 focus:ring-blue-400/20">
-                  <SelectValue placeholder="All Categories" />
+                <SelectTrigger className="bg-white border-purple-200 text-gray-800 focus:border-purple-400 focus:ring-1 focus:ring-purple-400/20">
+                  <SelectValue placeholder="Semua Kategori" />
                 </SelectTrigger>
-                <SelectContent className="bg-gray-800 border-white/20">
+                <SelectContent className="bg-white border-purple-200">
                   <SelectItem
                     key="all"
                     value="all"
-                    className="text-white hover:bg-white/10"
+                    className="text-gray-800 hover:bg-purple-50"
                   >
-                    All Categories
+                    Semua Kategori
                   </SelectItem>
                   {allCategories.map((category) => (
                     <SelectItem
                       key={`${category.type}-${category.id}`}
                       value={category.id.toString()}
-                      className="text-white hover:bg-white/10"
+                      className="text-gray-800 hover:bg-purple-50"
                     >
                       <div className="flex items-center space-x-2">
                         <Badge
                           variant="outline"
                           className={`text-xs ${
                             category.type === "income"
-                              ? "border-green-500/50 text-green-300"
-                              : "border-red-500/50 text-red-300"
+                              ? "border-green-200 text-green-700 bg-green-50"
+                              : "border-red-200 text-red-700 bg-red-50"
                           }`}
                         >
-                          {category.type}
+                          {category.type === "income"
+                            ? "Pemasukan"
+                            : "Pengeluaran"}
                         </Badge>
                         <span>{category.name}</span>
                       </div>
@@ -237,22 +239,22 @@ export default function AdvancedFilters({
           </div>
 
           {/* Quick Filters */}
-          <div className="mt-6 pt-4 border-t border-white/10">
+          <div className="mt-6 pt-4 border-t border-purple-200">
             <div className="flex items-center space-x-2 mb-3">
-              <Calendar className="w-4 h-4 text-blue-400" />
-              <span className="text-white/90 text-sm font-medium">
-                Quick Date Filters:
+              <Calendar className="w-4 h-4 text-purple-600" />
+              <span className="text-gray-700 text-sm font-medium">
+                Filter Cepat Tanggal:
               </span>
             </div>
             <div className="flex flex-wrap gap-2">
               {[
                 {
-                  label: "Today",
+                  label: "Hari Ini",
                   startDate: new Date().toISOString().split("T")[0],
                   endDate: new Date().toISOString().split("T")[0],
                 },
                 {
-                  label: "This Week",
+                  label: "Minggu Ini",
                   startDate: new Date(
                     new Date().setDate(
                       new Date().getDate() - new Date().getDay()
@@ -263,7 +265,7 @@ export default function AdvancedFilters({
                   endDate: new Date().toISOString().split("T")[0],
                 },
                 {
-                  label: "This Month",
+                  label: "Bulan Ini",
                   startDate: new Date(
                     new Date().getFullYear(),
                     new Date().getMonth(),
@@ -274,7 +276,7 @@ export default function AdvancedFilters({
                   endDate: new Date().toISOString().split("T")[0],
                 },
                 {
-                  label: "Last Month",
+                  label: "Bulan Lalu",
                   startDate: new Date(
                     new Date().getFullYear(),
                     new Date().getMonth() - 1,
@@ -291,7 +293,7 @@ export default function AdvancedFilters({
                     .split("T")[0],
                 },
                 {
-                  label: "This Year",
+                  label: "Tahun Ini",
                   startDate: new Date(new Date().getFullYear(), 0, 1)
                     .toISOString()
                     .split("T")[0],
@@ -310,9 +312,9 @@ export default function AdvancedFilters({
                     setActivePreset(preset.label);
                   }}
                   className={cn(
-                    "border-white/20 text-white hover:bg-white/10 text-xs bg-transparent hover:border-blue-400/50 transition-all duration-200",
+                    "border-purple-200 text-gray-700 hover:bg-purple-50 text-xs bg-white hover:border-purple-400 transition-all duration-200",
                     activePreset === preset.label &&
-                      "bg-white/10 border-blue-400/50"
+                      "bg-purple-50 border-purple-400 text-purple-700"
                   )}
                 >
                   {preset.label}

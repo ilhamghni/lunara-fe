@@ -32,7 +32,7 @@ const ProblemSolutionSection: React.FC = () => {
       icon: AlertTriangle,
       title: "Analisis Terbatas",
       description:
-        "Kesulitan memahami tren bisnis dan membuat keputusan berdasarkan data historis",
+        "Kesulitan memahami tren usaha dan membuat keputusan berdasarkan data historis",
       severity: "medium",
     },
     {
@@ -46,7 +46,7 @@ const ProblemSolutionSection: React.FC = () => {
       icon: AlertTriangle,
       title: "Prediksi Cash Flow",
       description:
-        "Sulit memprediksi arus kas masa depan untuk perencanaan bisnis",
+        "Sulit memprediksi arus kas masa depan untuk perencanaan usaha",
       severity: "medium",
     },
   ];
@@ -64,7 +64,7 @@ const ProblemSolutionSection: React.FC = () => {
       icon: AreaChart,
       title: "Analitik AI Cerdas",
       description:
-        "AI menganalisis pola bisnis dan memberikan insights untuk optimasi keuangan",
+        "AI menganalisis pola usaha dan memberikan insights untuk optimasi keuangan",
       color: "from-[#10b981] to-[#059669]",
       chartType: "area",
     },
@@ -325,7 +325,7 @@ const ProblemSolutionSection: React.FC = () => {
             Menyelesaikan Masalah
           </h2>
           <p className="text-xl text-[#EDEDF5]/80 max-w-3xl mx-auto">
-            Dari data yang tersebar dan analisis manual menuju insight bisnis
+            Dari data yang tersebar dan analisis manual menuju insight usaha
             yang cerdas dan otomatis
           </p>
         </motion.div>
@@ -466,7 +466,7 @@ const ProblemSolutionSection: React.FC = () => {
         </motion.div>
 
         {/* Call to Action */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: isMobile ? 15 : 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{
@@ -477,7 +477,7 @@ const ProblemSolutionSection: React.FC = () => {
           className="text-center mt-16"
         >
           <p className="text-lg text-[#EDEDF5]/80 mb-8">
-            Mulai transformasi digital bisnis Anda hari ini
+            Mulai transformasi digital usaha Anda hari ini
           </p>
           <motion.button
             whileHover={isMobile ? {} : { scale: 1.05 }}
@@ -487,7 +487,7 @@ const ProblemSolutionSection: React.FC = () => {
           >
             Daftar Sekarang
           </motion.button>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );

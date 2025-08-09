@@ -7,13 +7,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Tag, Plus, Edit, Trash2 } from "lucide-react";
+import { Tag, Plus, Edit2, Trash2, Folder } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IncomeCategory, ExpensesCategory } from "../types";
 
@@ -142,7 +141,7 @@ export default function CategoryManagement({
   const renderCategoryList = (
     categories: (IncomeCategory | ExpensesCategory)[]
   ) => (
-    <div className="space-y-3">
+    <div className="space-y-2">
       <AnimatePresence>
         {categories.map((category, index) => (
           <motion.div
@@ -150,118 +149,66 @@ export default function CategoryManagement({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ delay: index * 0.1, duration: 0.3 }}
-            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.3, delay: index * 0.05 }}
+            className="bg-white border border-purple-200 rounded-lg p-3 shadow-sm hover:shadow-md transition-all duration-200 relative overflow-hidden"
           >
-            <Card className="bg-black/20 border-white/10 hover:bg-black/30 transition-all duration-300 backdrop-blur-sm">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-3">
-                    <motion.div
-                      className={`p-3 rounded-full bg-gradient-to-br ${
-                        activeTab === "income"
-                          ? "from-green-500 to-emerald-600"
-                          : "from-red-500 to-rose-600"
-                      } shadow-lg`}
-                      whileHover={{ scale: 1.1, rotate: 5 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <Tag className="w-4 h-4 text-white" />
-                    </motion.div>
-                    <div>
-                      <motion.h4
-                        className="text-white font-semibold text-lg"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: index * 0.1 + 0.2 }}
-                      >
-                        {category.name}
-                      </motion.h4>
-                      <motion.p
-                        className="text-white/60 text-sm"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: index * 0.1 + 0.3 }}
-                      >
-                        ID: {category.id}
-                      </motion.p>
-                    </div>
-                  </div>
+            {/* Wavy pattern */}
+            <div className="absolute top-0 right-0 w-16 h-16 opacity-5 pointer-events-none">
+              <svg viewBox="0 0 60 60" className="w-full h-full">
+                <path
+                  d="M0,20 Q15,10 30,20 T60,20 L60,60 L0,60 Z"
+                  fill="#8B5CF6"
+                />
+              </svg>
+            </div>
 
-                  <div className="flex items-center space-x-2">
-                    <motion.div
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => handleEditCategory(category)}
-                        className="text-blue-400 hover:text-blue-300 hover:bg-blue-400/20 transition-all duration-300"
-                        disabled={loading}
-                      >
-                        <Edit className="w-4 h-4" />
-                      </Button>
-                    </motion.div>
-                    <motion.div
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => handleDeleteCategory(category)}
-                        className="text-red-400 hover:text-red-300 hover:bg-red-400/20 transition-all duration-300"
-                        disabled={loading}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </motion.div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <div className="flex items-center justify-between relative z-10">
+              <div className="flex-1 min-w-0">
+                <h4 className="text-sm font-medium text-gray-800 truncate">
+                  {category.name}
+                </h4>
+                <p className="text-xs text-gray-500 mt-1">ID: {category.id}</p>
+              </div>
+              <div className="flex items-center space-x-2 ml-3">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => handleEditCategory(category)}
+                  className="h-8 w-8 p-0 text-purple-600 hover:bg-purple-100"
+                >
+                  <Edit2 className="h-3 w-3" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => handleDeleteCategory(category)}
+                  className="h-8 w-8 p-0 text-red-600 hover:bg-red-100"
+                >
+                  <Trash2 className="h-3 w-3" />
+                </Button>
+              </div>
+            </div>
           </motion.div>
         ))}
       </AnimatePresence>
 
       {categories.length === 0 && (
         <motion.div
-          className="text-center py-12"
+          className="text-center py-8"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <motion.div
-            animate={{
-              y: [-5, 5, -5],
-              rotate: [0, 5, -5, 0],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          >
-            <Tag className="w-16 h-16 text-gray-400 opacity-40 mx-auto mb-4" />
-          </motion.div>
-          <motion.p
-            className="text-white/60 text-lg font-medium mb-2"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-          >
-            Tidak ada kategori{" "}
-            {activeTab === "income" ? "pemasukan" : "pengeluaran"} ditemukan
-          </motion.p>
-          <motion.p
-            className="text-white/40 text-sm"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-          >
-            Mulai dengan membuat kategori pertama Anda
-          </motion.p>
+          <div className="bg-purple-50 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+            <Folder className="w-8 h-8 text-purple-400" />
+          </div>
+          <h4 className="text-sm font-medium text-gray-800 mb-2">
+            Belum ada kategori
+          </h4>
+          <p className="text-xs text-gray-500">
+            Tambahkan kategori{" "}
+            {activeTab === "income" ? "pemasukan" : "pengeluaran"} untuk memulai
+          </p>
         </motion.div>
       )}
     </div>
@@ -270,77 +217,101 @@ export default function CategoryManagement({
   return (
     <>
       <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className="max-w-4xl bg-gradient-to-br from-slate-900/95 to-indigo-900/95 border-indigo-500/20 text-white max-h-[90vh] overflow-hidden backdrop-blur-xl">
+        <DialogContent className="max-w-4xl bg-gradient-to-br from-gray-900/95 via-purple-900/90 to-gray-900/95 backdrop-blur-xl border border-white/20 text-white max-h-[90vh] overflow-hidden shadow-2xl">
+          {/* Animated Background */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            {/* Floating Particles */}
+            {[...Array(8)].map((_, i) => (
+              <motion.div
+                key={i}
+                className="absolute w-1 h-1 bg-purple-400/40 rounded-full"
+                animate={{
+                  y: [0, -30, 0],
+                  x: [0, Math.random() * 40 - 20, 0],
+                  opacity: [0.2, 0.8, 0.2],
+                }}
+                transition={{
+                  duration: 4 + i * 0.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  top: `${Math.random() * 100}%`,
+                }}
+              />
+            ))}
+
+            {/* Wavy Gradients */}
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-br from-purple-600/20 via-transparent to-blue-600/20"
+              animate={{
+                background: [
+                  "linear-gradient(45deg, rgba(139, 92, 246, 0.2), transparent, rgba(59, 130, 246, 0.2))",
+                  "linear-gradient(45deg, rgba(59, 130, 246, 0.2), transparent, rgba(139, 92, 246, 0.2))",
+                  "linear-gradient(45deg, rgba(139, 92, 246, 0.2), transparent, rgba(59, 130, 246, 0.2))",
+                ],
+              }}
+              transition={{
+                duration: 6,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+          </div>
+
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="relative"
+            className="relative z-10"
           >
-            {/* Background particles */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              {[...Array(8)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="absolute w-2 h-2 bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full opacity-20"
-                  animate={{
-                    y: [-20, -40, -20],
-                    x: [-10, 10, -10],
-                    scale: [1, 1.2, 1],
-                    opacity: [0.2, 0.4, 0.2],
-                  }}
-                  transition={{
-                    duration: 5,
-                    delay: i * 0.6,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  style={{
-                    left: `${Math.random() * 100}%`,
-                    top: `${Math.random() * 100}%`,
-                  }}
-                />
-              ))}
-            </div>
-
-            <DialogHeader className="relative z-10">
+            <DialogHeader className="relative z-10 pb-6">
               <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 0.1, duration: 0.3 }}
+                className="flex items-center justify-center"
               >
-                <DialogTitle className="text-xl sm:text-2xl font-bold flex items-center">
-                  <motion.div
-                    className="p-2 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg mr-3"
-                    whileHover={{ scale: 1.05, rotate: 5 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Tag className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                  </motion.div>
-                  Manajemen Kategori
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.3, duration: 0.3 }}
-                    className="ml-3"
-                  >
-                    <Badge
-                      variant="outline"
-                      className="border-indigo-500/50 text-indigo-300 bg-indigo-500/10 text-xs"
-                    >
-                      Kategori Keuangan
-                    </Badge>
-                  </motion.div>
-                </DialogTitle>
+                <motion.div
+                  className="p-3 rounded-full bg-gradient-to-br from-purple-500 to-violet-600 shadow-lg"
+                  whileHover={{ scale: 1.05, rotate: 5 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Tag className="w-6 h-6 text-white" />
+                </motion.div>
               </motion.div>
+
+              <DialogTitle className="text-2xl font-bold text-center">
+                <motion.span
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2, duration: 0.3 }}
+                >
+                  Manajemen Kategori
+                </motion.span>
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.3, duration: 0.3 }}
+                  className="flex justify-center mt-2"
+                >
+                  <Badge
+                    variant="outline"
+                    className="border-purple-400/50 text-purple-300 bg-purple-500/20 text-sm"
+                  >
+                    Kategori Keuangan
+                  </Badge>
+                </motion.div>
+              </DialogTitle>
             </DialogHeader>
 
             <div
               className="space-y-6 mt-6 max-h-[70vh] overflow-y-auto pr-2 custom-scrollbar"
               style={{
                 scrollbarWidth: "thin",
-                scrollbarColor: "rgba(99, 102, 241, 0.6) rgba(30, 41, 59, 0.2)",
+                scrollbarColor: "rgba(147, 51, 234, 0.6) rgba(30, 41, 59, 0.2)",
               }}
             >
               <style
@@ -355,12 +326,12 @@ export default function CategoryManagement({
                     margin: 4px;
                   }
                   .custom-scrollbar::-webkit-scrollbar-thumb {
-                    background: linear-gradient(135deg, rgba(99, 102, 241, 0.6), rgba(139, 92, 246, 0.6));
+                    background: linear-gradient(135deg, rgba(147, 51, 234, 0.6), rgba(168, 85, 247, 0.6));
                     border-radius: 10px;
                     border: 1px solid rgba(255, 255, 255, 0.1);
                   }
                   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-                    background: linear-gradient(135deg, rgba(99, 102, 241, 0.8), rgba(139, 92, 246, 0.8));
+                    background: linear-gradient(135deg, rgba(147, 51, 234, 0.8), rgba(168, 85, 247, 0.8));
                   }
                 `,
                 }}
@@ -377,18 +348,18 @@ export default function CategoryManagement({
                   }
                 >
                   <div className="flex justify-between items-center">
-                    <TabsList className="grid w-full max-w-md grid-cols-2 bg-black/20 border border-white/10 backdrop-blur-sm">
+                    <TabsList className="grid w-full max-w-md grid-cols-2 bg-black/20 border border-white/10 backdrop-blur-sm rounded-xl">
                       <TabsTrigger
                         value="income"
-                        className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-green-600 data-[state=active]:to-emerald-600 data-[state=active]:text-white transition-all duration-300 text-white text-xs sm:text-sm"
+                        className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-green-600 data-[state=active]:to-emerald-600 data-[state=active]:text-white transition-all duration-300 text-white/70 hover:text-white text-xs sm:text-sm font-medium rounded-lg"
                       >
-                        Kategori Pemasukan
+                        Pemasukan
                       </TabsTrigger>
                       <TabsTrigger
                         value="expense"
-                        className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-red-600 data-[state=active]:to-rose-600 data-[state=active]:text-white transition-all duration-300 text-white text-xs sm:text-sm"
+                        className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-red-600 data-[state=active]:to-rose-600 data-[state=active]:text-white transition-all duration-300 text-white/70 hover:text-white text-xs sm:text-sm font-medium rounded-lg"
                       >
-                        Kategori Pengeluaran
+                        Pengeluaran
                       </TabsTrigger>
                     </TabsList>
 
@@ -428,7 +399,7 @@ export default function CategoryManagement({
 
       {/* Category Form Dialog */}
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="max-w-md bg-gradient-to-br from-slate-900/95 to-purple-900/95 border-purple-500/20 text-white backdrop-blur-xl">
+        <DialogContent className="max-w-md bg-white/95 border-purple-200 text-gray-800 backdrop-blur-xl shadow-2xl">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -500,7 +471,7 @@ export default function CategoryManagement({
               >
                 <Label
                   htmlFor="category-name"
-                  className="text-white/90 font-medium"
+                  className="text-gray-700 font-medium"
                 >
                   Nama Kategori *
                 </Label>
@@ -509,13 +480,13 @@ export default function CategoryManagement({
                   value={categoryName}
                   onChange={(e) => setCategoryName(e.target.value)}
                   placeholder="Masukkan nama kategori"
-                  className="bg-black/20 border-white/20 text-white placeholder-gray-400 focus:border-purple-500/50 transition-all duration-300"
+                  className="bg-white border-purple-200 text-gray-800 placeholder-gray-400 focus:border-purple-500 transition-all duration-300"
                   required
                 />
               </motion.div>
 
               <motion.div
-                className="flex justify-end space-x-3 pt-6 border-t border-white/10"
+                className="flex justify-end space-x-3 pt-6 border-t border-purple-200"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.3 }}
@@ -529,7 +500,7 @@ export default function CategoryManagement({
                     variant="outline"
                     onClick={() => setIsFormOpen(false)}
                     disabled={loading}
-                    className="bg-white/10 border-white/30 text-white hover:bg-white/20 transition-all duration-300"
+                    className="border-purple-200 text-purple-600 hover:bg-purple-50 transition-all duration-300"
                   >
                     Batal
                   </Button>

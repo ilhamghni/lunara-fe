@@ -7,10 +7,9 @@ import RevenueChart from "./RevenueChart";
 import CashFlowChart from "./CashFlowChart";
 import ExpenseAnalysisChart from "./ExpenseAnalysisChart";
 import AIInsightsRecommendations from "./AIInsightsRecommendations";
-import HealthScoreSummary from "./HealthScoreSummary";
 
 interface DetailedAnalysisProps {
-  financialData: FinancialData;
+  financialData?: FinancialData;
   onClose: () => void;
   itemVariants: Variants;
 }
@@ -20,6 +19,68 @@ export default function DetailedAnalysis({
   onClose,
   itemVariants,
 }: DetailedAnalysisProps) {
+  // Dummy data for now
+  const dummyKPIData = {
+    revenueGrowth: -25,
+    netProfitMargin: 28,
+    cashBalance: 25000000,
+    burnRate: 283000,
+    lastMonthRevenue: 2000000,
+    currentRevenue: 1500000,
+  };
+
+  const dummyDailyInsights = {
+    cashPosition: 25000000,
+    dailyBurnRate: 283000,
+    runway: 88,
+    profitMargin: 28,
+    revenueGrowth: -25,
+    alertCount: 3,
+  };
+
+  const dummyChartData = {
+    revenue: [
+      { month: "Jan", revenue: 2000000, forecast: 2200000, expenses: 1500000 },
+      { month: "Feb", revenue: 1800000, forecast: 2000000, expenses: 1600000 },
+      { month: "Mar", revenue: 1500000, forecast: 1800000, expenses: 1800000 },
+    ],
+    cashFlow: [
+      {
+        month: "Jan",
+        operating: 500000,
+        investing: -200000,
+        financing: 100000,
+      },
+      { month: "Feb", operating: 200000, investing: -150000, financing: 0 },
+      {
+        month: "Mar",
+        operating: -300000,
+        investing: -100000,
+        financing: 50000,
+      },
+    ],
+    expenses: [
+      {
+        category: "Operasional",
+        amount: 8000000,
+        percentage: 44,
+        trend: "up" as const,
+      },
+      {
+        category: "Marketing",
+        amount: 3000000,
+        percentage: 17,
+        trend: "stable" as const,
+      },
+      {
+        category: "Gaji",
+        amount: 7000000,
+        percentage: 39,
+        trend: "down" as const,
+      },
+    ],
+  };
+
   return (
     <motion.div
       variants={itemVariants}
@@ -27,39 +88,52 @@ export default function DetailedAnalysis({
       animate={{ opacity: 1, height: "auto" }}
       exit={{ opacity: 0, height: 0 }}
       transition={{ duration: 0.5 }}
-      className="mt-8"
+      className="mt-6"
     >
       {/* Charts Section */}
-      <div className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl p-6 mb-6">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center space-x-3">
-            <Activity className="w-6 h-6 text-blue-400" />
-            <h3 className="text-white font-semibold text-xl">
-              Analisis Keuangan Detail
-            </h3>
+      <div className="bg-white/90 backdrop-blur-xl border border-purple-200/50 rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 p-6 relative overflow-hidden">
+        {/* Card Background Pattern */}
+        <div className="absolute top-0 right-0 w-32 h-32 opacity-5">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
+            <path
+              d="M0,30 Q30,10 60,30 T120,30 L120,100 L0,100 Z"
+              fill="#8B5CF6"
+            />
+          </svg>
+        </div>
+
+        <div className="relative z-10">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center">
+                <Activity className="w-5 h-5 text-white" />
+              </div>
+              <h3 className="text-gray-800 font-bold text-xl">
+                Analisis Keuangan Detail
+              </h3>
+            </div>
+            <button
+              onClick={onClose}
+              className="px-4 py-2 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-xl text-purple-700 text-sm transition-all duration-200 font-medium"
+            >
+              Tutup
+            </button>
           </div>
-          <button
-            onClick={onClose}
-            className="px-3 py-1 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-white/70 text-sm transition-all duration-200"
-          >
-            Tutup
-          </button>
+
+          <KPIDashboard
+            kpiData={dummyKPIData}
+            dailyInsights={dummyDailyInsights}
+          />
+
+          {/* Interactive Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <RevenueChart data={dummyChartData.revenue} />
+            <CashFlowChart data={dummyChartData.cashFlow} />
+          </div>
+
+          <ExpenseAnalysisChart data={dummyChartData.expenses} />
+          <AIInsightsRecommendations />
         </div>
-
-        <KPIDashboard
-          kpiData={financialData.kpiData}
-          dailyInsights={financialData.dailyInsights}
-        />
-
-        {/* Interactive Charts */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-          <RevenueChart data={financialData.chartData.revenue} />
-          <CashFlowChart data={financialData.chartData.cashFlow} />
-        </div>
-
-        <ExpenseAnalysisChart data={financialData.chartData.expenses} />
-        <AIInsightsRecommendations />
-        <HealthScoreSummary />
       </div>
     </motion.div>
   );

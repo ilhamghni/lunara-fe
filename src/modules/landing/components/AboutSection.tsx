@@ -36,7 +36,7 @@ const AboutSection: React.FC = () => {
       icon: <Zap className="w-8 h-8" />,
       title: "Otomatisasi Cerdas",
       description:
-        "Pencatatan transaksi bertenaga AI yang belajar dari pola bisnis Anda untuk otomatisasi yang akurat.",
+        "Pencatatan transaksi bertenaga AI yang belajar dari pola usaha Anda untuk otomatisasi yang akurat.",
       gradient: "from-[#FF4FD8] to-[#2E4A9E]",
     },
     {
@@ -71,7 +71,7 @@ const AboutSection: React.FC = () => {
       icon: <Clock className="w-8 h-8" />,
       title: "Monitoring Real-time",
       description:
-        "Dashboard langsung dengan notifikasi instan untuk semua kejadian keuangan penting bisnis Anda.",
+        "Dashboard langsung dengan notifikasi instan untuk semua kejadian keuangan penting usaha Anda.",
       gradient: "from-[#1E003E] to-[#2E4A9E]",
     },
   ];
@@ -190,8 +190,8 @@ const AboutSection: React.FC = () => {
 
             <p className="text-xl text-[#EDEDF5]/70 max-w-4xl mx-auto leading-relaxed">
               Lunara menggabungkan kecerdasan buatan terdepan dengan pemahaman
-              mendalam tentang praktik bisnis Indonesia untuk memberikan
-              otomatisasi keuangan dan wawasan yang tak tertandingi bagi bisnis
+              mendalam tentang praktik usaha Indonesia untuk memberikan
+              otomatisasi keuangan dan wawasan yang tak tertandingi bagi usaha
               kecil.
             </p>
           </motion.div>
@@ -238,7 +238,7 @@ const AboutSection: React.FC = () => {
           </motion.div>
 
           {/* Bottom CTA */}
-          <motion.div variants={itemVariants} className="pt-8">
+          {/* <motion.div variants={itemVariants} className="pt-8">
             <div className="inline-flex items-center space-x-6">
               <div className="text-[#EDEDF5]/60 text-sm">
                 Dipercaya oleh 1000+ UKM Indonesia
@@ -254,7 +254,7 @@ const AboutSection: React.FC = () => {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </motion.div> */}
         </motion.div>
       </div>
 

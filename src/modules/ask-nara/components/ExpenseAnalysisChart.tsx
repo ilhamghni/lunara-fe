@@ -19,11 +19,11 @@ export default function ExpenseAnalysisChart({
   data,
 }: ExpenseAnalysisChartProps) {
   return (
-    <div className="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-4 mb-6">
-      <h4 className="text-white text-lg font-semibold mb-2">
+    <div className="bg-gradient-to-br from-white to-gray-50 border border-gray-200 rounded-xl p-4 mb-6 shadow-sm">
+      <h4 className="text-gray-800 text-lg font-semibold mb-2">
         Breakdown Pengeluaran & Optimasi
       </h4>
-      <p className="text-white/60 text-sm mb-4">
+      <p className="text-gray-600 text-sm mb-4">
         AI mengidentifikasi peluang optimasi biaya
       </p>
       <div className="h-64">

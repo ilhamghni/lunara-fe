@@ -82,18 +82,18 @@ export default function TypesSubTypesGrid({
         whileHover={{ y: -2 }}
         className="group"
       >
-        <Card className="bg-white/5 border-white/10 hover:bg-white/10 transition-all duration-300">
+        <Card className="bg-white/80 border-purple-200 hover:bg-white/90 transition-all duration-300 shadow-lg">
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
-                  <Boxes className="w-5 h-5 text-green-400" />
+                <div className="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                  <Boxes className="w-5 h-5 text-green-600" />
                 </div>
                 <div>
-                  <CardTitle className="text-white text-lg">
+                  <CardTitle className="text-gray-800 text-lg">
                     {type.name}
                   </CardTitle>
-                  <p className="text-white/60 text-sm">
+                  <p className="text-gray-600 text-sm">
                     {relatedSubTypes.length} sub kategori
                   </p>
                 </div>
@@ -101,8 +101,8 @@ export default function TypesSubTypesGrid({
               <Badge
                 className={
                   isActive
-                    ? "bg-green-500/20 text-green-300"
-                    : "bg-red-500/20 text-red-300"
+                    ? "bg-green-100 text-green-700"
+                    : "bg-red-100 text-red-700"
                 }
               >
                 {isActive ? "Aktif" : "Dihapus"}
@@ -157,18 +157,18 @@ export default function TypesSubTypesGrid({
         whileHover={{ y: -2 }}
         className="group"
       >
-        <Card className="bg-white/5 border-white/10 hover:bg-white/10 transition-all duration-300">
+        <Card className="bg-white/80 border-purple-200 hover:bg-white/90 transition-all duration-300 shadow-lg">
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
-                  <Hash className="w-5 h-5 text-purple-400" />
+                <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                  <Hash className="w-5 h-5 text-purple-600" />
                 </div>
                 <div>
-                  <CardTitle className="text-white text-lg">
+                  <CardTitle className="text-gray-800 text-lg">
                     {subType.name}
                   </CardTitle>
-                  <p className="text-white/60 text-sm">
+                  <p className="text-gray-600 text-sm">
                     {parentType?.name || "Tanpa induk"}
                   </p>
                 </div>
@@ -217,20 +217,22 @@ export default function TypesSubTypesGrid({
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Types Section */}
       <motion.div
-        className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden"
+        className="bg-white/80 backdrop-blur-xl border border-purple-200/50 rounded-2xl overflow-hidden shadow-lg"
         initial={{ opacity: 0, x: -50 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="p-6 border-b border-white/10">
+        <div className="p-6 border-b border-purple-100">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
-                <Boxes className="w-5 h-5 text-green-400" />
+              <div className="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center">
+                <Boxes className="w-5 h-5 text-green-600" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-white">Kategori</h3>
-                <p className="text-white/60 text-sm">
+                <h3 className="text-xl font-semibold text-gray-800">
+                  Kategori
+                </h3>
+                <p className="text-gray-600 text-sm">
                   {displayTypes.length} kategori{" "}
                   {showDeletedTypes ? "dihapus" : "aktif"}
                 </p>
@@ -254,7 +256,7 @@ export default function TypesSubTypesGrid({
                 variant="ghost"
                 size="sm"
                 onClick={onToggleShowDeletedTypes}
-                className="text-white/60 hover:text-white hover:bg-white/10"
+                className="text-gray-600 hover:text-purple-600 hover:bg-purple-50"
               >
                 {showDeletedTypes ? (
                   <Eye className="w-4 h-4" />
@@ -281,8 +283,8 @@ export default function TypesSubTypesGrid({
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
               >
-                <Boxes className="w-12 h-12 text-white/20 mx-auto mb-3" />
-                <p className="text-white/40">
+                <Boxes className="w-12 h-12 text-gray-400 mx-auto mb-3" />
+                <p className="text-gray-500">
                   {showDeletedTypes
                     ? "Tidak ada kategori yang dihapus"
                     : "Tidak ada kategori"}
@@ -295,22 +297,22 @@ export default function TypesSubTypesGrid({
 
       {/* SubTypes Section */}
       <motion.div
-        className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden"
+        className="bg-white/80 backdrop-blur-xl border border-purple-200/50 rounded-2xl overflow-hidden shadow-lg"
         initial={{ opacity: 0, x: 50 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
       >
-        <div className="p-6 border-b border-white/10">
+        <div className="p-6 border-b border-purple-100">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center">
-                <Hash className="w-5 h-5 text-purple-400" />
+              <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
+                <Hash className="w-5 h-5 text-purple-600" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-white">
+                <h3 className="text-xl font-semibold text-gray-800">
                   Sub Kategori
                 </h3>
-                <p className="text-white/60 text-sm">
+                <p className="text-gray-600 text-sm">
                   {displaySubTypes.length} sub kategori{" "}
                   {showDeletedSubTypes ? "dihapus" : "aktif"}
                 </p>
@@ -334,7 +336,7 @@ export default function TypesSubTypesGrid({
                 variant="ghost"
                 size="sm"
                 onClick={onToggleShowDeletedSubTypes}
-                className="text-white/60 hover:text-white hover:bg-white/10"
+                className="text-gray-600 hover:text-purple-600 hover:bg-purple-50"
               >
                 {showDeletedSubTypes ? (
                   <Eye className="w-4 h-4" />
@@ -361,8 +363,8 @@ export default function TypesSubTypesGrid({
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
               >
-                <Hash className="w-12 h-12 text-white/20 mx-auto mb-3" />
-                <p className="text-white/40">
+                <Hash className="w-12 h-12 text-gray-400 mx-auto mb-3" />
+                <p className="text-gray-500">
                   {showDeletedSubTypes
                     ? "Tidak ada sub kategori yang dihapus"
                     : "Tidak ada sub kategori"}

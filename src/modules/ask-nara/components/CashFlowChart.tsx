@@ -16,11 +16,11 @@ interface CashFlowChartProps {
 
 export default function CashFlowChart({ data }: CashFlowChartProps) {
   return (
-    <div className="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-4">
-      <h4 className="text-white text-lg font-semibold mb-2">
+    <div className="bg-gradient-to-br from-white to-gray-50 border border-gray-200 rounded-xl p-4 shadow-sm">
+      <h4 className="text-gray-800 text-lg font-semibold mb-2">
         Analisis Cash Flow
       </h4>
-      <p className="text-white/60 text-sm mb-4">
+      <p className="text-gray-600 text-sm mb-4">
         Monitoring real-time cash flow dan analisis
       </p>
       <div className="h-64">

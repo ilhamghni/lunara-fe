@@ -3,7 +3,10 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Building2, Sparkles } from "lucide-react";
+
+import logoIconOnly from "@/modules/ui/assets/svg/lunara_icon_color.svg";
+
+import Image from "next/image";
 
 interface WelcomeStepProps {
   onNext: () => void;
@@ -26,8 +29,8 @@ export default function WelcomeStep({ onNext }: WelcomeStepProps) {
             transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
             className="mb-8"
           >
-            <div className="inline-flex items-center justify-center w-20 h-20 md:w-24 md:h-24 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl mb-6">
-              <Building2 className="w-10 h-10 md:w-12 md:h-12 text-white" />
+            <div className="inline-flex items-center justify-center w-20 h-20 md:w-24 md:h-24">
+              <Image src={logoIconOnly} alt="Logo Icon" />
             </div>
           </motion.div>
 
@@ -42,7 +45,6 @@ export default function WelcomeStep({ onNext }: WelcomeStepProps) {
                 <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
                   Lunara
                 </span>
-                <Sparkles className="w-6 h-6 md:w-8 md:h-8 text-yellow-400" />
               </h1>
               <p className="text-lg md:text-xl text-blue-100">
                 ingin mengenal bisnismu lebih dalam

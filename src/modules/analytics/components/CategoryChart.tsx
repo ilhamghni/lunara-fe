@@ -1,4 +1,5 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
+import { motion } from "framer-motion";
 import { CategoryBreakdown } from "@/modules/analytics/types";
 
 interface CategoryChartData {
@@ -12,7 +13,7 @@ interface CategoryChartProps {
   data: CategoryBreakdown[];
 }
 
-const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042", "#8884D8"];
+const COLORS = ["#8B5CF6", "#10B981", "#F59E0B", "#EF4444", "#3B82F6"];
 
 const formatCurrency = (value: number) => {
   return new Intl.NumberFormat("id-ID", {
@@ -29,8 +30,13 @@ const getDefaultCategoryData = () => [
 
 export const CategoryChart = ({ data }: CategoryChartProps) => {
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-      <h3 className="text-white text-lg font-semibold mb-4">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.9 }}
+      className="bg-white/90 backdrop-blur-xl border border-purple-200/50 rounded-2xl p-6 shadow-lg"
+    >
+      <h3 className="text-gray-900 text-lg font-semibold mb-4">
         Penjualan berdasarkan Kategori
       </h3>
       <div className="h-64">
@@ -45,10 +51,7 @@ export const CategoryChart = ({ data }: CategoryChartProps) => {
                       count: item.count,
                       percentage: (
                         (item.revenue /
-                          data.reduce(
-                            (sum, cat) => sum + cat.revenue,
-                            0
-                          )) *
+                          data.reduce((sum, cat) => sum + cat.revenue, 0)) *
                         100
                       ).toFixed(1),
                     }))
@@ -75,8 +78,8 @@ export const CategoryChart = ({ data }: CategoryChartProps) => {
                 if (active && payload && payload.length) {
                   const data = payload[0].payload as CategoryChartData;
                   return (
-                    <span className="block bg-white/95 border border-black/10 rounded-lg p-3 shadow-lg">
-                      <span className="block text-black text-sm font-medium">
+                    <span className="block bg-white/95 border border-purple-200 rounded-lg p-3 shadow-lg">
+                      <span className="block text-gray-900 text-sm font-medium">
                         {data.name}: {formatCurrency(data.value)}
                       </span>
                       <span className="block text-gray-600 text-sm">
@@ -92,19 +95,24 @@ export const CategoryChart = ({ data }: CategoryChartProps) => {
         </ResponsiveContainer>
       </div>
       <div className="flex flex-wrap gap-2 mt-4">
-        {(data?.length > 0
-          ? data
-          : [{ category: "Tidak ada data" }]
-        )?.map((item, index) => (
-          <div key={item.category} className="flex items-center">
-            <div
-              className={`w-3 h-3 rounded-full mr-2`}
-              style={{ backgroundColor: COLORS[index % COLORS.length] }}
-            ></div>
-            <span className="text-white/80 text-sm">{item.category}</span>
-          </div>
-        ))}
+        {(data?.length > 0 ? data : [{ category: "Tidak ada data" }])?.map(
+          (item, index) => (
+            <motion.div
+              key={item.category}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 1.0 + index * 0.1 }}
+              className="flex items-center"
+            >
+              <div
+                className={`w-3 h-3 rounded-full mr-2`}
+                style={{ backgroundColor: COLORS[index % COLORS.length] }}
+              ></div>
+              <span className="text-gray-700 text-sm">{item.category}</span>
+            </motion.div>
+          )
+        )}
       </div>
-    </div>
+    </motion.div>
   );
 };

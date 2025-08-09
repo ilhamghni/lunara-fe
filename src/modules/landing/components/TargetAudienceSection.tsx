@@ -77,7 +77,7 @@ const TargetAudienceSection: React.FC = () => {
       title: "Bagi Yang Baru Berusaha",
       subtitle: "Belum memiliki pencatatan keuangan terstruktur",
       description:
-        "Mulai perjalanan keuangan bisnis Anda dengan pencatatan yang mudah dan laporan yang sederhana dipahami",
+        "Mulai perjalanan keuangan usaha Anda dengan pencatatan yang mudah dan laporan yang sederhana dipahami",
       examples: ["Warung makan", "Toko kelontong", "Usaha konveksi rumahan"],
       needs: [
         "Pencatatan pendapatan & pengeluaran yang mudah",
@@ -92,10 +92,10 @@ const TargetAudienceSection: React.FC = () => {
     {
       icon: TrendingUp,
       title: "Bagi Yang Berkembang",
-      subtitle: "Sudah berjalan tetapi ingin meningkatkan strategi bisnis",
+      subtitle: "Sudah berjalan tetapi ingin meningkatkan strategi usaha",
       description:
-        "Tingkatkan performa bisnis dengan analisis mendalam dan rekomendasi strategis berbasis AI",
-      examples: ["Bisnis online shop skala kecil", "Kafe", "Jasa kreatif"],
+        "Tingkatkan performa usaha dengan analisis mendalam dan rekomendasi strategis berbasis AI",
+      examples: ["Usaha online shop skala kecil", "Kafe", "Jasa kreatif"],
       needs: [
         "Analisis tren penjualan",
         "Rekomendasi strategi berbasis AI",
@@ -109,12 +109,12 @@ const TargetAudienceSection: React.FC = () => {
     {
       icon: MessageSquare,
       title: "Bagi Yang Kesulitan Mendapat Akses",
-      subtitle: "Butuh konsultasi bisnis/keuangan tetapi terbatas aksesnya",
+      subtitle: "Butuh konsultasi usaha/keuangan tetapi terbatas aksesnya",
       description:
-        "Dapatkan bimbingan bisnis 24/7 dengan AI assistant dan edukasi keuangan yang komprehensif",
+        "Dapatkan bimbingan usaha 24/7 dengan AI assistant dan edukasi keuangan yang komprehensif",
       examples: [
         "Pemilik usaha di daerah terpencil",
-        "Pemula di bidang bisnis",
+        "Pemula di bidang usaha",
         "Usaha keluarga tradisional",
       ],
       needs: [
@@ -222,7 +222,7 @@ const TargetAudienceSection: React.FC = () => {
           >
             <Users className="w-4 h-4 text-[#FF4FD8]" />
             <span className="text-[#EDEDF5] text-sm font-medium">
-              Untuk Semua Jenis Bisnis UMKM
+              Untuk Semua Jenis Usaha UMKM
             </span>
           </motion.div>
 
@@ -234,7 +234,7 @@ const TargetAudienceSection: React.FC = () => {
             dengan LUNARA?
           </h2>
           <p className="text-xl text-[#EDEDF5]/80 max-w-3xl mx-auto">
-            Solusi keuangan cerdas untuk setiap tahap perjalanan bisnis UMKM
+            Solusi keuangan cerdas untuk setiap tahap perjalanan usaha UMKM
             Indonesia
           </p>
         </motion.div>
@@ -295,7 +295,7 @@ const TargetAudienceSection: React.FC = () => {
                 {/* Examples */}
                 <div className="space-y-3">
                   <h4 className="text-sm font-semibold text-[#EDEDF5]/90">
-                    Contoh bisnis:
+                    Contoh usaha:
                   </h4>
                   <div className="space-y-2">
                     {segment.examples.map((example, i) => (

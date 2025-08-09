@@ -4,7 +4,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import {
-  Sparkles,
   Mail,
   Phone,
   MapPin,
@@ -16,6 +15,10 @@ import {
   Heart,
 } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
+
+import logoIconOnly from "@/modules/ui/assets/svg/lunara_icon_color.svg";
+
+import Image from "next/image";
 
 const FooterSection: React.FC = () => {
   const isMobile = useIsMobile();
@@ -193,7 +196,7 @@ const FooterSection: React.FC = () => {
               </h3>
               <p className="text-[#EDEDF5]/70 text-lg max-w-2xl mx-auto">
                 Dapatkan pembaruan terbaru tentang fitur keuangan bertenaga AI,
-                wawasan pasar Indonesia, dan tips pertumbuhan bisnis.
+                wawasan pasar Indonesia, dan tips pertumbuhan usaha.
               </p>
             </div>
 
@@ -232,8 +235,8 @@ const FooterSection: React.FC = () => {
             >
               {/* Logo */}
               <Link href="/" className="flex items-center space-x-3">
-                <div className="w-12 h-12 bg-gradient-to-r from-[#FF4FD8] to-[#2E4A9E] rounded-xl flex items-center justify-center shadow-lg shadow-[#FF4FD8]/25">
-                  <Sparkles className="w-6 h-6 text-[#EDEDF5]" />
+                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-lg shadow-[#FF4FD8]/25">
+                  <Image src={logoIconOnly} alt="Logo" className="w-8 h-8" />
                 </div>
                 <span className="text-[#EDEDF5] font-bold text-3xl tracking-tight">
                   LUNARA

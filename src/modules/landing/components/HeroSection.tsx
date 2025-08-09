@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useIsMobile } from "@/hooks/use-mobile";
 import {
-  Sparkles,
   Zap,
   TrendingUp,
   DollarSign,
@@ -20,6 +19,11 @@ import {
   Activity,
   ChartBar,
 } from "lucide-react";
+
+
+import logoIconOnly from "@/modules/ui/assets/svg/lunara_icon_color.svg";
+
+import Image from "next/image";
 
 const HeroSection: React.FC = () => {
   const isMobile = useIsMobile();
@@ -41,7 +45,7 @@ const HeroSection: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="inline-flex items-center space-x-2 bg-gradient-to-r from-[#1E003E]/50 to-[#2E4A9E]/50 backdrop-blur-xl border border-[#FF4FD8]/30 rounded-full px-6 py-3"
           >
-            <Sparkles className="w-4 h-4 text-[#FF4FD8]" />
+            <Image src={logoIconOnly} alt="Logo" className="w-4 h-4" />
             <span className="text-[#EDEDF5] text-sm font-medium">
               Kecerdasan Finansial Bertenaga AI
             </span>
@@ -59,7 +63,7 @@ const HeroSection: React.FC = () => {
                 Transformasi Keuangan
               </span>
               <br />
-              <span className="text-[#EDEDF5]">Bisnis dengan AI</span>
+              <span className="text-[#EDEDF5]">Usaha dengan AI</span>
             </motion.h1>
 
             <motion.p
@@ -68,9 +72,11 @@ const HeroSection: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.7 }}
               className="text-lg sm:text-xl text-[#EDEDF5]/80 max-w-4xl mx-auto leading-relaxed"
             >
-              Platform ERP keuangan bertenaga AI yang dirancang khusus untuk UKM
-              Indonesia. Otomatisasi cerdas, analitik mendalam, dan wawasan
-              bisnis dalam satu platform terintegrasi.
+              Platform{" "}
+              <span className="text-[#FF4FD8] font-bold">Pendamping Usaha</span>{" "}
+              berbasis AI, dibuat khusus untuk UMKM Indonesia. Bantu catat
+              otomatis, hitung keuangan, dan kasih saran usaha, semua dalam satu
+              aplikasi.
             </motion.p>
           </div>
 

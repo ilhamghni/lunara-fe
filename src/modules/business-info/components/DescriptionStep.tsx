@@ -22,25 +22,27 @@ export default function DescriptionStep({
   onNext,
   onBack,
 }: DescriptionStepProps) {
-  const [wordCount, setWordCount] = useState(
-    value ? value.trim().split(/\s+/).length : 0
-  );
-  const minWords = 20;
+  const minChars = 20;
+
+  const countLetters = (text: string) => {
+    const letters = text.match(/[A-Za-zÀ-ÖØ-öø-ÿ]/g);
+    return letters ? letters.length : 0;
+  };
+
+  const [charCount, setCharCount] = useState(countLetters(value || ""));
 
   const handleDescriptionChange = (newValue: string) => {
     onChange(newValue);
-    const words =
-      newValue.trim() === "" ? 0 : newValue.trim().split(/\s+/).length;
-    setWordCount(words);
+    setCharCount(countLetters(newValue));
   };
 
   const handleNext = () => {
-    if (wordCount >= minWords) {
+    if (charCount >= minChars) {
       onNext();
     }
   };
 
-  const isValid = wordCount >= minWords;
+  const isValid = charCount >= minChars;
 
   return (
     <motion.div
@@ -65,7 +67,7 @@ export default function DescriptionStep({
               <span className="text-blue-400">{businessName}</span>
             </CardTitle>
             <p className="text-gray-300 text-base md:text-lg">
-              Deskripsikan bisnis Anda dalam minimal {minWords} kata
+              Deskripsikan bisnis Anda dalam minimal {minChars} huruf
             </p>
           </motion.div>
         </CardHeader>
@@ -86,7 +88,7 @@ export default function DescriptionStep({
                 onChange={(e) => handleDescriptionChange(e.target.value)}
                 placeholder="Contoh: Kami adalah perusahaan teknologi yang berfokus pada pengembangan aplikasi mobile untuk sektor pendidikan. Kami menyediakan platform pembelajaran interaktif yang membantu siswa dan guru dalam proses belajar mengajar. Target pasar kami adalah sekolah-sekolah di Indonesia yang ingin memodernisasi sistem pembelajaran mereka..."
                 className={`min-h-[200px] md:min-h-[250px] bg-white/10 border-white/20 text-white placeholder:text-gray-400 resize-none rounded-xl text-base ${
-                  wordCount > 0 && wordCount < minWords
+                  charCount > 0 && charCount < minChars
                     ? "border-red-500/50 focus:border-red-500"
                     : isValid
                     ? "border-green-500/50 focus:border-green-500"
@@ -101,12 +103,12 @@ export default function DescriptionStep({
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.6 }}
                 className={`text-sm flex items-center gap-2 ${
-                  wordCount < minWords ? "text-red-400" : "text-green-400"
+                  charCount < minChars ? "text-red-400" : "text-green-400"
                 }`}
               >
                 <motion.div
                   className={`w-2 h-2 rounded-full ${
-                    wordCount < minWords ? "bg-red-400" : "bg-green-400"
+                    charCount < minChars ? "bg-red-400" : "bg-green-400"
                   }`}
                   animate={{
                     scale: [1, 1.2, 1],
@@ -118,10 +120,10 @@ export default function DescriptionStep({
                     ease: "easeInOut",
                   }}
                 />
-                {wordCount} / {minWords} kata minimum
+                {charCount} / {minChars} huruf minimum
               </motion.div>
 
-              {wordCount > 0 && wordCount < minWords && (
+              {charCount > 0 && charCount < minChars && (
                 <motion.div
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -133,7 +135,7 @@ export default function DescriptionStep({
                   >
                     ⚠️
                   </motion.span>
-                  Perlu {minWords - wordCount} kata lagi
+                  Perlu {minChars - charCount} huruf lagi
                 </motion.div>
               )}
 

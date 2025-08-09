@@ -147,10 +147,10 @@ export default function FinancialCharts({
     return (
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {[...Array(4)].map((_, i) => (
-          <Card key={i} className="bg-black/20 border-white/10 animate-pulse">
+          <Card key={i} className="bg-white/80 border-purple-200 animate-pulse">
             <CardContent className="p-4 sm:p-6">
-              <div className="h-4 bg-white/10 rounded mb-4"></div>
-              <div className="h-32 sm:h-40 bg-white/10 rounded"></div>
+              <div className="h-4 bg-purple-100 rounded mb-4"></div>
+              <div className="h-32 sm:h-40 bg-purple-100 rounded"></div>
             </CardContent>
           </Card>
         ))}
@@ -166,14 +166,39 @@ export default function FinancialCharts({
         animate={{ opacity: 1, y: 0 }}
         className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
       >
-        <Card className="bg-gradient-to-br from-blue-500/10 to-purple-500/10 border-blue-500/20">
-          <CardContent className="p-3 sm:p-4">
+        <Card className="bg-white/80 border-purple-200 shadow-lg relative overflow-hidden">
+          {/* Wavy SVG Background */}
+          <div className="absolute inset-0 pointer-events-none">
+            <svg
+              className="absolute inset-0 w-full h-full"
+              viewBox="0 0 200 200"
+            >
+              <defs>
+                <linearGradient
+                  id="health-wave"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="rgba(59, 130, 246, 0.2)" />
+                  <stop offset="100%" stopColor="rgba(59, 130, 246, 0.05)" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0,80 Q50,40 100,80 T200,80 L200,200 L0,200 Z"
+                fill="url(#health-wave)"
+              />
+            </svg>
+          </div>
+
+          <CardContent className="p-3 sm:p-4 relative z-10">
             <div className="flex items-center justify-between">
               <div className="min-w-0 flex-1">
-                <p className="text-gray-400 text-xs sm:text-sm truncate">
+                <p className="text-gray-600 text-xs sm:text-sm truncate">
                   Kesehatan Keuangan
                 </p>
-                <p className="text-sm sm:text-xl font-bold text-blue-400 truncate">
+                <p className="text-sm sm:text-xl font-bold text-blue-600 truncate">
                   {summary.profitMargin > 20
                     ? "Sangat Baik"
                     : summary.profitMargin > 10
@@ -183,23 +208,48 @@ export default function FinancialCharts({
                     : "Buruk"}
                 </p>
               </div>
-              <Activity className="w-6 h-6 sm:w-8 sm:h-8 text-blue-400 flex-shrink-0" />
+              <Activity className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600 flex-shrink-0" />
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-green-500/10 to-emerald-500/10 border-green-500/20">
-          <CardContent className="p-3 sm:p-4">
+        <Card className="bg-white/80 border-purple-200 shadow-lg relative overflow-hidden">
+          {/* Wavy SVG Background */}
+          <div className="absolute inset-0 pointer-events-none">
+            <svg
+              className="absolute inset-0 w-full h-full"
+              viewBox="0 0 200 200"
+            >
+              <defs>
+                <linearGradient
+                  id="growth-wave"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="rgba(16, 185, 129, 0.2)" />
+                  <stop offset="100%" stopColor="rgba(16, 185, 129, 0.05)" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0,80 Q50,40 100,80 T200,80 L200,200 L0,200 Z"
+                fill="url(#growth-wave)"
+              />
+            </svg>
+          </div>
+
+          <CardContent className="p-3 sm:p-4 relative z-10">
             <div className="flex items-center justify-between">
               <div className="min-w-0 flex-1">
-                <p className="text-gray-400 text-xs sm:text-sm truncate">
+                <p className="text-gray-600 text-xs sm:text-sm truncate">
                   Tingkat Pertumbuhan
                 </p>
                 <p
                   className={`text-sm sm:text-xl font-bold truncate ${
                     summary.monthlyGrowth >= 0
-                      ? "text-green-400"
-                      : "text-red-400"
+                      ? "text-green-600"
+                      : "text-red-600"
                   }`}
                 >
                   {summary.monthlyGrowth > 0 ? "+" : ""}
@@ -208,41 +258,91 @@ export default function FinancialCharts({
               </div>
               <TrendingUp
                 className={`w-6 h-6 sm:w-8 sm:h-8 flex-shrink-0 ${
-                  summary.monthlyGrowth >= 0 ? "text-green-400" : "text-red-400"
+                  summary.monthlyGrowth >= 0 ? "text-green-600" : "text-red-600"
                 }`}
               />
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-purple-500/10 to-pink-500/10 border-purple-500/20">
-          <CardContent className="p-3 sm:p-4">
+        <Card className="bg-white/80 border-purple-200 shadow-lg relative overflow-hidden">
+          {/* Wavy SVG Background */}
+          <div className="absolute inset-0 pointer-events-none">
+            <svg
+              className="absolute inset-0 w-full h-full"
+              viewBox="0 0 200 200"
+            >
+              <defs>
+                <linearGradient
+                  id="category-wave"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="rgba(139, 92, 246, 0.2)" />
+                  <stop offset="100%" stopColor="rgba(139, 92, 246, 0.05)" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0,80 Q50,40 100,80 T200,80 L200,200 L0,200 Z"
+                fill="url(#category-wave)"
+              />
+            </svg>
+          </div>
+
+          <CardContent className="p-3 sm:p-4 relative z-10">
             <div className="flex items-center justify-between">
               <div className="min-w-0 flex-1">
-                <p className="text-gray-400 text-xs sm:text-sm truncate">
+                <p className="text-gray-600 text-xs sm:text-sm truncate">
                   Kategori
                 </p>
-                <p className="text-sm sm:text-xl font-bold text-purple-400">
+                <p className="text-sm sm:text-xl font-bold text-purple-600">
                   {summary.categoryBreakdown.length}
                 </p>
               </div>
-              <Target className="w-6 h-6 sm:w-8 sm:h-8 text-purple-400 flex-shrink-0" />
+              <Target className="w-6 h-6 sm:w-8 sm:h-8 text-purple-600 flex-shrink-0" />
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-orange-500/10 to-yellow-500/10 border-orange-500/20">
-          <CardContent className="p-3 sm:p-4">
+        <Card className="bg-white/80 border-purple-200 shadow-lg relative overflow-hidden">
+          {/* Wavy SVG Background */}
+          <div className="absolute inset-0 pointer-events-none">
+            <svg
+              className="absolute inset-0 w-full h-full"
+              viewBox="0 0 200 200"
+            >
+              <defs>
+                <linearGradient
+                  id="margin-wave"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="rgba(249, 115, 22, 0.2)" />
+                  <stop offset="100%" stopColor="rgba(249, 115, 22, 0.05)" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0,80 Q50,40 100,80 T200,80 L200,200 L0,200 Z"
+                fill="url(#margin-wave)"
+              />
+            </svg>
+          </div>
+
+          <CardContent className="p-3 sm:p-4 relative z-10">
             <div className="flex items-center justify-between">
               <div className="min-w-0 flex-1">
-                <p className="text-gray-400 text-xs sm:text-sm truncate">
+                <p className="text-gray-600 text-xs sm:text-sm truncate">
                   Margin Laba
                 </p>
-                <p className="text-sm sm:text-xl font-bold text-orange-400">
+                <p className="text-sm sm:text-xl font-bold text-orange-600">
                   {summary.profitMargin.toFixed(1)}%
                 </p>
               </div>
-              <BarChart3 className="w-6 h-6 sm:w-8 sm:h-8 text-orange-400 flex-shrink-0" />
+              <BarChart3 className="w-6 h-6 sm:w-8 sm:h-8 text-orange-600 flex-shrink-0" />
             </div>
           </CardContent>
         </Card>
@@ -471,24 +571,50 @@ export default function FinancialCharts({
           transition={{ delay: 0.4 }}
           className="xl:col-span-2"
         >
-          <Card className="bg-black/20 border-white/10 backdrop-blur-xl">
-            <CardHeader className="pb-3 sm:pb-6">
-              <CardTitle className="text-white flex flex-col sm:flex-row sm:items-center gap-2">
+          <Card className="bg-white/80 border-purple-200 backdrop-blur-xl shadow-lg relative overflow-hidden">
+            {/* Wavy SVG Background */}
+            <div className="absolute inset-0 pointer-events-none">
+              <svg
+                className="absolute inset-0 w-full h-full"
+                viewBox="0 0 400 400"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient
+                    id="chart-wave-1"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="rgba(139, 92, 246, 0.3)" />
+                    <stop offset="100%" stopColor="rgba(139, 92, 246, 0.1)" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0,100 Q100,60 200,100 T400,100 L400,400 L0,400 Z"
+                  fill="url(#chart-wave-1)"
+                />
+              </svg>
+            </div>
+
+            <CardHeader className="pb-3 sm:pb-6 relative z-10">
+              <CardTitle className="text-gray-800 flex flex-col sm:flex-row sm:items-center gap-2">
                 <div className="flex items-center">
-                  <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-blue-400" />
+                  <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-purple-600" />
                   <span className="text-sm sm:text-base">
                     Analisis Tren Bulanan
                   </span>
                 </div>
                 <Badge
                   variant="outline"
-                  className="border-blue-500/50 text-blue-300 text-xs sm:text-sm w-fit"
+                  className="border-purple-200 text-purple-600 text-xs sm:text-sm w-fit bg-purple-50"
                 >
                   6 Bulan
                 </Badge>
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-0">
+            <CardContent className="pt-0 relative z-10">
               <div className="space-y-4 sm:space-y-6">
                 {summary.monthlyTrends.map((trend) => {
                   const maxAmount = Math.max(
@@ -500,21 +626,21 @@ export default function FinancialCharts({
                   return (
                     <div key={trend.month} className="space-y-2">
                       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
-                        <span className="text-white font-medium text-sm sm:text-base">
+                        <span className="text-gray-800 font-medium text-sm sm:text-base">
                           {trend.month}
                         </span>
                         <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 text-xs sm:text-sm">
-                          <span className="text-green-400">
+                          <span className="text-green-600">
                             Pemasukan: {formatCurrency(trend.income)}
                           </span>
-                          <span className="text-red-400">
+                          <span className="text-red-600">
                             Pengeluaran: {formatCurrency(trend.expenses)}
                           </span>
                           <span
                             className={`font-medium ${
                               trend.profit >= 0
-                                ? "text-blue-400"
-                                : "text-orange-400"
+                                ? "text-purple-600"
+                                : "text-orange-500"
                             }`}
                           >
                             Laba: {formatCurrency(trend.profit)}
@@ -522,15 +648,15 @@ export default function FinancialCharts({
                         </div>
                       </div>
 
-                      <div className="relative h-6 sm:h-8 bg-white/5 rounded-lg overflow-hidden">
+                      <div className="relative h-6 sm:h-8 bg-gray-100 rounded-lg overflow-hidden">
                         <div
-                          className="absolute top-0 left-0 h-full bg-green-500 opacity-70"
+                          className="absolute top-0 left-0 h-full bg-gradient-to-r from-green-500 to-green-600"
                           style={{
                             width: `${(trend.income / maxAmount) * 100}%`,
                           }}
                         />
                         <div
-                          className="absolute top-0 left-0 h-full bg-red-500 opacity-70 mt-0.5 sm:mt-1"
+                          className="absolute top-0 left-0 h-full bg-gradient-to-r from-red-500 to-red-600 mt-0.5 sm:mt-1"
                           style={{
                             width: `${(trend.expenses / maxAmount) * 100}%`,
                             height: "calc(100% - 2px)",

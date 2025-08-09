@@ -18,8 +18,8 @@ export const ChatDynamicChart: React.FC<ChatDynamicChartProps> = ({
 }) => {
   if (!data || !data.data || data.data.length === 0) {
     return (
-      <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-        <p className="text-white/60 text-center">No data available for chart</p>
+      <div className="bg-white/90 backdrop-blur-xl border border-purple-200/50 rounded-2xl p-6 shadow-lg">
+        <p className="text-gray-600 text-center">No data available for chart</p>
       </div>
     );
   }

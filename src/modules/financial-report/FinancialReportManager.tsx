@@ -10,7 +10,6 @@ import {
   TrendingUp,
   TrendingDown,
   DollarSign,
-  PieChart,
   BarChart3,
   Download,
   Filter,
@@ -38,7 +37,6 @@ import { getAllProfits, updateProfitAsSeen } from "./api/profit.api";
 // Component imports
 import FinancialDashboard from "./components/FinancialDashboard";
 import EnhancedDataTable from "./components/DataTable";
-import FinancialCharts from "./components/FinancialChart";
 import AdvancedFilters from "./components/AdvancedFilter";
 import AddEditDialog from "./components/AddEditDialog";
 import ProfitList from "./components/ProfitList";
@@ -72,8 +70,7 @@ const FinancialReportManager: React.FC = () => {
       | "dashboard"
       | "income"
       | "expenses"
-      | "profit"
-      | "analytics") || "dashboard";
+      | "profit") || "dashboard";
 
   // State Management
   const [activeTab, setActiveTab] = useState<
@@ -317,7 +314,7 @@ const FinancialReportManager: React.FC = () => {
   // };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 p-3 sm:p-6">
+    <div className="min-h-screen bg-gradient-to-br from-white via-purple-50 to-purple-100 p-3 sm:p-6">
       <div className="max-w-7xl mx-auto space-y-4 sm:space-y-6">
         {/* Header */}
         <motion.div
@@ -326,7 +323,7 @@ const FinancialReportManager: React.FC = () => {
           className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4"
         >
           <div>
-            <h1 className="text-2xl sm:text-4xl font-bold text-white">
+            <h1 className="text-2xl sm:text-4xl font-bold text-purple-950">
               Manajemen Keuangan
             </h1>
           </div>
@@ -336,7 +333,7 @@ const FinancialReportManager: React.FC = () => {
               onClick={handleRefresh}
               disabled={refreshing}
               variant="outline"
-              className="border-white/20 text-white hover:bg-white/10 bg-transparent text-sm"
+              className="border-purple-200 text-purple-700 hover:bg-purple-50 bg-white text-sm"
             >
               <RefreshCw
                 className={`w-4 h-4 mr-2 ${refreshing ? "animate-spin" : ""}`}
@@ -346,18 +343,17 @@ const FinancialReportManager: React.FC = () => {
 
             <Button
               onClick={() => setShowExportDialog(true)}
-              variant="outline"
-              className="border-white/20 text-white hover:bg-white/10 bg-transparent text-sm"
+              className="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 text-sm border-0"
             >
               <Download className="w-4 h-4 mr-2" />
-              <span className="hidden sm:inline">Ekspor</span>
-              <span className="sm:hidden">Ekspor</span>
+              <span className="hidden sm:inline">Unduh</span>
+              <span className="sm:hidden">Unduh</span>
             </Button>
 
             <Button
               onClick={() => setShowCategoryManagement(true)}
               variant="outline"
-              className="border-white/20 text-white hover:bg-white/10 bg-transparent text-sm"
+              className="border-white/30 text-purple-700 hover:bg-purple-50/80 bg-white/90 backdrop-blur-sm font-semibold shadow-lg hover:shadow-xl transition-all duration-300 text-sm"
             >
               <Filter className="w-4 h-4 mr-2" />
               <span className="hidden sm:inline">Kategori</span>
@@ -367,7 +363,7 @@ const FinancialReportManager: React.FC = () => {
             <Button
               onClick={() => setShowFilters((prev) => !prev)}
               variant="outline"
-              className="border-white/20 text-white hover:bg-white/10 bg-transparent text-sm"
+              className="border-white/30 text-purple-700 hover:bg-purple-50/80 bg-white/90 backdrop-blur-sm font-semibold shadow-lg hover:shadow-xl transition-all duration-300 text-sm"
             >
               <Filter className="w-4 h-4 mr-2" />
               <span className="hidden sm:inline">
@@ -404,107 +400,121 @@ const FinancialReportManager: React.FC = () => {
           className="w-full"
         >
           {/* Desktop Tabs */}
-          <TabsList className="hidden sm:grid w-full grid-cols-5 bg-black/20 border border-white/10 backdrop-blur-sm h-14 p-1 rounded-xl">
+          <TabsList className="hidden sm:grid w-full grid-cols-4 bg-gradient-to-r from-white/90 via-white/80 to-white/90 backdrop-blur-xl border border-white/30 shadow-2xl h-16 p-2 rounded-2xl relative overflow-hidden">
+            {/* Animated Background */}
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-600/10 via-violet-600/5 to-purple-600/10 animate-pulse" />
+
+            {/* Wavy Pattern */}
+            <svg
+              className="absolute inset-0 w-full h-full opacity-5"
+              viewBox="0 0 400 100"
+            >
+              <path
+                d="M0,50 Q100,20 200,50 T400,50 L400,100 L0,100 Z"
+                fill="url(#tabsGradient)"
+              />
+              <defs>
+                <linearGradient
+                  id="tabsGradient"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="0%"
+                >
+                  <stop offset="0%" stopColor="#8B5CF6" />
+                  <stop offset="50%" stopColor="#A855F7" />
+                  <stop offset="100%" stopColor="#8B5CF6" />
+                </linearGradient>
+              </defs>
+            </svg>
+
             <TabsTrigger
               value="dashboard"
-              className="data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg text-white/70 hover:text-white hover:bg-white/5 transition-all duration-300 text-sm font-medium h-full rounded-lg flex items-center justify-center"
+              className="relative z-10 data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-indigo-600 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-blue-500/25 text-gray-700 hover:text-blue-700 hover:bg-blue-50/80 transition-all duration-300 text-sm font-semibold h-full rounded-xl flex items-center justify-center border border-transparent data-[state=active]:border-white/20 backdrop-blur-sm"
             >
               <BarChart3 className="w-4 h-4 mr-2" />
               Dashboard
             </TabsTrigger>
             <TabsTrigger
               value="income"
-              className="data-[state=active]:bg-green-600 data-[state=active]:text-white data-[state=active]:shadow-lg text-white/70 hover:text-white hover:bg-white/5 transition-all duration-300 text-sm font-medium h-full rounded-lg flex items-center justify-center"
+              className="relative z-10 data-[state=active]:bg-gradient-to-r data-[state=active]:from-green-600 data-[state=active]:to-emerald-600 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-green-500/25 text-gray-700 hover:text-green-700 hover:bg-green-50/80 transition-all duration-300 text-sm font-semibold h-full rounded-xl flex items-center justify-center border border-transparent data-[state=active]:border-white/20 backdrop-blur-sm"
             >
               <TrendingUp className="w-4 h-4 mr-2" />
               Pemasukan
             </TabsTrigger>
             <TabsTrigger
               value="expenses"
-              className="data-[state=active]:bg-red-600 data-[state=active]:text-white data-[state=active]:shadow-lg text-white/70 hover:text-white hover:bg-white/5 transition-all duration-300 text-sm font-medium h-full rounded-lg flex items-center justify-center"
+              className="relative z-10 data-[state=active]:bg-gradient-to-r data-[state=active]:from-red-600 data-[state=active]:to-rose-600 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-red-500/25 text-gray-700 hover:text-red-700 hover:bg-red-50/80 transition-all duration-300 text-sm font-semibold h-full rounded-xl flex items-center justify-center border border-transparent data-[state=active]:border-white/20 backdrop-blur-sm"
             >
               <TrendingDown className="w-4 h-4 mr-2" />
               Pengeluaran
             </TabsTrigger>
             <TabsTrigger
               value="profit"
-              className="data-[state=active]:bg-purple-600 data-[state=active]:text-white data-[state=active]:shadow-lg text-white/70 hover:text-white hover:bg-white/5 transition-all duration-300 text-sm font-medium h-full rounded-lg flex items-center justify-center"
+              className="relative z-10 data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-violet-600 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-purple-500/25 text-gray-700 hover:text-purple-700 hover:bg-purple-50/80 transition-all duration-300 text-sm font-semibold h-full rounded-xl flex items-center justify-center border border-transparent data-[state=active]:border-white/20 backdrop-blur-sm"
             >
               <DollarSign className="w-4 h-4 mr-2" />
               Laba
             </TabsTrigger>
-            <TabsTrigger
-              value="analytics"
-              className="data-[state=active]:bg-orange-600 data-[state=active]:text-white data-[state=active]:shadow-lg text-white/70 hover:text-white hover:bg-white/5 transition-all duration-300 text-sm font-medium h-full rounded-lg flex items-center justify-center"
-            >
-              <PieChart className="w-4 h-4 mr-2" />
-              Analitik
-            </TabsTrigger>
           </TabsList>
 
-          {/* Mobile Tabs - Better Layout */}
+          {/* Mobile Tabs - Enhanced Purple Theme */}
           <div className="sm:hidden space-y-3">
             {/* Primary Tabs */}
-            <div className="grid grid-cols-3 gap-2">
-              <button
+            <div className="grid grid-cols-2 gap-2">
+              <motion.button
                 onClick={() => setActiveTab("dashboard")}
-                className={`flex items-center justify-center p-3 rounded-xl border transition-all duration-300 ${
+                className={`flex items-center justify-center p-3 rounded-2xl border transition-all duration-300 backdrop-blur-sm ${
                   activeTab === "dashboard"
-                    ? "bg-blue-600 border-blue-500 text-white shadow-lg scale-105"
-                    : "bg-black/20 border-white/10 text-white/70 hover:bg-white/10 hover:text-white"
+                    ? "bg-gradient-to-r from-blue-600 to-indigo-600 border-blue-500/50 text-white shadow-xl shadow-blue-500/25 scale-105"
+                    : "bg-white/80 border-white/30 text-gray-700 hover:bg-blue-50/80 hover:text-blue-700 hover:border-blue-300/50"
                 }`}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
                 <BarChart3 className="w-4 h-4 mr-1" />
-                <span className="text-xs font-medium">Dashboard</span>
-              </button>
-              <button
+                <span className="text-xs font-semibold">Dashboard</span>
+              </motion.button>
+              <motion.button
                 onClick={() => setActiveTab("income")}
-                className={`flex items-center justify-center p-3 rounded-xl border transition-all duration-300 ${
+                className={`flex items-center justify-center p-3 rounded-2xl border transition-all duration-300 backdrop-blur-sm ${
                   activeTab === "income"
-                    ? "bg-green-600 border-green-500 text-white shadow-lg scale-105"
-                    : "bg-black/20 border-white/10 text-white/70 hover:bg-white/10 hover:text-white"
+                    ? "bg-gradient-to-r from-green-600 to-emerald-600 border-green-500/50 text-white shadow-xl shadow-green-500/25 scale-105"
+                    : "bg-white/80 border-white/30 text-gray-700 hover:bg-green-50/80 hover:text-green-700 hover:border-green-300/50"
                 }`}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
                 <TrendingUp className="w-4 h-4 mr-1" />
-                <span className="text-xs font-medium">Masuk</span>
-              </button>
-              <button
+                <span className="text-xs font-semibold">Masuk</span>
+              </motion.button>
+              <motion.button
                 onClick={() => setActiveTab("expenses")}
-                className={`flex items-center justify-center p-3 rounded-xl border transition-all duration-300 ${
+                className={`flex items-center justify-center p-3 rounded-2xl border transition-all duration-300 backdrop-blur-sm ${
                   activeTab === "expenses"
-                    ? "bg-red-600 border-red-500 text-white shadow-lg scale-105"
-                    : "bg-black/20 border-white/10 text-white/70 hover:bg-white/10 hover:text-white"
+                    ? "bg-gradient-to-r from-red-600 to-rose-600 border-red-500/50 text-white shadow-xl shadow-red-500/25 scale-105"
+                    : "bg-white/80 border-white/30 text-gray-700 hover:bg-red-50/80 hover:text-red-700 hover:border-red-300/50"
                 }`}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
                 <TrendingDown className="w-4 h-4 mr-1" />
-                <span className="text-xs font-medium">Keluar</span>
-              </button>
-            </div>
+                <span className="text-xs font-semibold">Keluar</span>
+              </motion.button>
 
-            {/* Secondary Tabs */}
-            <div className="grid grid-cols-2 gap-2">
-              <button
+              <motion.button
                 onClick={() => setActiveTab("profit")}
-                className={`flex items-center justify-center p-3 rounded-xl border transition-all duration-300 ${
+                className={`flex items-center justify-center p-3 rounded-2xl border transition-all duration-300 backdrop-blur-sm ${
                   activeTab === "profit"
-                    ? "bg-purple-600 border-purple-500 text-white shadow-lg scale-105"
-                    : "bg-black/20 border-white/10 text-white/70 hover:bg-white/10 hover:text-white"
+                    ? "bg-gradient-to-r from-purple-600 to-violet-600 border-purple-500/50 text-white shadow-xl shadow-purple-500/25 scale-105"
+                    : "bg-white/80 border-white/30 text-gray-700 hover:bg-purple-50/80 hover:text-purple-700 hover:border-purple-300/50"
                 }`}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
                 <DollarSign className="w-4 h-4 mr-1" />
-                <span className="text-xs font-medium">Laba</span>
-              </button>
-              <button
-                onClick={() => setActiveTab("analytics")}
-                className={`flex items-center justify-center p-3 rounded-xl border transition-all duration-300 ${
-                  activeTab === "analytics"
-                    ? "bg-orange-600 border-orange-500 text-white shadow-lg scale-105"
-                    : "bg-black/20 border-white/10 text-white/70 hover:bg-white/10 hover:text-white"
-                }`}
-              >
-                <PieChart className="w-4 h-4 mr-1" />
-                <span className="text-xs font-medium">Analitik</span>
-              </button>
+                <span className="text-xs font-semibold">Laba</span>
+              </motion.button>
             </div>
           </div>
 
@@ -521,7 +531,7 @@ const FinancialReportManager: React.FC = () => {
               <TabsContent key="income" value="income" className="mt-0">
                 <div className="space-y-4 sm:space-y-6">
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-                    <h2 className="text-xl sm:text-2xl font-bold text-white">
+                    <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-purple-600 to-purple-800 bg-clip-text text-transparent">
                       Manajemen Pemasukan
                     </h2>
 
@@ -530,7 +540,7 @@ const FinancialReportManager: React.FC = () => {
                     <button onClick={() => changeMonth(1)}>→</button> */}
                     <Button
                       onClick={handleAdd}
-                      className="bg-green-600 hover:bg-green-700 text-sm sm:text-base w-full sm:w-auto"
+                      className="bg-green-600 hover:bg-green-700 text-sm sm:text-base w-full sm:w-auto shadow-lg"
                     >
                       <Plus className="w-4 h-4 mr-2" />
                       Tambah Pemasukan
@@ -553,12 +563,12 @@ const FinancialReportManager: React.FC = () => {
               <TabsContent key="expenses" value="expenses" className="mt-0">
                 <div className="space-y-4 sm:space-y-6">
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-                    <h2 className="text-xl sm:text-2xl font-bold text-white">
+                    <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-purple-600 to-purple-800 bg-clip-text text-transparent">
                       Manajemen Pengeluaran
                     </h2>
                     <Button
                       onClick={handleAdd}
-                      className="bg-red-600 hover:bg-red-700 text-sm sm:text-base w-full sm:w-auto"
+                      className="bg-red-600 hover:bg-red-700 text-sm sm:text-base w-full sm:w-auto shadow-lg"
                     >
                       <Plus className="w-4 h-4 mr-2" />
                       Tambah Pengeluaran
@@ -583,14 +593,6 @@ const FinancialReportManager: React.FC = () => {
                   profits={profits}
                   formatCurrency={formatCurrency}
                   onMarkAsSeen={handleMarkProfitAsSeen}
-                  loading={loading}
-                />
-              </TabsContent>
-
-              <TabsContent key="analytics" value="analytics" className="mt-0">
-                <FinancialCharts
-                  summary={financialSummary}
-                  formatCurrency={formatCurrency}
                   loading={loading}
                 />
               </TabsContent>

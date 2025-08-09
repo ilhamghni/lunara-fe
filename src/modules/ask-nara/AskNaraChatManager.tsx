@@ -28,13 +28,16 @@ import { Chat, ChatHistoryItem } from "@/modules/ask-nara/types";
 import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
 
-const useChatManager = (chatId: number) => {
+const useChatManager = (chatId: number | null) => {
   const [chat, setChat] = useState<Chat | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const loadChat = useCallback(async () => {
-    if (!chatId) return;
+    if (!chatId) {
+      setLoading(false);
+      return;
+    }
 
     try {
       setLoading(true);
@@ -210,10 +213,20 @@ const ErrorMessage = ({
   </motion.div>
 );
 
-export default function AskNaraChatManager() {
+interface AskNaraChatManagerProps {
+  chatId?: number | null;
+  onClose?: () => void;
+  embedded?: boolean;
+}
+
+export default function AskNaraChatManager({
+  chatId: propChatId,
+  onClose,
+  embedded = false,
+}: AskNaraChatManagerProps = {}) {
   const params = useParams();
   const router = useRouter();
-  const chatId = parseInt(params.id as string);
+  const chatId = propChatId || parseInt(params.id as string);
 
   const { chat, loading, error, loadChat, updateChatState } =
     useChatManager(chatId);
@@ -396,18 +409,35 @@ export default function AskNaraChatManager() {
     return <ErrorMessage message={error} onRetry={loadChat} />;
   }
 
-  if (!chat) {
+  if (!chat && chatId) {
     return (
       <ErrorMessage
         message="Chat not found"
-        onRetry={() => router.push("/ask-nara")}
+        onRetry={() =>
+          embedded && onClose ? onClose() : router.push("/ask-nara")
+        }
       />
+    );
+  }
+
+  if (!chat) {
+    return (
+      <div className="flex items-center justify-center h-full bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900">
+        <div className="text-white text-center">
+          <div className="text-lg font-medium mb-2">No chat selected</div>
+          <div className="text-sm opacity-70">
+            Start a conversation to begin chatting
+          </div>
+        </div>
+      </div>
     );
   }
 
   return (
     <motion.div
-      className="flex flex-col h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900"
+      className={`flex flex-col ${
+        embedded ? "h-full" : "h-screen"
+      } bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900`}
       variants={ANIMATION_VARIANTS.pageVariants}
       initial="initial"
       animate="animate"
@@ -425,11 +455,13 @@ export default function AskNaraChatManager() {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => router.push("/ask-nara")}
+              onClick={() =>
+                embedded && onClose ? onClose() : router.push("/ask-nara")
+              }
               className="text-white hover:bg-white/10"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back
+              {embedded ? "Close" : "Back"}
             </Button>
           </motion.div>
           <div>

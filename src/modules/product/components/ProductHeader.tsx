@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { RotateCcw, LucideIcon } from "lucide-react";
+import { LucideIcon } from "lucide-react";
 
 interface StatCard {
   label: string;
@@ -29,40 +29,38 @@ interface ProductHeaderProps {
 export default function ProductHeader({
   stats,
   quickActions,
-  isLoading,
-  onRefresh,
 }: ProductHeaderProps) {
   const getColorClasses = (color: string) => {
     const colorMap = {
       blue: {
-        bg: "bg-gradient-to-br from-blue-500/20 to-blue-600/10",
-        text: "text-blue-300",
-        border: "border-blue-400/30",
-        glow: "shadow-blue-500/20",
+        bg: "bg-gradient-to-br from-blue-50 to-blue-100/50",
+        text: "text-blue-600",
+        border: "border-blue-200",
+        glow: "shadow-blue-200/30",
       },
       green: {
-        bg: "bg-gradient-to-br from-emerald-500/20 to-emerald-600/10",
-        text: "text-emerald-300",
-        border: "border-emerald-400/30",
-        glow: "shadow-emerald-500/20",
+        bg: "bg-gradient-to-br from-emerald-50 to-emerald-100/50",
+        text: "text-emerald-600",
+        border: "border-emerald-200",
+        glow: "shadow-emerald-200/30",
       },
       purple: {
-        bg: "bg-gradient-to-br from-purple-500/20 to-purple-600/10",
-        text: "text-purple-300",
-        border: "border-purple-400/30",
-        glow: "shadow-purple-500/20",
+        bg: "bg-gradient-to-br from-purple-50 to-purple-100/50",
+        text: "text-purple-600",
+        border: "border-purple-200",
+        glow: "shadow-purple-200/30",
       },
       orange: {
-        bg: "bg-gradient-to-br from-orange-500/20 to-orange-600/10",
-        text: "text-orange-300",
-        border: "border-orange-400/30",
-        glow: "shadow-orange-500/20",
+        bg: "bg-gradient-to-br from-orange-50 to-orange-100/50",
+        text: "text-orange-600",
+        border: "border-orange-200",
+        glow: "shadow-orange-200/30",
       },
       red: {
-        bg: "bg-gradient-to-br from-red-500/20 to-red-600/10",
-        text: "text-red-300",
-        border: "border-red-400/30",
-        glow: "shadow-red-500/20",
+        bg: "bg-gradient-to-br from-red-50 to-red-100/50",
+        text: "text-red-600",
+        border: "border-red-200",
+        glow: "shadow-red-200/30",
       },
     } as const;
 
@@ -79,26 +77,13 @@ export default function ProductHeader({
         transition={{ duration: 0.5 }}
       >
         <div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent mb-2">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-2">
             Manajemen Produk
           </h1>
-          <p className="text-white/70 text-lg">
+          <p className="text-gray-600 text-lg">
             Kelola produk, kategori, dan sub kategori dengan mudah
           </p>
         </div>
-        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-          <Button
-            onClick={onRefresh}
-            disabled={isLoading}
-            variant="ghost"
-            className="text-white/70 hover:text-white hover:bg-white/10 backdrop-blur-xl border border-white/20 rounded-xl px-6 py-3"
-          >
-            <RotateCcw
-              className={`w-5 h-5 mr-2 ${isLoading ? "animate-spin" : ""}`}
-            />
-            Muat Ulang Data
-          </Button>
-        </motion.div>
       </motion.div>
 
       {/* Stats Cards */}
@@ -119,17 +104,17 @@ export default function ProductHeader({
               whileHover={{ y: -8, scale: 1.02 }}
             >
               <Card
-                className={`${colors.bg} backdrop-blur-xl border ${colors.border} hover:bg-white/15 transition-all duration-300 shadow-xl hover:shadow-2xl ${colors.glow}`}
+                className={`${colors.bg} backdrop-blur-xl border ${colors.border} hover:bg-white/70 transition-all duration-300 shadow-lg hover:shadow-xl ${colors.glow}`}
               >
                 <CardContent className="p-6">
                   <div className="flex items-center space-x-4">
                     <div
-                      className={`w-14 h-14 rounded-2xl ${colors.bg} flex items-center justify-center border ${colors.border} shadow-lg`}
+                      className={`w-14 h-14 rounded-2xl ${colors.bg} flex items-center justify-center border ${colors.border} shadow-sm`}
                     >
                       <stat.icon className={`w-7 h-7 ${colors.text}`} />
                     </div>
                     <div>
-                      <p className="text-white/70 text-sm font-medium">
+                      <p className="text-gray-600 text-sm font-medium">
                         {stat.label}
                       </p>
                       <p
@@ -166,7 +151,7 @@ export default function ProductHeader({
             >
               <Button
                 onClick={action.action}
-                className={`${colors.bg} ${colors.text} border ${colors.border} hover:bg-white/20 backdrop-blur-xl shadow-lg hover:shadow-xl transition-all duration-300 px-6 py-3 rounded-xl font-medium`}
+                className={`${colors.bg} ${colors.text} border ${colors.border} hover:bg-white/50 backdrop-blur-xl shadow-md hover:shadow-lg transition-all duration-300 px-6 py-3 rounded-xl font-medium`}
                 variant="ghost"
               >
                 <action.icon className="w-5 h-5 mr-2" />

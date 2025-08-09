@@ -385,8 +385,8 @@ export default function AddEditDialog({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2, duration: 0.3 }}
                 >
-                  {editingItem ? "Edit" : "Add"}{" "}
-                  {activeTab === "income" ? "Income" : "Expense"}
+                  {editingItem ? "Edit" : "Tambah"}{" "}
+                  {activeTab === "income" ? "Pemasukan" : "Pengeluaran"}
                 </motion.span>
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
@@ -462,7 +462,7 @@ export default function AddEditDialog({
                         />
                       )}
                       <Edit3 className="w-4 h-4 relative z-10" />
-                      <span className="relative z-10">Manual Entry</span>
+                      <span className="relative z-10">Input Manual</span>
                     </motion.button>
                     <motion.button
                       type="button"
@@ -488,7 +488,7 @@ export default function AddEditDialog({
                         />
                       )}
                       <Package className="w-4 h-4 relative z-10" />
-                      <span className="relative z-10">From Product</span>
+                      <span className="relative z-10">Dari Produk</span>
                     </motion.button>
                   </div>
 
@@ -521,7 +521,7 @@ export default function AddEditDialog({
                         htmlFor="product"
                         className="text-white/90 font-medium"
                       >
-                        Select Product *
+                        Pilih Produk *
                       </Label>
                       <div className="relative">
                         <motion.div
@@ -532,7 +532,7 @@ export default function AddEditDialog({
                             ref={productInputRef}
                             id="product"
                             type="text"
-                            placeholder="Search for a product..."
+                            placeholder="Cari Produk..."
                             value={productSearch}
                             onChange={(e) =>
                               handleProductSearchChange(e.target.value)
@@ -584,8 +584,8 @@ export default function AddEditDialog({
                                         </p>
                                         <p className="text-sm opacity-70">
                                           {activeTab === "income"
-                                            ? "Price"
-                                            : "Cost"}
+                                            ? "Harga"
+                                            : "Biaya"}
                                           : Rp{" "}
                                           {(activeTab === "income"
                                             ? product.price
@@ -636,7 +636,8 @@ export default function AddEditDialog({
                     transition={{ duration: 0.2 }}
                   >
                     <Label htmlFor="name" className="text-white/90 font-medium">
-                      {activeTab === "income" ? "Income" : "Expense"} Name *
+                      Nama{" "}
+                      {activeTab === "income" ? "Pemasukan" : "Pengeluaran"} *
                     </Label>
                     <Input
                       id="name"
@@ -644,7 +645,9 @@ export default function AddEditDialog({
                       onChange={(e) =>
                         handleInputChange("name", e.target.value)
                       }
-                      placeholder={`Enter ${activeTab} name`}
+                      placeholder={`Masukkan nama ${
+                        activeTab === "income" ? "pemasukan" : "pengeluaran"
+                      }`}
                       className={`bg-black/20 border-white/20 text-white placeholder-gray-400 focus:border-purple-500/50 transition-all duration-300 ${
                         errors.name ? "border-red-500" : ""
                       }`}
@@ -673,7 +676,7 @@ export default function AddEditDialog({
                       htmlFor="amount"
                       className="text-white/90 font-medium flex items-center"
                     >
-                      Amount (IDR) *
+                      Jumlah (IDR) *
                       <AnimatePresence>
                         {isAmountAutoFilled && (
                           <motion.div
@@ -687,7 +690,7 @@ export default function AddEditDialog({
                               className="text-xs bg-blue-500/20 text-blue-300 border-blue-500/30"
                             >
                               <Sparkles className="w-3 h-3 mr-1" />
-                              Auto-filled
+                              Otomatis
                             </Badge>
                           </motion.div>
                         )}
@@ -732,7 +735,7 @@ export default function AddEditDialog({
                     htmlFor="description"
                     className="text-white/90 font-medium"
                   >
-                    Description
+                    Deskripsi
                   </Label>
                   <Textarea
                     id="description"
@@ -740,7 +743,7 @@ export default function AddEditDialog({
                     onChange={(e) =>
                       setFormData({ ...formData, description: e.target.value })
                     }
-                    placeholder="Add description (optional)"
+                    placeholder="Tambahkan deskripsi (opsional)"
                     className="bg-black/20 border-white/20 text-white placeholder-gray-400 focus:border-purple-500/50 resize-none transition-all duration-300"
                     rows={3}
                   />
@@ -763,7 +766,7 @@ export default function AddEditDialog({
                       htmlFor="category"
                       className="text-white/90 font-medium"
                     >
-                      Category *
+                      Kategori *
                     </Label>
                     <CategoryCombobox
                       value={formData.category_id}
@@ -821,7 +824,7 @@ export default function AddEditDialog({
                     transition={{ duration: 0.2 }}
                   >
                     <Label htmlFor="date" className="text-white/90 font-medium">
-                      Date *
+                      Tanggal *
                     </Label>
                     <Input
                       id="date"
@@ -871,16 +874,16 @@ export default function AddEditDialog({
                           <p className="font-medium text-white mb-1">Tips:</p>
                           <ul className="space-y-1 list-disc list-inside">
                             <li>
-                              Use &quot;From Product&quot; mode to automatically
-                              fill amount and details
+                              Gunakan mode &quot;Dari Produk&quot; untuk mengisi
+                              jumlah dan detail secara otomatis
                             </li>
                             <li>
-                              Manual entry gives you full control over all
-                              fields
+                              Input manual memberikan kontrol penuh atas semua
+                              kolom
                             </li>
                             <li>
-                              Product-based entries help track product
-                              profitability
+                              Entri berbasis produk membantu melacak
+                              profitabilitas produk
                             </li>
                           </ul>
                         </div>
@@ -908,7 +911,7 @@ export default function AddEditDialog({
                       disabled={loading}
                     >
                       <X className="w-4 h-4 mr-2" />
-                      Cancel
+                      Batal
                     </Button>
                   </motion.div>
                   <motion.div
@@ -935,7 +938,7 @@ export default function AddEditDialog({
                             className="flex items-center"
                           >
                             <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
-                            Saving...
+                            Menyimpan...
                           </motion.div>
                         ) : (
                           <motion.div
@@ -946,8 +949,10 @@ export default function AddEditDialog({
                             className="flex items-center"
                           >
                             <Save className="w-4 h-4 mr-2" />
-                            {editingItem ? "Update" : "Save"}{" "}
-                            {activeTab === "income" ? "Income" : "Expense"}
+                            {editingItem ? "Perbarui" : "Simpan"}{" "}
+                            {activeTab === "income"
+                              ? "Pemasukan"
+                              : "Pengeluaran"}
                           </motion.div>
                         )}
                       </AnimatePresence>

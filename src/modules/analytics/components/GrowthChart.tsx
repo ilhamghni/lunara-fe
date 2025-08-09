@@ -6,8 +6,8 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
+import { motion } from "framer-motion";
 import { TransactionOverTime } from "@/modules/analytics/types";
-import dayjs from "dayjs";
 
 interface GrowthChartProps {
   data: TransactionOverTime[];
@@ -15,11 +15,12 @@ interface GrowthChartProps {
 
 const getDefaultGrowthData = () => {
   const data = [];
+  const today = new Date();
   for (let i = 6; i >= 0; i--) {
+    const date = new Date(today);
+    date.setDate(date.getDate() - i);
     data.push({
-      date: new Date(
-        dayjs().subtract(i, "day").toISOString()
-      ).toLocaleDateString("id-ID", {
+      date: date.toLocaleDateString("id-ID", {
         month: "short",
         day: "numeric",
       }),
@@ -31,8 +32,13 @@ const getDefaultGrowthData = () => {
 
 export const GrowthChart = ({ data }: GrowthChartProps) => {
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-      <h3 className="text-white text-lg font-semibold mb-4">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 1.0 }}
+      className="bg-white/90 backdrop-blur-xl border border-purple-200/50 rounded-2xl p-6 shadow-lg"
+    >
+      <h3 className="text-gray-900 text-lg font-semibold mb-4">
         Tren Pertumbuhan
       </h3>
       <div className="h-64">
@@ -59,9 +65,9 @@ export const GrowthChart = ({ data }: GrowthChartProps) => {
                 : getDefaultGrowthData()
             }
           >
-            <XAxis dataKey="date" tick={{ fill: "#9CA3AF", fontSize: 12 }} />
+            <XAxis dataKey="date" tick={{ fill: "#6B7280", fontSize: 12 }} />
             <YAxis
-              tick={{ fill: "#9CA3AF", fontSize: 12 }}
+              tick={{ fill: "#6B7280", fontSize: 12 }}
               tickFormatter={(value) => `${value.toFixed(1)}%`}
             />
             <Tooltip
@@ -69,9 +75,11 @@ export const GrowthChart = ({ data }: GrowthChartProps) => {
                 if (active && payload && payload.length) {
                   const growth = payload[0].value as number;
                   return (
-                    <span className="block bg-black/80 border border-white/20 rounded-lg p-3">
-                      <span className="block text-white text-sm font-medium">{label}</span>
-                      <span className="block text-blue-400 text-sm">
+                    <span className="block bg-white/95 border border-purple-200 rounded-lg p-3 shadow-lg">
+                      <span className="block text-gray-900 text-sm font-medium">
+                        {label}
+                      </span>
+                      <span className="block text-purple-600 text-sm">
                         Tingkat Pertumbuhan: {growth.toFixed(1)}%
                       </span>
                     </span>
@@ -83,13 +91,13 @@ export const GrowthChart = ({ data }: GrowthChartProps) => {
             <Line
               type="monotone"
               dataKey="growth"
-              stroke="#3B82F6"
+              stroke="#8B5CF6"
               strokeWidth={3}
-              dot={{ fill: "#3B82F6", strokeWidth: 2, r: 4 }}
+              dot={{ fill: "#8B5CF6", strokeWidth: 2, r: 4 }}
             />
           </LineChart>
         </ResponsiveContainer>
       </div>
-    </div>
+    </motion.div>
   );
 };

@@ -98,17 +98,39 @@ export default function ProductManager() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-800 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-purple-50 relative overflow-hidden">
       {/* Background Effects */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-600/20 via-transparent to-transparent"></div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-violet-600/20 via-transparent to-transparent"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-100/30 via-transparent to-transparent"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-blue-100/30 via-transparent to-transparent"></div>
+
+      {/* Wavy background pattern */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <svg
+          className="absolute top-0 right-0 w-96 h-96 opacity-5"
+          viewBox="0 0 200 200"
+        >
+          <path
+            d="M0,50 Q50,30 100,50 T200,50 L200,200 L0,200 Z"
+            fill="#8B5CF6"
+          />
+        </svg>
+        <svg
+          className="absolute bottom-0 left-0 w-80 h-80 opacity-5"
+          viewBox="0 0 200 200"
+        >
+          <path
+            d="M0,150 Q50,130 100,150 T200,150 L200,0 L0,0 Z"
+            fill="#8B5CF6"
+          />
+        </svg>
+      </div>
 
       {/* Animated background elements */}
-      <div className="absolute top-10 left-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-      <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl animate-pulse delay-500"></div>
+      <div className="absolute top-20 left-20 w-32 h-32 bg-purple-200/20 rounded-full blur-2xl animate-pulse"></div>
+      <div className="absolute bottom-20 right-20 w-40 h-40 bg-blue-200/20 rounded-full blur-2xl animate-pulse delay-1000"></div>
+      <div className="absolute top-1/2 left-1/3 w-24 h-24 bg-indigo-200/20 rounded-full blur-2xl animate-pulse delay-500"></div>
 
-      <div className="relative z-10 p-6">
+      <div className="relative z-0 p-6">
         <div className="max-w-7xl mx-auto space-y-8">
           {/* Header with stats */}
           <ProductHeader
@@ -150,17 +172,17 @@ export default function ProductManager() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <Tabs defaultValue="products" className="space-y-6">
-              <TabsList className="bg-white/10 backdrop-blur-xl border border-white/20 p-1 rounded-2xl shadow-2xl">
+              <TabsList className="bg-white/80 backdrop-blur-xl border border-purple-200/50 p-1 rounded-2xl shadow-lg">
                 <TabsTrigger
                   value="products"
-                  className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-blue-500 data-[state=active]:text-white text-white/70 rounded-xl transition-all duration-300 data-[state=active]:shadow-lg"
+                  className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-purple-500 data-[state=active]:text-white text-gray-600 rounded-xl transition-all duration-300 data-[state=active]:shadow-md font-medium"
                 >
                   <Package className="w-4 h-4 mr-2" />
                   Produk
                 </TabsTrigger>
                 <TabsTrigger
                   value="types"
-                  className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-emerald-600 data-[state=active]:to-emerald-500 data-[state=active]:text-white text-white/70 rounded-xl transition-all duration-300 data-[state=active]:shadow-lg"
+                  className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-purple-500 data-[state=active]:text-white text-gray-600 rounded-xl transition-all duration-300 data-[state=active]:shadow-md font-medium"
                 >
                   <Boxes className="w-4 h-4 mr-2" />
                   Kategori & Sub Kategori

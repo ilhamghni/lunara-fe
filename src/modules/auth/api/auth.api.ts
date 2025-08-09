@@ -57,7 +57,11 @@ export async function register(data: AuthFormData): Promise<AuthResponse> {
       let message = "Pendaftaran gagal";
       try {
         const errorData = await res.json();
-        message = errorData.message || message;
+        message = errorData.error || errorData.message || message;
+
+        if (errorData.error === "Email already Exist") {
+          message = "Email sudah terdaftar. Silakan gunakan email lain";
+        }
       } catch {
         switch (res.status) {
           case 400:

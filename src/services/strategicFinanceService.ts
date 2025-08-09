@@ -319,7 +319,7 @@ class StrategicFinanceService {
             status: "critical",
             trend: "declining",
             description:
-              "Penurunan pendapatan yang signifikan menunjukkan masalah serius dalam bisnis",
+              "Penurunan pendapatan yang signifikan menunjukkan masalah serius dalam usaha",
           },
           {
             indicator: "Posisi Kas",
@@ -340,7 +340,7 @@ class StrategicFinanceService {
         ],
         recommendations: [
           "SEGERA kurangi pengeluaran operasional minimal 40% untuk memperpanjang runway kas",
-          "Fokus pada produk/layanan dengan margin tertinggi dan hentikan lini bisnis yang merugi",
+          "Fokus pada produk/layanan dengan margin tertinggi dan hentikan lini usaha yang merugi",
           "Cari pendanaan tambahan dalam 30 hari atau pertimbangkan merger/akuisisi",
           "Renegotiasi kontrak dengan supplier untuk mendapatkan terms pembayaran yang lebih baik",
           "Implementasi program retensi pelanggan untuk menghentikan penurunan revenue",
@@ -414,7 +414,7 @@ class StrategicFinanceService {
         seasonal_patterns: [
           {
             pattern: "Q2 Growth",
-            description: "Peningkatan aktivitas bisnis di kuartal kedua",
+            description: "Peningkatan aktivitas usaha di kuartal kedua",
             impact: 15.2,
             months: [4, 5, 6],
           },
@@ -460,7 +460,7 @@ class StrategicFinanceService {
             trend: "negative",
             value: -2.3,
             description:
-              "Setiap rupiah penjualan malah menghasilkan kerugian - model bisnis broken",
+              "Setiap rupiah penjualan malah menghasilkan kerugian - model usaha broken",
           },
           {
             category: "Krisis Likuiditas",
@@ -510,7 +510,7 @@ class StrategicFinanceService {
           {
             risk: "Kompetisi Pasar",
             description:
-              "Meningkatnya persaingan dari pemain baru dengan model bisnis disruptif",
+              "Meningkatnya persaingan dari pemain baru dengan model usaha disruptif",
             probability: 60,
             impact: "medium",
             category: "Market Risk",

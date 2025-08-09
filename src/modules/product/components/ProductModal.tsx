@@ -137,19 +137,55 @@ export default function ProductModal({
     <AnimatePresence>
       {isOpen && (
         <Dialog open={isOpen} onOpenChange={handleClose}>
-          <DialogContent className="sm:max-w-lg bg-black/90 backdrop-blur-xl border-white/10 text-white">
+          <DialogContent className="sm:max-w-lg bg-white backdrop-blur-xl border-purple-200/50 text-gray-800 shadow-xl max-h-[85vh] overflow-y-auto">
+            {/* Wavy background pattern */}
+            <div className="absolute inset-0 opacity-5 pointer-events-none">
+              <svg viewBox="0 0 400 300" className="w-full h-full">
+                <path
+                  d="M0,100 Q100,50 200,100 T400,100 L400,300 L0,300 Z"
+                  fill="url(#gradient1)"
+                />
+                <path
+                  d="M0,150 Q150,100 300,150 T600,150 L600,300 L0,300 Z"
+                  fill="url(#gradient2)"
+                />
+                <defs>
+                  <linearGradient
+                    id="gradient1"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#8B5CF6" />
+                    <stop offset="100%" stopColor="#A855F7" />
+                  </linearGradient>
+                  <linearGradient
+                    id="gradient2"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#A855F7" />
+                    <stop offset="100%" stopColor="#8B5CF6" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.2 }}
+              className="relative z-10"
             >
               <DialogHeader className="pb-6">
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
-                    <Package className="w-5 h-5 text-blue-400" />
+                  <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
+                    <Package className="w-5 h-5 text-purple-600" />
                   </div>
-                  <DialogTitle className="text-xl font-semibold bg-gradient-to-r from-blue-400 to-blue-300 bg-clip-text text-transparent">
+                  <DialogTitle className="text-xl font-semibold bg-gradient-to-r from-purple-600 to-purple-500 bg-clip-text text-transparent">
                     {editingProduct ? "Edit Produk" : "Tambah Produk Baru"}
                   </DialogTitle>
                 </div>
@@ -181,7 +217,7 @@ export default function ProductModal({
                       setFormData((prev) => ({ ...prev, name: e.target.value }))
                     }
                     placeholder="Masukkan nama produk"
-                    className="bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-blue-400 focus:ring-blue-400/20 transition-all duration-200"
+                    className="bg-white border-purple-200 text-gray-800 placeholder:text-gray-400 focus:border-purple-400 focus:ring-purple-400/20 transition-all duration-200"
                     required
                     disabled={isLoading}
                   />
@@ -196,12 +232,12 @@ export default function ProductModal({
                   <div className="space-y-2">
                     <Label
                       htmlFor="price"
-                      className="text-white/90 font-medium"
+                      className="text-gray-800 font-medium"
                     >
                       Harga Jual *
                     </Label>
                     <div className="relative">
-                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/60 text-sm">
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">
                         Rp
                       </span>
                       <Input
@@ -217,18 +253,18 @@ export default function ProductModal({
                           }))
                         }
                         placeholder="0"
-                        className="pl-8 bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-blue-400 focus:ring-blue-400/20"
+                        className="pl-8 bg-white border-purple-200 text-gray-800 placeholder:text-gray-400 focus:border-purple-400 focus:ring-purple-400/20"
                         required
                         disabled={isLoading}
                       />
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="cost" className="text-white/90 font-medium">
+                    <Label htmlFor="cost" className="text-gray-800 font-medium">
                       Harga Modal *
                     </Label>
                     <div className="relative">
-                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/60 text-sm">
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">
                         Rp
                       </span>
                       <Input
@@ -244,7 +280,7 @@ export default function ProductModal({
                           }))
                         }
                         placeholder="0"
-                        className="pl-8 bg-white/5 border-white/20 text-white placeholder:text-white/50 focus:border-blue-400 focus:ring-blue-400/20"
+                        className="pl-8 bg-white border-purple-200 text-gray-800 placeholder:text-gray-400 focus:border-purple-400 focus:ring-purple-400/20"
                         required
                         disabled={isLoading}
                       />
@@ -258,11 +294,11 @@ export default function ProductModal({
                   transition={{ delay: 0.25 }}
                   className="space-y-4"
                 >
-                  <Label className="text-white/90 font-medium">
+                  <Label className="text-gray-800 font-medium">
                     Jenis Produk
                   </Label>
                   <div className="grid grid-cols-2 gap-6">
-                    <div className="flex items-center space-x-3 p-3 rounded-lg bg-white/5 border border-white/10">
+                    <div className="flex items-center space-x-3 p-3 rounded-lg bg-purple-50 border border-purple-200">
                       <Switch
                         checked={formData.is_service}
                         onCheckedChange={(checked) =>
@@ -271,19 +307,19 @@ export default function ProductModal({
                             is_service: checked,
                           }))
                         }
-                        className="data-[state=checked]:bg-blue-500"
+                        className="data-[state=checked]:bg-purple-500"
                         disabled={isLoading}
                       />
                       <div>
-                        <Label className="text-white/90 font-medium">
+                        <Label className="text-gray-800 font-medium">
                           Layanan
                         </Label>
-                        <p className="text-white/60 text-xs">
+                        <p className="text-gray-600 text-xs">
                           Produk berupa jasa
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center space-x-3 p-3 rounded-lg bg-white/5 border border-white/10">
+                    <div className="flex items-center space-x-3 p-3 rounded-lg bg-purple-50 border border-purple-200">
                       <Switch
                         checked={formData.is_processed}
                         onCheckedChange={(checked) =>
@@ -292,14 +328,14 @@ export default function ProductModal({
                             is_processed: checked,
                           }))
                         }
-                        className="data-[state=checked]:bg-green-500"
+                        className="data-[state=checked]:bg-purple-500"
                         disabled={isLoading}
                       />
                       <div>
-                        <Label className="text-white/90 font-medium">
+                        <Label className="text-gray-800 font-medium">
                           Diproses
                         </Label>
-                        <p className="text-white/60 text-xs">
+                        <p className="text-gray-600 text-xs">
                           Memerlukan proses
                         </p>
                       </div>
@@ -313,7 +349,7 @@ export default function ProductModal({
                   transition={{ delay: 0.3 }}
                   className="space-y-2"
                 >
-                  <Label className="text-white/90 font-medium">
+                  <Label className="text-gray-800 font-medium">
                     Kategori *
                   </Label>
                   <Select
@@ -323,21 +359,21 @@ export default function ProductModal({
                     }
                     disabled={isLoading}
                   >
-                    <SelectTrigger className="bg-white/5 border-white/20 text-white focus:border-blue-400">
+                    <SelectTrigger className="bg-white border-purple-200 text-gray-800 focus:border-purple-400 focus:ring-2 focus:ring-purple-100">
                       <SelectValue placeholder="Pilih kategori produk" />
                     </SelectTrigger>
-                    <SelectContent className="bg-black/95 backdrop-blur-xl border-white/20">
+                    <SelectContent className="bg-white backdrop-blur-xl border-purple-200 shadow-xl">
                       {activeTypes.map((type) => (
                         <SelectItem
                           key={type.id}
                           value={type.id.toString()}
-                          className="text-white hover:bg-white/10 focus:bg-white/10"
+                          className="text-gray-800 hover:bg-purple-50 focus:bg-purple-50"
                         >
                           <div className="flex items-center justify-between w-full">
                             <span>{type.name}</span>
                             <Badge
                               variant="secondary"
-                              className="bg-green-500/20 text-green-300 text-xs ml-2"
+                              className="bg-purple-100 text-purple-700 text-xs ml-2"
                             >
                               {
                                 subTypes.filter(
@@ -356,9 +392,9 @@ export default function ProductModal({
                     <motion.div
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      className="flex items-center space-x-2 text-white/70 text-sm mt-2"
+                      className="flex items-center space-x-2 text-gray-600 text-sm mt-2"
                     >
-                      <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+                      <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
                       <span>Kategori terpilih: {selectedType.name}</span>
                     </motion.div>
                   )}
@@ -373,7 +409,7 @@ export default function ProductModal({
                       transition={{ delay: 0.4 }}
                       className="space-y-2"
                     >
-                      <Label className="text-white/90 font-medium">
+                      <Label className="text-gray-800 font-medium">
                         Sub Kategori
                       </Label>
                       <Select
@@ -386,15 +422,15 @@ export default function ProductModal({
                         }
                         disabled={isLoading}
                       >
-                        <SelectTrigger className="bg-white/5 border-white/20 text-white focus:border-blue-400">
+                        <SelectTrigger className="bg-white border-purple-200 text-gray-800 focus:border-purple-400 focus:ring-2 focus:ring-purple-100">
                           <SelectValue placeholder="Pilih sub kategori (opsional)" />
                         </SelectTrigger>
-                        <SelectContent className="bg-black/95 backdrop-blur-xl border-white/20">
+                        <SelectContent className="bg-white backdrop-blur-xl border-purple-200 shadow-xl">
                           {filteredSubTypes.map((subType) => (
                             <SelectItem
                               key={subType.id}
                               value={subType.id.toString()}
-                              className="text-white hover:bg-white/10 focus:bg-white/10"
+                              className="text-gray-800 hover:bg-purple-50 focus:bg-purple-50"
                             >
                               {subType.name}
                             </SelectItem>
@@ -406,7 +442,7 @@ export default function ProductModal({
                 </AnimatePresence>
 
                 <motion.div
-                  className="flex justify-end space-x-3 pt-6 border-t border-white/10"
+                  className="flex justify-end space-x-3 pt-6 border-t border-purple-200"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
@@ -416,7 +452,7 @@ export default function ProductModal({
                     variant="ghost"
                     onClick={handleClose}
                     disabled={isLoading}
-                    className="text-white/70 hover:text-white hover:bg-white/10 border border-white/20"
+                    className="text-gray-600 hover:text-gray-800 hover:bg-purple-50 border border-purple-200"
                   >
                     <X className="w-4 h-4 mr-2" />
                     Batal

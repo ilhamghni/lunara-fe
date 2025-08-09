@@ -19,13 +19,13 @@ export default function CategoryForm({
       <div className="grid gap-2">
         <label
           htmlFor="category-name"
-          className="text-white text-sm sm:text-base"
+          className="text-gray-800 text-sm sm:text-base font-medium"
         >
           Nama Kategori
         </label>
         <Input
           id="category-name"
-          className="bg-gray-800 text-white border-gray-700 text-sm sm:text-base"
+          className="bg-white text-gray-800 border-purple-200 focus:border-purple-400 text-sm sm:text-base"
           placeholder="Nama Kategori"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -35,7 +35,7 @@ export default function CategoryForm({
       <Button
         type="submit"
         disabled={loading}
-        className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm sm:text-base py-2 sm:py-3"
+        className="w-full bg-purple-600 hover:bg-purple-700 text-white text-sm sm:text-base py-2 sm:py-3"
       >
         {loading
           ? "Menyimpan..."
