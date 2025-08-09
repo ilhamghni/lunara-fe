@@ -239,8 +239,8 @@ export default function AddEditDialog({
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
 
-    if (!formData.name.trim()) {
-      newErrors.name = "Name is required";
+    if (formData.name == "") {
+      formData.name = "---";
     }
 
     if (!formData.amount || parseFloat(formData.amount) <= 0) {
@@ -248,15 +248,15 @@ export default function AddEditDialog({
     }
 
     if (!formData.category_id) {
-      newErrors.category_id = "Category is required";
+      newErrors.category_id = "Kategori wajib diisi";
     }
 
     if (!formData.date) {
-      newErrors.date = "Date is required";
+      newErrors.date = "Tanggal wajib diisi";
     }
 
     if (isFromProduct && !selectedProduct) {
-      newErrors.product_id = "Product selection is required in product mode";
+      newErrors.product_id = "Pemilihan produk wajib diisi dalam mode produk";
     }
 
     setErrors(newErrors);
@@ -646,7 +646,7 @@ export default function AddEditDialog({
                   >
                     <Label htmlFor="name" className="text-white/90 font-medium">
                       Nama{" "}
-                      {activeTab === "income" ? "Pemasukan" : "Pengeluaran"} *
+                      {activeTab === "income" ? "Pemasukan" : "Pengeluaran"}
                     </Label>
                     <Input
                       id="name"
