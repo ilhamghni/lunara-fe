@@ -16,6 +16,7 @@ export async function createProduct(data: {
   name: string;
   price: number;
   cost: number;
+  stock?: number;
   is_service: boolean;
   is_processed: boolean;
   type_id: number;
@@ -37,6 +38,7 @@ export async function updateProduct(
     name: string;
     price: number;
     cost: number;
+    stock: number;
     is_service: boolean;
     is_processed: boolean;
     type_id: number;

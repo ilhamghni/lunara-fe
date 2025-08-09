@@ -7,6 +7,8 @@ import {
   FileText,
   Eye,
   Paperclip,
+  Loader2,
+  Brain,
 } from "lucide-react";
 import { FinancialData } from "../types";
 import FlipCard from "./FlipCard";
@@ -21,16 +23,40 @@ interface DailyReportProps {
   showDetailedCharts: boolean;
 }
 
-type ReportMode = "notification" | "report";
+type ReportMode = "notification" | "loading" | "report";
 
 export default function DailyReport({
   onToggleDetailedCharts,
   showDetailedCharts,
 }: DailyReportProps) {
   const [reportMode, setReportMode] = useState<ReportMode>("notification");
+  const [loadingStep, setLoadingStep] = useState(0);
+
+  const loadingSteps = [
+    "Mengumpulkan data keuangan...",
+    "Menganalisis tren dan pola...",
+    "Menyusun insight dan rekomendasi...",
+    "Finalisasi laporan..."
+  ];
 
   const handleShowReport = () => {
-    setReportMode("report");
+    setReportMode("loading");
+    setLoadingStep(0);
+    
+    // Progressive loading steps
+    const stepInterval = setInterval(() => {
+      setLoadingStep(prev => {
+        if (prev < loadingSteps.length - 1) {
+          return prev + 1;
+        } else {
+          clearInterval(stepInterval);
+          setTimeout(() => {
+            setReportMode("report");
+          }, 500);
+          return prev;
+        }
+      });
+    }, 750); // Each step takes 750ms
   };
 
   const handleShowDetailed = () => {
@@ -145,7 +171,92 @@ export default function DailyReport({
           </div>
         )}
 
-        {/* Mode 2: Report Content */}
+        {/* Mode 2: Loading State */}
+        {reportMode === "loading" && (
+          <div className="text-center py-12">
+            {/* Loading Avatar */}
+            <div className="mb-8">
+              <div className="w-32 h-32 mx-auto bg-gradient-to-br from-purple-100 to-purple-200 rounded-full flex items-center justify-center relative">
+                <Image 
+                  src={avatarImage} 
+                  alt="Avatar" 
+                  className="w-28 rounded-full opacity-80" 
+                />
+                {/* Spinning overlay */}
+                <div className="absolute inset-0 border-4 border-transparent border-t-purple-500 rounded-full animate-spin"></div>
+              </div>
+            </div>
+
+            {/* Loading Content */}
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <div className="flex items-center justify-center space-x-2 mb-4">
+                  <Brain className="w-6 h-6 text-purple-600 animate-pulse" />
+                  <h4 className="text-xl font-semibold text-gray-800">
+                    Nara sedang menganalisis...
+                  </h4>
+                  <Brain className="w-6 h-6 text-purple-600 animate-pulse" />
+                </div>
+
+                {/* Loading Steps */}
+                <div className="space-y-3 max-w-md mx-auto">
+                  {loadingSteps.map((step, index) => (
+                    <div 
+                      key={index}
+                      className={`flex items-center space-x-3 text-sm transition-all duration-500 ${
+                        index <= loadingStep 
+                          ? "text-purple-600 opacity-100" 
+                          : "text-gray-400 opacity-50"
+                      }`}
+                    >
+                      {index <= loadingStep ? (
+                        <Loader2 className="w-4 h-4 animate-spin text-purple-600" />
+                      ) : (
+                        <div className="w-4 h-4 rounded-full border-2 border-gray-300"></div>
+                      )}
+                      <span className={index === loadingStep ? "font-medium" : ""}>
+                        {step}
+                      </span>
+                      {index < loadingStep && (
+                        <span className="text-green-500 text-xs">✓</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Loading Progress Bar */}
+              <div className="max-w-xs mx-auto">
+                <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                  <div 
+                    className="h-full bg-gradient-to-r from-purple-500 to-purple-600 rounded-full transition-all duration-700 ease-out"
+                    style={{ width: `${((loadingStep + 1) / loadingSteps.length) * 100}%` }}
+                  ></div>
+                </div>
+                <p className="text-xs text-gray-500 mt-2">
+                  Progres: {loadingStep + 1}/{loadingSteps.length} - Memproses secepat mungkin...
+                </p>
+              </div>
+
+              {/* Fun Loading Messages */}
+              <div className="space-y-2">
+                <div className="inline-flex items-center px-4 py-2 bg-purple-50 border border-purple-200 rounded-full text-purple-700 text-sm">
+                  <div className="w-2 h-2 bg-purple-500 rounded-full animate-bounce mr-3"></div>
+                  <div className="w-2 h-2 bg-purple-500 rounded-full animate-bounce mr-3" style={{ animationDelay: '0.1s' }}></div>
+                  <div className="w-2 h-2 bg-purple-500 rounded-full animate-bounce mr-3" style={{ animationDelay: '0.2s' }}></div>
+                  <span className="font-medium">Merangkum temuan...</span>
+                </div>
+              </div>
+
+              {/* Estimated Time */}
+              <div className="text-xs text-gray-400">
+                ⏱️ Estimasi waktu: ~3 detik
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Mode 3: Report Content */}
         {reportMode === "report" && (
           <>
             {/* Financial Insights Cards - Simple Flip Cards */}

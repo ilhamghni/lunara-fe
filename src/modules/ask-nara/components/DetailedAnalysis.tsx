@@ -15,7 +15,6 @@ interface DetailedAnalysisProps {
 }
 
 export default function DetailedAnalysis({
-  financialData,
   onClose,
   itemVariants,
 }: DetailedAnalysisProps) {

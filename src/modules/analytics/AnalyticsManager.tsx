@@ -217,11 +217,10 @@ const SalesAnalytics = () => {
                 </div>
                 <div>
                   <h2 className="text-gray-900 font-semibold text-lg">
-                    AI Analytics Assistant
+                    Asisten Analisis
                   </h2>
                   <p className="text-gray-600 text-sm">
-                    Tanyakan tentang performa usaha dan dapatkan insight
-                    mendalam
+                    Tanyakan tentang performa usaha dan lainnya
                   </p>
                 </div>
               </div>
@@ -497,7 +496,7 @@ const SalesAnalytics = () => {
                 Dashboard Analisis
               </h2>
               <p className="text-gray-600 text-sm">
-                Insight mendalam performa usaha Anda
+                Data dan temuan terhadap performa usaha Anda
               </p>
             </div>
           </div>
