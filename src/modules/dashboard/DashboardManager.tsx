@@ -313,7 +313,7 @@ export default function DashboardManager() {
         {/* First Row - Quick Access + Target/Activities */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {/* Quick Access Menu - Left Column */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.1 }}
@@ -443,10 +443,10 @@ export default function DashboardManager() {
                 );
               })}
             </div>
-          </motion.div>
+          </motion.div> */}
 
           {/* Right Column - Target & Activities */}
-          <div className="lg:col-span-8 space-y-4">
+          <div className="lg:col-span-12 space-y-4">
             {/* Monthly Target Progress */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -760,6 +760,12 @@ export default function DashboardManager() {
         </div>
 
         {/* Main Dashboard Cards - 4 in a row */}
+        <div className="flex items-center space-x-2 mb-4">
+          <div className="p-1.5 bg-purple-500/20 rounded-md">
+            <Zap className="w-4 h-4 text-purple-600" />
+          </div>
+          <div className="text-2xl font-bold text-gray-900/90">Akses cepat</div>
+        </div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

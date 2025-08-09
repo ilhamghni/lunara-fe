@@ -229,6 +229,7 @@ export default function ProductManager() {
             onSubmit={
               editingProduct ? handleUpdateProduct : handleCreateProduct
             }
+            fecthAll={fetchAll}
             editingProduct={editingProduct}
             types={types}
             subTypes={subTypes}

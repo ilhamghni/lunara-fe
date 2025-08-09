@@ -770,11 +770,11 @@ export default function AddEditDialog({
                     </Label>
                     <CategoryCombobox
                       value={formData.category_id}
-                      onValueChange={(val: string) =>
+                      onChange={(val: string) =>
                         handleInputChange("category_id", val)
                       }
                       categories={categories}
-                      type={activeTab}
+                      activeTab={activeTab}
                       onRefresh={fetchAll}
                     />
                     {/* <Select

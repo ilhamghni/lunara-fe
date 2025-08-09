@@ -22,11 +22,14 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Package, Save, X } from "lucide-react";
 import { Product, Type, SubType } from "../types";
+import { TypeCombobox } from "./TypeComboBox";
+import { SubTypeCombobox } from "./SubTypeComboBox";
 
 interface ProductModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: (product: Partial<Product>) => Promise<void>;
+  fecthAll: () => Promise<void>;
   editingProduct?: Product | null;
   types: Type[];
   subTypes: SubType[];
@@ -37,6 +40,7 @@ export default function ProductModal({
   isOpen,
   onClose,
   onSubmit,
+  fecthAll,
   editingProduct,
   types,
   subTypes,
@@ -208,7 +212,9 @@ export default function ProductModal({
                     className="text-white/90 font-medium flex items-center"
                   >
                     <Package className="w-4 h-4 mr-2 text-blue-400" />
-                    Nama Produk *
+                    <div className="text-gray-800 font-medium">
+                      Nama Produk *
+                    </div>
                   </Label>
                   <Input
                     id="name"
@@ -297,50 +303,103 @@ export default function ProductModal({
                   <Label className="text-gray-800 font-medium">
                     Jenis Produk
                   </Label>
-                  <div className="grid grid-cols-2 gap-6">
-                    <div className="flex items-center space-x-3 p-3 rounded-lg bg-purple-50 border border-purple-200">
-                      <Switch
+
+                  {/* Pilihan Jasa atau Produk */}
+                  <div className="flex items-center space-x-6">
+                    <label className="flex items-center space-x-2 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="productType"
+                        value="jasa"
                         checked={formData.is_service}
-                        onCheckedChange={(checked) =>
+                        onChange={() =>
                           setFormData((prev) => ({
                             ...prev,
-                            is_service: checked,
+                            is_service: true,
+                            is_processed: false,
                           }))
                         }
-                        className="data-[state=checked]:bg-purple-500"
                         disabled={isLoading}
+                        className="accent-purple-500"
                       />
-                      <div>
-                        <Label className="text-gray-800 font-medium">
-                          Layanan
-                        </Label>
-                        <p className="text-gray-600 text-xs">
-                          Produk berupa jasa
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center space-x-3 p-3 rounded-lg bg-purple-50 border border-purple-200">
-                      <Switch
-                        checked={formData.is_processed}
-                        onCheckedChange={(checked) =>
+                      <span>Jasa</span>
+                    </label>
+
+                    <label className="flex items-center space-x-2 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="productType"
+                        value="produk"
+                        checked={!formData.is_service}
+                        onChange={() =>
                           setFormData((prev) => ({
                             ...prev,
-                            is_processed: checked,
+                            is_service: false,
+                            is_processed: false,
                           }))
                         }
-                        className="data-[state=checked]:bg-purple-500"
                         disabled={isLoading}
+                        className="accent-purple-500"
                       />
-                      <div>
-                        <Label className="text-gray-800 font-medium">
-                          Diproses
-                        </Label>
-                        <p className="text-gray-600 text-xs">
-                          Memerlukan proses
-                        </p>
-                      </div>
-                    </div>
+                      <span>Produk</span>
+                    </label>
                   </div>
+
+                  {/* Pilihan Produk Jadi atau Produk Olahan */}
+                  {!formData.is_service && (
+                    <div className="flex flex-col space-y-4">
+                      <Label className="text-gray-800 font-medium">
+                        Bentuk Produk
+                      </Label>
+                      <div className="flex items-center space-x-6">
+                        <label className="flex space-x-2 cursor-pointer">
+                          <input
+                            type="radio"
+                            name="productForm"
+                            value="jadi"
+                            checked={!formData.is_processed}
+                            onChange={() =>
+                              setFormData((prev) => ({
+                                ...prev,
+                                is_processed: false,
+                              }))
+                            }
+                            disabled={isLoading}
+                            className="accent-purple-500"
+                          />
+                          <div className="flex flex-col">
+                            <span>Produk Jadi</span>
+                            <p className="text-sm text-gray-800/80">
+                              (Mie, Kopi, Deterjen)
+                            </p>
+                          </div>
+                        </label>
+
+                        <label className="flex items-center space-x-2 cursor-pointer">
+                          <input
+                            type="radio"
+                            name="productForm"
+                            value="olahan"
+                            checked={formData.is_processed}
+                            onChange={() =>
+                              setFormData((prev) => ({
+                                ...prev,
+                                is_processed: true,
+                              }))
+                            }
+                            disabled={isLoading}
+                            className="accent-purple-500"
+                          />
+                          <div className="flex flex-col">
+                            <span>Produk Olahan</span>
+                            <p className="text-sm text-gray-800/80">
+                              (Matcha Latte, Nasi goreng)
+                            </p>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+                  )}
                 </motion.div>
 
                 <motion.div
@@ -352,7 +411,16 @@ export default function ProductModal({
                   <Label className="text-gray-800 font-medium">
                     Kategori *
                   </Label>
-                  <Select
+                  <TypeCombobox
+                    value={formData.type_id}
+                    onChange={(value) =>
+                      setFormData((prev) => ({ ...prev, type_id: value }))
+                    }
+                    activeTab="type"
+                    categories={activeTypes}
+                    onRefresh={fecthAll}
+                  />
+                  {/* <Select
                     value={formData.type_id}
                     onValueChange={(value) =>
                       setFormData((prev) => ({ ...prev, type_id: value }))
@@ -387,7 +455,7 @@ export default function ProductModal({
                         </SelectItem>
                       ))}
                     </SelectContent>
-                  </Select>
+                  </Select> */}
                   {selectedType && (
                     <motion.div
                       initial={{ opacity: 0 }}
@@ -401,7 +469,7 @@ export default function ProductModal({
                 </motion.div>
 
                 <AnimatePresence>
-                  {formData.type_id && filteredSubTypes.length > 0 && (
+                  {formData.type_id && (
                     <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
@@ -412,7 +480,17 @@ export default function ProductModal({
                       <Label className="text-gray-800 font-medium">
                         Sub Kategori
                       </Label>
-                      <Select
+                      <SubTypeCombobox
+                        value={formData.sub_type_id}
+                        onChange={(value) =>
+                          setFormData((prev) => ({ ...prev, sub_type_id: value }))
+                        }
+                        activeTab="subtype"
+                        categories={filteredSubTypes}
+                        onRefresh={fecthAll}
+                        typeID={selectedType!.id}
+                      />
+                      {/* <Select
                         value={formData.sub_type_id}
                         onValueChange={(value) =>
                           setFormData((prev) => ({
@@ -436,7 +514,7 @@ export default function ProductModal({
                             </SelectItem>
                           ))}
                         </SelectContent>
-                      </Select>
+                      </Select> */}
                     </motion.div>
                   )}
                 </AnimatePresence>

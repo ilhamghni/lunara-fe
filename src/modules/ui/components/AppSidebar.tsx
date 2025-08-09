@@ -18,6 +18,7 @@ import logoWideWhite from "@/modules/ui/assets/svg/lunara_wide_white.svg";
 
 import { useAuth } from "@/modules/auth/context/AuthContext";
 import { LogOut, User } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 const items = [
   {
@@ -53,6 +54,7 @@ const items = [
 ];
 
 const AppSidebar = () => {
+  const pathname = usePathname();
   const { isExpanded, setIsExpanded } = useSidebar();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -147,21 +149,42 @@ const AppSidebar = () => {
           {/* Mobile Navigation */}
           <nav className="flex-1 p-4">
             <ul className="space-y-2">
-              {items.map((item) => (
-                <li key={item.title}>
-                  <Link href={item.url} onClick={closeMobileMenu}>
-                    <div className="group flex items-center space-x-3 p-3 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 cursor-pointer relative overflow-hidden">
-                      <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
-                        <item.icon className="w-5 h-5" />
+              {items.map((item) => {
+                const isActive = pathname.startsWith(item.url);
+                return (
+                  <li key={item.title}>
+                    <Link
+                      href={item.url}
+                      onClick={isMobile ? closeMobileMenu : undefined}
+                    >
+                      <div
+                        className={`group flex items-center space-x-3 p-3 rounded-xl transition-all duration-200 cursor-pointer relative overflow-hidden
+                        ${
+                          isActive
+                            ? "bg-white/20 text-white"
+                            : "text-white/70 hover:text-white hover:bg-white/10"
+                        }`}
+                      >
+                        <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
+                          <item.icon className="w-5 h-5" />
+                        </div>
+                        <span
+                          className={`font-medium transition-all duration-300 whitespace-nowrap ${
+                            isExpanded
+                              ? "opacity-100 translate-x-0"
+                              : "opacity-0 -translate-x-4"
+                          }`}
+                        >
+                          {item.title}
+                        </span>
+                        {isActive && (
+                          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-xl -z-10" />
+                        )}
                       </div>
-                      <span className="font-medium whitespace-nowrap">
-                        {item.title}
-                      </span>
-                      <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 -z-10"></div>
-                    </div>
-                  </Link>
-                </li>
-              ))}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -250,27 +273,42 @@ const AppSidebar = () => {
             {/* Navigation Menu */}
             <nav className="flex-1 p-4">
               <ul className="space-y-2">
-                {items.map((item) => (
-                  <li key={item.title}>
-                    <Link href={item.url}>
-                      <div className="group flex items-center space-x-3 p-3 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 cursor-pointer relative overflow-hidden">
-                        <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
-                          <item.icon className="w-5 h-5" />
-                        </div>
-                        <span
-                          className={`font-medium transition-all duration-300 whitespace-nowrap ${
-                            isExpanded
-                              ? "opacity-100 translate-x-0"
-                              : "opacity-0 -translate-x-4"
-                          }`}
+                {items.map((item) => {
+                  const isActive = pathname.startsWith(item.url);
+                  return (
+                    <li key={item.title}>
+                      <Link
+                        href={item.url}
+                        onClick={isMobile ? closeMobileMenu : undefined}
+                      >
+                        <div
+                          className={`group flex items-center space-x-3 p-3 rounded-xl transition-all duration-200 cursor-pointer relative overflow-hidden
+                        ${
+                          isActive
+                            ? "bg-white/20 text-white"
+                            : "text-white/70 hover:text-white hover:bg-white/10"
+                        }`}
                         >
-                          {item.title}
-                        </span>
-                        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 -z-10"></div>
-                      </div>
-                    </Link>
-                  </li>
-                ))}
+                          <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
+                            <item.icon className="w-5 h-5" />
+                          </div>
+                          <span
+                            className={`font-medium transition-all duration-300 whitespace-nowrap ${
+                              isExpanded
+                                ? "opacity-100 translate-x-0"
+                                : "opacity-0 -translate-x-4"
+                            }`}
+                          >
+                            {item.title}
+                          </span>
+                          {isActive && (
+                            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-xl -z-10" />
+                          )}
+                        </div>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
 
